@@ -23,18 +23,22 @@ return [
     'faq_title' => 'Pricing questions',
     'faq' => [
         [
+            'slug' => 'prix',
             'q' => 'How much does Focus Rent cost?',
             'a' => 'Starter is 10,000 XAF per month for 1 to 5 units and 1 user. Business is 28,000 XAF per month for up to 20 units, with multiple users. Premium is 59,000 XAF per month for up to 80 units, with multiple users. Prices exclude tax.',
         ],
         [
+            'slug' => 'fonctions-par-formule',
             'q' => 'Do features change by plan?',
             'a' => 'No. Leases, dashboards, rent tracking and reminders, maintenance, and email or WhatsApp support are included in Starter, Business and Premium. Only the unit limit and the number of users change.',
         ],
         [
+            'slug' => 'payer-souscrire',
             'q' => 'How do I pay and subscribe?',
             'a' => 'With Orange Money or MTN Mobile Money. Message us on WhatsApp or use the contact form: this marketing site does not check out by card. Annual billing is available.',
         ],
         [
+            'slug' => 'demo-gratuite',
             'q' => 'Is the demo free?',
             'a' => 'Yes. The demo is free, so you can check the plan before you subscribe.',
         ],

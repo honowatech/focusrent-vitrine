@@ -33,31 +33,37 @@ return [
         'cta' => 'Découvrir les tarifs',
         'items' => [
             [
+                'slug' => 'contrats',
                 'icon' => 'university',
                 'title' => 'Gestion de contrats',
                 'text' => 'Créez, stockez et archivez vos baux, renouvellements, quittances et notifications automatisées.',
             ],
             [
+                'slug' => 'alertes',
                 'icon' => 'calendar-check',
                 'title' => 'Alertes et relances',
                 'text' => 'Notifications automatiques pour loyers en retard. Relance manuelle à volonté.',
             ],
             [
+                'slug' => 'tableaux-de-bord',
                 'icon' => 'chart-line',
                 'title' => 'Tableaux de bord en temps réel',
                 'text' => 'Pilotez votre patrimoine immobilier grâce à des dashboards détaillés et des rapports personnalisés.',
             ],
             [
+                'slug' => 'transactions',
                 'icon' => 'sync-alt',
                 'title' => 'Suivi des transactions',
                 'text' => 'Chaque paiement effectué est enregistré de façon définitive, pour une visibilité sur le long terme.',
             ],
             [
+                'slug' => 'communication',
                 'icon' => 'comments',
                 'title' => 'Communication facile',
                 'text' => 'Envoyez des SMS à vos locataires à tout moment, pour informer ou relancer.',
             ],
             [
+                'slug' => 'maintenance',
                 'icon' => 'cogs',
                 'title' => 'Maintenance et interventions',
                 'text' => 'Enregistrez chaque problème signalé, vos prestataires et leurs interventions.',

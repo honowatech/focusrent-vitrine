@@ -33,31 +33,37 @@ return [
         'cta' => 'See pricing',
         'items' => [
             [
+                'slug' => 'contrats',
                 'icon' => 'university',
                 'title' => 'Lease management',
                 'text' => 'Create, store and archive leases, renewals, receipts and automated notices.',
             ],
             [
+                'slug' => 'alertes',
                 'icon' => 'calendar-check',
                 'title' => 'Alerts and reminders',
                 'text' => 'Automatic notices for late rent. Manual follow-up whenever you need it.',
             ],
             [
+                'slug' => 'tableaux-de-bord',
                 'icon' => 'chart-line',
                 'title' => 'Real-time dashboards',
                 'text' => 'Steer your portfolio with detailed dashboards and custom reports.',
             ],
             [
+                'slug' => 'transactions',
                 'icon' => 'sync-alt',
                 'title' => 'Transaction tracking',
                 'text' => 'Every payment is recorded permanently, giving you long-term visibility.',
             ],
             [
+                'slug' => 'communication',
                 'icon' => 'comments',
                 'title' => 'Easy communication',
                 'text' => 'Text your tenants at any time to inform them or follow up.',
             ],
             [
+                'slug' => 'maintenance',
                 'icon' => 'cogs',
                 'title' => 'Maintenance and jobs',
                 'text' => 'Log every reported issue, your contractors and their interventions.',

@@ -21,7 +21,7 @@
             <p class="mt-8 text-center text-xs text-gray-400">{{ __('home.pricing.note') }}</p>
         </section>
 
-        <section aria-labelledby="compare-title" class="bg-focus-light px-4 py-14 md:px-24">
+        <section id="comparer" aria-labelledby="compare-title" class="bg-focus-light px-4 py-14 md:px-24">
             <div class="mx-auto max-w-6xl">
                 <h2 id="compare-title" class="mb-8 text-center text-3xl font-bold gradient-text">{{ __('pricing.compare_title') }}</h2>
                 <div class="overflow-x-auto">
@@ -76,7 +76,7 @@
             </div>
         </section>
 
-        <section aria-labelledby="billing-title" class="mx-auto max-w-3xl px-4 py-14 md:px-24">
+        <section id="facturation" aria-labelledby="billing-title" class="mx-auto max-w-3xl px-4 py-14 md:px-24">
             <h2 id="billing-title" class="mb-6 text-center text-3xl font-bold gradient-text">{{ __('pricing.billing_title') }}</h2>
             <ul class="list-disc space-y-2 pl-6 text-gray-200">
                 @foreach (__('pricing.billing') as $line)
@@ -89,7 +89,7 @@
             <h2 id="pricing-faq-title" class="mb-10 text-center text-3xl font-bold gradient-text">{{ __('pricing.faq_title') }}</h2>
             <div class="mx-auto max-w-3xl space-y-6">
                 @foreach (__('pricing.faq') as $item)
-                <article>
+                <article id="{{ $item['slug'] }}">
                     <h3 class="flex items-center text-lg font-semibold"><x-icon name="question-circle" class="mr-2 text-orange-400" />{{ $item['q'] }}</h3>
                     <div class="faq-answer">{{ $item['a'] }}</div>
                 </article>

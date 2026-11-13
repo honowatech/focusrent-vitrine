@@ -32,7 +32,7 @@
         <h2 class="text-3xl md:text-4xl font-bold text-center mb-10 gradient-text">{{ __('home.features.title') }}</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16 max-w-6xl mx-auto">
             @foreach (__('home.features.items') as $item)
-            <div class="flex flex-col items-center text-center space-y-2">
+            <div id="{{ $item['slug'] }}" class="flex flex-col items-center text-center space-y-2">
                 <span class="feature-icon"><x-icon :name="$item['icon']" /></span>
                 <h3 class="font-semibold text-lg">{{ $item['title'] }}</h3>
                 <p>{{ $item['text'] }}</p>

@@ -23,18 +23,22 @@ return [
     'faq_title' => 'Questions sur les tarifs',
     'faq' => [
         [
+            'slug' => 'prix',
             'q' => 'Quel est le prix de Focus Rent ?',
             'a' => 'Starter coûte 10 000 FCFA par mois pour 1 à 5 logements et 1 utilisateur. Business coûte 28 000 FCFA par mois jusqu’à 20 logements, avec plusieurs utilisateurs. Premium coûte 59 000 FCFA par mois jusqu’à 80 logements, avec plusieurs utilisateurs. Ces montants sont hors taxes.',
         ],
         [
+            'slug' => 'fonctions-par-formule',
             'q' => 'Les fonctions changent-elles selon la formule ?',
             'a' => 'Non. Contrats de bail, tableaux de bord, suivi des loyers et relances, maintenance et support e-mail ou WhatsApp sont inclus dans Starter, Business et Premium. Seuls le nombre de logements et le nombre d’utilisateurs changent.',
         ],
         [
+            'slug' => 'payer-souscrire',
             'q' => 'Comment payer et souscrire ?',
             'a' => 'Par Orange Money ou MTN Mobile Money. Écrivez sur WhatsApp ou utilisez le formulaire de contact : le site vitrine ne prend pas le paiement en ligne. Une facturation annuelle est possible.',
         ],
         [
+            'slug' => 'demo-gratuite',
             'q' => 'La démo est-elle payante ?',
             'a' => 'Non. La démo est gratuite, pour vérifier la formule avant de souscrire.',
         ],
