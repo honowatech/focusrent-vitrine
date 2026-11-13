@@ -12,6 +12,7 @@ class VerifyCsrfToken extends Middleware
      * @var array<int, string>
      */
     protected $except = [
-        //
+        // Journal de la recherche (sendBeacon) : aucune action, rien que des compteurs anonymes.
+        'search/track',
     ];
 }

@@ -2,12 +2,15 @@
     "private": true,
     "type": "module",
     "scripts": {
+        "predev": "php artisan search:index",
         "dev": "vite",
-        "build": "vite build"
+        "build": "php artisan search:index && vite build",
+        "search:index": "php artisan search:index"
     },
     "devDependencies": {
         "axios": "^1.6.4",
         "laravel-vite-plugin": "^1.0.0",
+        "minisearch": "^7.2.0",
         "vite": "^5.0.0"
     },
     "dependencies": {

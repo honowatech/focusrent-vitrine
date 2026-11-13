@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Models\PageView;
 use App\Support\Locales;
+use App\Support\VisitorAgent;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
@@ -59,7 +60,7 @@ class RecordPageView
         }
 
         $agent = (string) $request->userAgent();
-        if ($agent !== '' && preg_match('/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram/i', $agent)) {
+        if ($agent !== '' && VisitorAgent::isBot($agent)) {
             return false;
         }
 

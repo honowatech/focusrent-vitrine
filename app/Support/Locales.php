@@ -91,6 +91,13 @@ class Locales
     {
         $page = self::currentPage();
 
+        // La page de recherche garde la requête d'une langue à l'autre.
+        if ($page === 'search') {
+            $query = request()->query('q');
+
+            return self::route('search', [], $locale).(is_string($query) && $query !== '' ? '?'.http_build_query(['q' => $query]) : '');
+        }
+
         if (! array_key_exists($page, self::pages()) && ! in_array($page, ['llms', 'llms-full'], true)) {
             $page = 'index';
         }
@@ -115,6 +122,16 @@ class Locales
         ];
 
         return $tags;
+    }
+
+    /**
+     * Chemin de la page de résultats de recherche dans la langue (/recherche, /en/search).
+     */
+    public static function searchPath(string $locale): string
+    {
+        $slug = (string) (config('search.slugs.'.$locale) ?? config('search.slugs.'.self::default(), 'search'));
+
+        return $locale === self::default() ? '/'.$slug : '/'.$locale.'/'.$slug;
     }
 
     public static function pathFor(string $page, string $locale): string

@@ -1,4 +1,4 @@
-@props(['title' => null, 'description' => null])
+@props(['title' => null, 'description' => null, 'robots' => null, 'canonical' => null])
 @php
     use App\Support\Locales;
     use App\Support\Seo;
@@ -6,7 +6,9 @@
     $page = Seo::page();
     $title = Seo::title($title ?? null);
     $description = Seo::description($description ?? null);
-    $canonical = Seo::canonical();
+    $canonical = $canonical ?? Seo::canonical();
+    // Page hors index (recherche) : pas d'alternatives hreflang, robots fourni par la page.
+    $indexable = $robots === null;
     $ogImage = Seo::ogImage();
     $localeMeta = Locales::meta();
     $jsonLd = Seo::jsonLd();
@@ -18,14 +20,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{{ $title }}</title>
   <meta name="description" content="{{ $description }}">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="robots" content="{{ $robots ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }}">
   <meta name="author" content="Honowa Technologies">
   <meta name="geo.region" content="CM">
   <meta name="geo.placename" content="Douala">
   <link rel="canonical" href="{{ $canonical }}">
+  @if ($indexable)
   @foreach (Locales::hreflang($page) as $tag)
   <link rel="alternate" hreflang="{{ $tag['hreflang'] }}" href="{{ $tag['href'] }}">
   @endforeach
+  @endif
   <link rel="alternate" type="text/plain" title="llms.txt" href="{{ locale_route('llms') }}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Focus Rent">
@@ -68,6 +72,7 @@
 <body class="min-h-screen antialiased">
     <a href="#main-content" class="skip-link">{{ __('site.skip') }}</a>
     {{ $slot }}
+    <x-search />
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
