@@ -6,7 +6,7 @@ return [
         'title_highlight' => 'without the stress',
         'title_after' => ', built for Africa',
         'subtitle' => 'Simplify how you run your properties, automate rent collection, improve tenant relationships and grow your real-estate portfolio.',
-        'cta' => 'Create my account',
+        'cta' => 'See the demo',
     ],
     'why' => [
         'title' => 'Why choose Focus Rent?',
