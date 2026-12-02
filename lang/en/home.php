@@ -88,7 +88,7 @@ return [
                 'price' => '10,000',
                 'price_value' => '10000',
                 'icon' => 'home',
-                'units' => '1 to 5 units',
+                'units' => '1 to 10 rental spaces',
                 'users' => '1 user',
                 'multi_users' => false,
                 'features' => [
@@ -105,7 +105,7 @@ return [
                 'price' => '28,000',
                 'price_value' => '28000',
                 'icon' => 'home',
-                'units' => 'Up to 20 units',
+                'units' => 'Up to 50 rental spaces',
                 'users' => 'Multiple users',
                 'multi_users' => true,
                 'features' => [
@@ -122,7 +122,7 @@ return [
                 'price' => '59,000',
                 'price_value' => '59000',
                 'icon' => 'building',
-                'units' => 'Up to 80 units',
+                'units' => 'Up to 120 rental spaces',
                 'users' => 'Multiple users',
                 'multi_users' => true,
                 'features' => [

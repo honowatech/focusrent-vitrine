@@ -16,7 +16,7 @@ return [
             'Marché : Afrique, siège à Douala, Cameroun.',
             'Éditeur : Honowa Technologies.',
             'Contact : contact@focusrent.cm · +237 674 97 08 06 · WhatsApp.',
-            'Tarifs mensuels HT : Starter 10 000 FCFA (1–5 logements, 1 utilisateur) ; Business 28 000 FCFA (jusqu’à 20 logements, multi-utilisateurs) ; Premium 59 000 FCFA (jusqu’à 80 logements, multi-utilisateurs).',
+            'Tarifs mensuels HT : Starter 10 000 FCFA (1–10 espaces à louer, 1 utilisateur) ; Business 28 000 FCFA (jusqu’à 50 espaces à louer, multi-utilisateurs) ; Premium 59 000 FCFA (jusqu’à 120 espaces à louer, multi-utilisateurs).',
             'Paiement : Orange Money, MTN Mobile Money ; facturation annuelle possible.',
             'Souscription : via WhatsApp ou le formulaire de contact, pas de paiement en ligne sur le site vitrine.',
             'Page canonique des tarifs : /tarifs (anglais : /en/tarifs). Les alias /pricing et /en/pricing redirigent en 301.',
@@ -26,7 +26,7 @@ return [
         'product_heading' => 'Produit',
         'product' => 'Focus Rent est une application métier (SaaS) de gestion locative. Elle n’est pas une marketplace de biens. Les utilisateurs sont des propriétaires, gestionnaires et agences. Les locataires reçoivent des SMS mais n’achètent pas l’abonnement. Une connexion internet est obligatoire.',
         'audience_heading' => 'Public visé',
-        'audience' => 'Propriétaires de 1 à 80 logements, agences immobilières, gestionnaires de boutiques (ex. marchés à Douala) et bailleurs de la diaspora qui gèrent des biens au Cameroun à distance.',
+        'audience' => 'Propriétaires de 1 à 120 espaces à louer, agences immobilières, gestionnaires de boutiques (ex. marchés à Douala) et bailleurs de la diaspora qui gèrent des biens au Cameroun à distance.',
         'contact_heading' => 'Contact',
         'contact' => [
             'E-mail : contact@focusrent.cm',

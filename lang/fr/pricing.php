@@ -2,13 +2,13 @@
 
 return [
     'title' => 'Tarifs Focus Rent',
-    'lead' => 'Focus Rent coûte 10 000, 28 000 ou 59 000 FCFA par mois, hors taxes. Le prix dépend du nombre de logements gérés et du nombre d’utilisateurs. Les fonctions sont les mêmes sur les trois formules.',
+    'lead' => 'Focus Rent coûte 10 000, 28 000 ou 59 000 FCFA par mois, hors taxes. Le prix dépend du nombre d’espaces à louer gérés et du nombre d’utilisateurs. Les fonctions sont les mêmes sur les trois formules.',
     'plans_title' => 'Les trois formules',
     'compare_title' => 'Comparer les formules',
     'compare_caption' => 'Comparaison des abonnements mensuels Focus Rent, hors taxes, en francs CFA (XAF).',
     'compare_feature' => 'Critère',
     'row_price' => 'Prix mensuel hors taxes',
-    'row_units' => 'Logements inclus',
+    'row_units' => 'Espaces à louer inclus',
     'row_users' => 'Utilisateurs',
     'row_payment' => 'Paiement',
     'payment_value' => 'Orange Money ou MTN Mobile Money',
@@ -24,11 +24,11 @@ return [
     'faq' => [
         [
             'q' => 'Quel est le prix de Focus Rent ?',
-            'a' => 'Starter coûte 10 000 FCFA par mois pour 1 à 5 logements et 1 utilisateur. Business coûte 28 000 FCFA par mois jusqu’à 20 logements, avec plusieurs utilisateurs. Premium coûte 59 000 FCFA par mois jusqu’à 80 logements, avec plusieurs utilisateurs. Ces montants sont hors taxes.',
+            'a' => 'Starter coûte 10 000 FCFA par mois pour 1 à 10 espaces à louer et 1 utilisateur. Business coûte 28 000 FCFA par mois jusqu’à 50 espaces à louer, avec plusieurs utilisateurs. Premium coûte 59 000 FCFA par mois jusqu’à 120 espaces à louer, avec plusieurs utilisateurs. Ces montants sont hors taxes.',
         ],
         [
             'q' => 'Les fonctions changent-elles selon la formule ?',
-            'a' => 'Non. Contrats de bail, tableaux de bord, suivi des loyers et relances, maintenance et support e-mail ou WhatsApp sont inclus dans Starter, Business et Premium. Seuls le nombre de logements et le nombre d’utilisateurs changent.',
+            'a' => 'Non. Contrats de bail, tableaux de bord, suivi des loyers et relances, maintenance et support e-mail ou WhatsApp sont inclus dans Starter, Business et Premium. Seuls le nombre d’espaces à louer et le nombre d’utilisateurs changent.',
         ],
         [
             'q' => 'Comment payer et souscrire ?',

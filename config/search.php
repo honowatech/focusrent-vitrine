@@ -54,7 +54,7 @@ return [
         ['locataire', 'locataires', 'tenant', 'tenants'],
         ['proprietaire', 'bailleur', 'agence', 'gestionnaire', 'landlord', 'agency'],
         ['sms', 'notification', 'notifications', 'relance', 'relances', 'alerte', 'alertes', 'reminder', 'reminders'],
-        ['logement', 'logements', 'appartement', 'maison', 'immeuble', 'unite', 'unites', 'unit', 'units', 'property'],
+        ['logement', 'logements', 'espace', 'espaces', 'space', 'spaces', 'appartement', 'maison', 'immeuble', 'unite', 'unites', 'unit', 'units', 'property'],
         ['demo', 'démo', 'essai', 'test', 'trial'],
         ['whatsapp', 'contact', 'support', 'assistance', 'aide', 'help'],
         ['dashboard', 'tableau de bord', 'statistiques', 'rapport', 'reporting'],
