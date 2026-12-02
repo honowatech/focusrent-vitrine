@@ -2,13 +2,13 @@
 
 return [
     'title' => 'Focus Rent pricing',
-    'lead' => 'Focus Rent costs 10,000, 28,000 or 59,000 XAF per month, before tax. The price depends on how many rental units you manage and how many users you need. All three plans include the same features.',
+    'lead' => 'Focus Rent costs 10,000, 28,000 or 59,000 XAF per month, before tax. The price depends on how many rental spaces you manage and how many users you need. All three plans include the same features.',
     'plans_title' => 'The three plans',
     'compare_title' => 'Compare plans',
     'compare_caption' => 'Comparison of monthly Focus Rent subscriptions, before tax, in Central African CFA francs (XAF).',
     'compare_feature' => 'Feature',
     'row_price' => 'Monthly price before tax',
-    'row_units' => 'Units included',
+    'row_units' => 'Rental spaces included',
     'row_users' => 'Users',
     'row_payment' => 'Payment',
     'payment_value' => 'Orange Money or MTN Mobile Money',
@@ -24,11 +24,11 @@ return [
     'faq' => [
         [
             'q' => 'How much does Focus Rent cost?',
-            'a' => 'Starter is 10,000 XAF per month for 1 to 5 units and 1 user. Business is 28,000 XAF per month for up to 20 units, with multiple users. Premium is 59,000 XAF per month for up to 80 units, with multiple users. Prices exclude tax.',
+            'a' => 'Starter is 10,000 XAF per month for 1 to 10 rental spaces and 1 user. Business is 28,000 XAF per month for up to 50 rental spaces, with multiple users. Premium is 59,000 XAF per month for up to 120 rental spaces, with multiple users. Prices exclude tax.',
         ],
         [
             'q' => 'Do features change by plan?',
-            'a' => 'No. Leases, dashboards, rent tracking and reminders, maintenance, and email or WhatsApp support are included in Starter, Business and Premium. Only the unit limit and the number of users change.',
+            'a' => 'No. Leases, dashboards, rent tracking and reminders, maintenance, and email or WhatsApp support are included in Starter, Business and Premium. Only the rental space limit and the number of users change.',
         ],
         [
             'q' => 'How do I pay and subscribe?',

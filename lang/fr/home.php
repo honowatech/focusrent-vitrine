@@ -2,11 +2,11 @@
 
 return [
     'hero' => [
-        'title_before' => 'La gestion locative',
-        'title_highlight' => 'sans stress',
-        'title_after' => ', optimisée pour l’Afrique',
-        'subtitle' => 'Simplifiez la gestion de vos biens, automatisez la collecte des loyers, améliorez vos relations locataires et propulsez votre patrimoine immobilier.',
-        'cta' => 'Create my account',
+        'title_before' => 'Qui a payé',
+        'title_highlight' => 'à temps',
+        'title_after' => ', combien il reste à encaisser et quels espaces sont libres ?',
+        'subtitle' => 'Gérez vos chambres, studios, appartements, meublés et boutiques au même endroit.',
+        'cta' => 'Voir la démo',
     ],
     'why' => [
         'title' => 'Pourquoi choisir Focus Rent ?',
@@ -80,7 +80,8 @@ return [
         'subtitle' => 'Une offre claire et adaptée à chaque gestionnaire, petit ou grand investisseur.',
         'period' => '/mois',
         'currency' => 'FCFA',
-        'note' => 'Tarifs hors taxes. Facturation annuelle possible.',
+        'note' => 'Plus de 120 espaces à louer ? Contactez-nous pour en discuter',
+        'note_whatsapp' => 'Bonjour, j’ai plus de 120 espaces à louer',
         'choose' => 'Choisir :name',
         'plans' => [
             [
@@ -88,7 +89,7 @@ return [
                 'price' => '10 000',
                 'price_value' => '10000',
                 'icon' => 'home',
-                'units' => '1 à 5 logements',
+                'units' => '1 à 10 espaces à louer',
                 'users' => '01 seul utilisateur',
                 'multi_users' => false,
                 'features' => [
@@ -105,7 +106,7 @@ return [
                 'price' => '28 000',
                 'price_value' => '28000',
                 'icon' => 'home',
-                'units' => 'Jusqu’à 20 logements',
+                'units' => 'Jusqu’à 50 espaces à louer',
                 'users' => 'Multi-utilisateurs',
                 'multi_users' => true,
                 'features' => [
@@ -122,7 +123,7 @@ return [
                 'price' => '59 000',
                 'price_value' => '59000',
                 'icon' => 'building',
-                'units' => 'Jusqu’à 80 logements',
+                'units' => 'Jusqu’à 120 espaces à louer',
                 'users' => 'Multi-utilisateurs',
                 'multi_users' => true,
                 'features' => [

@@ -13,7 +13,7 @@ return [
         ],
         [
             'q' => 'Peut-on gérer plusieurs immeubles ?',
-            'a' => 'Oui. Seul compte le nombre d’appartements ou de maisons (unités de location). Chaque formule a une limite d’unités différente.',
+            'a' => 'Oui. Seul compte le nombre d’espaces à louer (chambres, studios, appartements, meublés, boutiques). Chaque formule a sa propre limite d’espaces à louer.',
         ],
         [
             'q' => 'Comment débuter sur Focus Rent ?',

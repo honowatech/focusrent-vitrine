@@ -8,7 +8,7 @@ return [
         'pricing' => 'Tarifs',
         'about' => 'À propos',
         'faq' => 'FAQ',
-        'demo' => 'Démo',
+        'register' => 'Créer un compte',
         'contact' => 'Contact',
         'search' => 'Rechercher',
         'menu' => 'Ouvrir le menu',
@@ -32,6 +32,7 @@ return [
         'social_linkedin' => 'Page LinkedIn',
     ],
     'demo_url' => 'https://location.focusrent.cm/demo',
+    'register_url' => 'https://location.focusrent.cm/register',
     'maintenance' => [
         'badge' => 'Retour très bientôt',
         'title' => 'Site en maintenance',

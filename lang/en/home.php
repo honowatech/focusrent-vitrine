@@ -2,11 +2,11 @@
 
 return [
     'hero' => [
-        'title_before' => 'Rental management',
-        'title_highlight' => 'without the stress',
-        'title_after' => ', built for Africa',
-        'subtitle' => 'Simplify how you run your properties, automate rent collection, improve tenant relationships and grow your real-estate portfolio.',
-        'cta' => 'Create my account',
+        'title_before' => 'Who paid',
+        'title_highlight' => 'on time',
+        'title_after' => ', how much is left to collect and which spaces are free?',
+        'subtitle' => 'Manage your rooms, studios, apartments, furnished rentals and shops in one place.',
+        'cta' => 'See the demo',
     ],
     'why' => [
         'title' => 'Why choose Focus Rent?',
@@ -80,7 +80,8 @@ return [
         'subtitle' => 'A clear offer for every manager, from small landlords to larger investors.',
         'period' => '/month',
         'currency' => 'XAF',
-        'note' => 'Prices exclude tax. Annual billing available.',
+        'note' => 'More than 120 rental spaces? Contact us to talk it over',
+        'note_whatsapp' => 'Hello, I have more than 120 rental spaces',
         'choose' => 'Choose :name',
         'plans' => [
             [
@@ -88,7 +89,7 @@ return [
                 'price' => '10,000',
                 'price_value' => '10000',
                 'icon' => 'home',
-                'units' => '1 to 5 units',
+                'units' => '1 to 10 rental spaces',
                 'users' => '1 user',
                 'multi_users' => false,
                 'features' => [
@@ -105,7 +106,7 @@ return [
                 'price' => '28,000',
                 'price_value' => '28000',
                 'icon' => 'home',
-                'units' => 'Up to 20 units',
+                'units' => 'Up to 50 rental spaces',
                 'users' => 'Multiple users',
                 'multi_users' => true,
                 'features' => [
@@ -122,7 +123,7 @@ return [
                 'price' => '59,000',
                 'price_value' => '59000',
                 'icon' => 'building',
-                'units' => 'Up to 80 units',
+                'units' => 'Up to 120 rental spaces',
                 'users' => 'Multiple users',
                 'multi_users' => true,
                 'features' => [

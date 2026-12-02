@@ -19,7 +19,7 @@ return [
     'faq' => [
         'nav' => 'FAQ',
         'title' => 'Focus Rent FAQ | Mobile Money, Cameroon law, plans',
-        'description' => 'Answers to common questions about Focus Rent: Mobile Money payments, Cameroon real-estate law, unit limits and how to get started.',
+        'description' => 'Answers to common questions about Focus Rent: Mobile Money payments, Cameroon real-estate law, rental space limits and how to get started.',
     ],
     'contact' => [
         'nav' => 'Contact',
