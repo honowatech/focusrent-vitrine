@@ -27,10 +27,10 @@
                 @if(!empty($link['target'])) target="{{ $link['target'] }}" rel="noopener noreferrer" @endif
                 @if(!empty($link['icon'])) title="{{ $link['label'] }}" @endif
                 @if($link['active'] && !$isButton) aria-current="page" @endif
-                class="{{ $link['active'] && !$isButton ? 'before:absolute before:left-0 before:bottom-0 before:h-0.5 before:w-full before:bg-gradient-to-r before:from-[#7D30FA] before:to-[#FC912C] before:rounded-full' : '' }}{{ !$isButton ? ' hover:before:absolute hover:before:left-0 hover:before:bottom-0 hover:before:h-0.5 hover:before:w-full hover:before:bg-gradient-to-r hover:before:from-[#7D30FA] hover:before:to-[#FC912C] hover:before:rounded-full' : '' }} relative {{ $isButton ? ' btn-gradient inline-flex items-center gap-2 whitespace-nowrap px-3 py-1.5 lg:px-4 lg:py-1 rounded-md font-bold' : '' }}">
+                class="{{ $link['active'] && !$isButton ? 'before:absolute before:left-0 before:bottom-0 before:h-0.5 before:w-full before:bg-gradient-to-r before:from-[#7D30FA] before:to-[#FC912C] before:rounded-full' : '' }}{{ !$isButton ? ' hover:before:absolute hover:before:left-0 hover:before:bottom-0 hover:before:h-0.5 hover:before:w-full hover:before:bg-gradient-to-r hover:before:from-[#7D30FA] hover:before:to-[#FC912C] hover:before:rounded-full' : '' }} relative {{ $isButton ? ' btn-gradient inline-flex items-center gap-2 whitespace-nowrap px-3 py-1.5 rounded-md font-bold' : '' }}">
                 @if(!empty($link['icon']))
                     <x-icon :name="$link['icon']" class="h-4 w-4 shrink-0" />
-                    <span class="sr-only lg:not-sr-only">{{ $link['label'] }}</span>
+                    <span class="sr-only">{{ $link['label'] }}</span>
                 @else
                     {{ $link['label'] }}
                 @endif
@@ -63,8 +63,9 @@
                 @foreach ($links as $link)
                     <a href="{{ $link['href'] }}"
                         @if(!empty($link['target'])) target="{{ $link['target'] }}" rel="noopener noreferrer" @endif
+                        @if(!empty($link['icon'])) title="{{ $link['label'] }}" @endif
                         @if($link['active'] && empty($link['button'])) aria-current="page" @endif
-                        class="{{ $link['active'] && empty($link['button']) ? 'before:absolute before:left-0 before:bottom-0 before:h-0.5 before:w-full before:bg-gradient-to-r before:from-[#7D30FA] before:to-[#FC912C] before:rounded-full' : '' }}{{ empty($link['button']) ? 'hover:before:absolute hover:before:left-0 hover:before:bottom-0 hover:before:h-0.5 hover:before:w-full hover:before:bg-gradient-to-r hover:before:from-[#7D30FA] hover:before:to-[#FC912C] hover:before:rounded-full' : '' }} relative {{ !empty($link['button']) ? ' btn-gradient inline-flex items-center justify-center gap-2 px-4 py-1 rounded-md font-bold' : '' }}">@if(!empty($link['icon']))<x-icon :name="$link['icon']" class="h-4 w-4 shrink-0" />@endif{{ $link['label'] }}</a>
+                        class="{{ $link['active'] && empty($link['button']) ? 'before:absolute before:left-0 before:bottom-0 before:h-0.5 before:w-full before:bg-gradient-to-r before:from-[#7D30FA] before:to-[#FC912C] before:rounded-full' : '' }}{{ empty($link['button']) ? 'hover:before:absolute hover:before:left-0 hover:before:bottom-0 hover:before:h-0.5 hover:before:w-full hover:before:bg-gradient-to-r hover:before:from-[#7D30FA] hover:before:to-[#FC912C] hover:before:rounded-full' : '' }} relative {{ !empty($link['button']) ? ' btn-gradient inline-flex items-center justify-center gap-2 px-4 py-1 rounded-md font-bold' : '' }}">@if(!empty($link['icon']))<x-icon :name="$link['icon']" class="h-5 w-5 shrink-0" /><span class="sr-only">{{ $link['label'] }}</span>@else{{ $link['label'] }}@endif</a>
                 @endforeach
             </nav>
         </div>
