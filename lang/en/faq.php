@@ -16,7 +16,7 @@ return [
         [
             'slug' => 'plusieurs-immeubles',
             'q' => 'Can I manage several buildings?',
-            'a' => 'Yes. What counts is the number of apartments or houses (rental units). Each plan has a different unit limit.',
+            'a' => 'Yes. What counts is the number of rental spaces (rooms, studios, apartments, furnished rentals, shops). Each plan has its own rental space limit.',
         ],
         [
             'slug' => 'demarrer',

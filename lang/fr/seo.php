@@ -19,7 +19,7 @@ return [
     'faq' => [
         'nav' => 'FAQ',
         'title' => 'FAQ Focus Rent | Mobile Money, droit camerounais, abonnements',
-        'description' => 'Réponses aux questions fréquentes sur Focus Rent : paiement Mobile Money, conformité au droit immobilier camerounais, nombre de logements et mise en route.',
+        'description' => 'Réponses aux questions fréquentes sur Focus Rent : paiement Mobile Money, conformité au droit immobilier camerounais, nombre d’espaces à louer et mise en route.',
     ],
     'contact' => [
         'nav' => 'Contact',

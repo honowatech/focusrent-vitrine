@@ -58,7 +58,7 @@ return [
         ['mobile money', 'momo', 'orange money', 'mtn', 'paiement', 'payment'],
         ['sms', 'texto', 'textos', 'text message'],
         ['relance', 'relances', 'rappel', 'reminder', 'reminders', 'follow up'],
-        ['logement', 'logements', 'appartement', 'maison', 'unite', 'immeuble', 'unit', 'units', 'apartment', 'building'],
+        ['logement', 'logements', 'espace', 'espaces', 'space', 'spaces', 'appartement', 'maison', 'unite', 'immeuble', 'unit', 'units', 'apartment', 'building'],
         ['locataire', 'locataires', 'tenant', 'tenants'],
         ['proprietaire', 'bailleur', 'landlord', 'owner'],
         ['demo', 'essai', 'trial'],

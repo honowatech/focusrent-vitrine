@@ -94,7 +94,7 @@ return [
                 'price' => '10 000',
                 'price_value' => '10000',
                 'icon' => 'home',
-                'units' => '1 à 5 logements',
+                'units' => '1 à 10 espaces à louer',
                 'users' => '01 seul utilisateur',
                 'multi_users' => false,
                 'features' => [
@@ -111,7 +111,7 @@ return [
                 'price' => '28 000',
                 'price_value' => '28000',
                 'icon' => 'home',
-                'units' => 'Jusqu’à 20 logements',
+                'units' => 'Jusqu’à 50 espaces à louer',
                 'users' => 'Multi-utilisateurs',
                 'multi_users' => true,
                 'features' => [
@@ -128,7 +128,7 @@ return [
                 'price' => '59 000',
                 'price_value' => '59000',
                 'icon' => 'building',
-                'units' => 'Jusqu’à 80 logements',
+                'units' => 'Jusqu’à 120 espaces à louer',
                 'users' => 'Multi-utilisateurs',
                 'multi_users' => true,
                 'features' => [
