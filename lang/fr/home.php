@@ -6,7 +6,7 @@ return [
         'title_highlight' => 'sans stress',
         'title_after' => ', optimisée pour l’Afrique',
         'subtitle' => 'Simplifiez la gestion de vos biens, automatisez la collecte des loyers, améliorez vos relations locataires et propulsez votre patrimoine immobilier.',
-        'cta' => 'Create my account',
+        'cta' => 'Voir la démo',
     ],
     'why' => [
         'title' => 'Pourquoi choisir Focus Rent ?',
