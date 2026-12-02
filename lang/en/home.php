@@ -2,10 +2,10 @@
 
 return [
     'hero' => [
-        'title_before' => 'Rental management',
-        'title_highlight' => 'without the stress',
-        'title_after' => ', built for Africa',
-        'subtitle' => 'Simplify how you run your properties, automate rent collection, improve tenant relationships and grow your real-estate portfolio.',
+        'title_before' => 'Who paid',
+        'title_highlight' => 'on time',
+        'title_after' => ', how much is left to collect and which spaces are free?',
+        'subtitle' => 'Manage your rooms, studios, apartments, furnished rentals and shops in one place.',
         'cta' => 'See the demo',
     ],
     'why' => [

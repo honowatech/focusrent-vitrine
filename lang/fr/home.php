@@ -2,10 +2,10 @@
 
 return [
     'hero' => [
-        'title_before' => 'La gestion locative',
-        'title_highlight' => 'sans stress',
-        'title_after' => ', optimisée pour l’Afrique',
-        'subtitle' => 'Simplifiez la gestion de vos biens, automatisez la collecte des loyers, améliorez vos relations locataires et propulsez votre patrimoine immobilier.',
+        'title_before' => 'Qui a payé',
+        'title_highlight' => 'à temps',
+        'title_after' => ', combien il reste à encaisser et quels espaces sont libres ?',
+        'subtitle' => 'Gérez vos chambres, studios, appartements, meublés et boutiques au même endroit.',
         'cta' => 'Voir la démo',
     ],
     'why' => [
