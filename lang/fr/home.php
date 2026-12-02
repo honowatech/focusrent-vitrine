@@ -80,7 +80,8 @@ return [
         'subtitle' => 'Une offre claire et adaptée à chaque gestionnaire, petit ou grand investisseur.',
         'period' => '/mois',
         'currency' => 'FCFA',
-        'note' => 'Tarifs hors taxes. Facturation annuelle possible.',
+        'note' => 'Plus de 120 espaces à louer ? Contactez-nous pour en discuter',
+        'note_whatsapp' => 'Bonjour, j’ai plus de 120 espaces à louer',
         'choose' => 'Choisir :name',
         'plans' => [
             [

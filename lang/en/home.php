@@ -80,7 +80,8 @@ return [
         'subtitle' => 'A clear offer for every manager, from small landlords to larger investors.',
         'period' => '/month',
         'currency' => 'XAF',
-        'note' => 'Prices exclude tax. Annual billing available.',
+        'note' => 'More than 120 rental spaces? Contact us to talk it over',
+        'note_whatsapp' => 'Hello, I have more than 120 rental spaces',
         'choose' => 'Choose :name',
         'plans' => [
             [

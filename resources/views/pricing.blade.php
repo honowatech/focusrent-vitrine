@@ -18,7 +18,7 @@
         <section aria-labelledby="plans-title" class="bg-gradient-to-br from-[#21153D] to-black px-4 py-14 md:px-24">
             <h2 id="plans-title" class="mb-10 text-center text-3xl font-bold gradient-text">{{ __('pricing.plans_title') }}</h2>
             <x-pricing-plans />
-            <p class="mt-8 text-center text-xs text-gray-400">{{ __('home.pricing.note') }}</p>
+            <p class="mt-8 text-center text-lg"><a href="{{ __('site.whatsapp_base') }}?text={{ rawurlencode(__('home.pricing.note_whatsapp')) }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-semibold text-[#FC912C] underline underline-offset-4 hover:text-white"><x-icon name="whatsapp" class="h-5 w-5 shrink-0" />{{ __('home.pricing.note') }}</a></p>
         </section>
 
         <section aria-labelledby="compare-title" class="bg-focus-light px-4 py-14 md:px-24">

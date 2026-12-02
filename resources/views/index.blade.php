@@ -84,7 +84,7 @@
         <h2 class="text-3xl md:text-4xl font-bold text-center mb-10 gradient-text">{{ __('home.pricing.title') }}</h2>
         <p class="text-lg text-gray-200 text-center mb-8">{{ __('home.pricing.subtitle') }}</p>
         <x-pricing-plans />
-        <p class="text-xs text-gray-400 text-center mt-8">{{ __('home.pricing.note') }}</p>
+        <p class="text-lg text-center mt-8"><a href="{{ __('site.whatsapp_base') }}?text={{ rawurlencode(__('home.pricing.note_whatsapp')) }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-semibold text-[#FC912C] underline underline-offset-4 hover:text-white"><x-icon name="whatsapp" class="h-5 w-5 shrink-0" />{{ __('home.pricing.note') }}</a></p>
         <p class="text-center mt-4"><a href="{{ locale_route('pricing') }}" class="font-semibold text-[#FC912C] hover:text-white">{{ __('pricing.home_more') }}</a></p>
     </section>
 
