@@ -22,7 +22,7 @@ return [
                 ['type' => 'h3', 'text' => '2.2. Account security'],
                 ['type' => 'p', 'text' => 'You are responsible for your credentials and account activity. Report any unauthorised use. Focus Rent is not liable for losses caused by your failure to protect the account.'],
                 ['type' => 'h3', 'text' => '2.3. Plans'],
-                ['type' => 'p', 'text' => 'The Service is offered as Starter, Business and Premium plans, as described on the pricing page. Features depend on the plan you buy.'],
+                ['type' => 'p', 'text' => 'The Service is offered in several plans, as described on the pricing page. Features depend on the plan you buy.'],
             ],
         ],
         [

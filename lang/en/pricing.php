@@ -2,8 +2,8 @@
 
 return [
     'title' => 'Focus Rent pricing',
-    'lead' => 'Focus Rent costs :prix_liste XAF per month, before tax. The price depends on how many rental spaces you manage and how many users you need. All three plans include the same features.',
-    'plans_title' => 'The three plans',
+    'lead' => 'Focus Rent costs :prix_liste XAF per month, before tax. The price depends on how many rental spaces you manage and how many users you need. Each plan is detailed below.',
+    'plans_title' => 'Our plans',
     'compare_title' => 'Compare plans',
     'compare_caption' => 'Comparison of monthly Focus Rent subscriptions, before tax, in Central African CFA francs (XAF).',
     'compare_feature' => 'Feature',
@@ -29,7 +29,7 @@ return [
         ],
         [
             'q' => 'Do features change by plan?',
-            'a' => 'No. Leases, dashboards, rent tracking and reminders, maintenance, and email or WhatsApp support are included in Starter, Business and Premium. Only the rental space limit and the number of users change.',
+            'a' => 'The comparison table on this page shows, for each plan, the features included, the number of rental spaces and the number of users.',
         ],
         [
             'q' => 'How do I pay and subscribe?',

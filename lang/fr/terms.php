@@ -22,7 +22,7 @@ return [
                 ['type' => 'h3', 'text' => '2.2. Sécurité du compte'],
                 ['type' => 'p', 'text' => 'Vous êtes responsable de vos identifiants et de l’activité du compte. Signalez tout usage non autorisé. Focus Rent n’est pas responsable des pertes liées à un manquement de votre part.'],
                 ['type' => 'h3', 'text' => '2.3. Formules'],
-                ['type' => 'p', 'text' => 'Le Service est proposé en formules Starter, Business et Premium, détaillées sur la page Tarifs. Les fonctionnalités dépendent de la formule souscrite.'],
+                ['type' => 'p', 'text' => 'Le Service est proposé en plusieurs formules, détaillées sur la page Tarifs. Les fonctionnalités dépendent de la formule souscrite.'],
             ],
         ],
         [
