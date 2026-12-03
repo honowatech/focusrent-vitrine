@@ -6,7 +6,7 @@ return [
         'title_highlight' => 'à temps',
         'title_after' => ', combien il reste à encaisser et quels espaces sont libres ?',
         'subtitle' => 'Gérez vos chambres, studios, appartements, meublés et boutiques au même endroit.',
-        'cta' => 'Voir la démo',
+        'cta' => 'Essayer la démo sans compte',
     ],
     'why' => [
         'title' => 'Pourquoi choisir Focus Rent ?',

@@ -6,7 +6,7 @@ return [
         'title_highlight' => 'on time',
         'title_after' => ', how much is left to collect and which spaces are free?',
         'subtitle' => 'Manage your rooms, studios, apartments, furnished rentals and shops in one place.',
-        'cta' => 'See the demo',
+        'cta' => 'Try the demo, no account needed',
     ],
     'why' => [
         'title' => 'Why choose Focus Rent?',
