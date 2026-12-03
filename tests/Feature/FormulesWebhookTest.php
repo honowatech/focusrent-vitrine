@@ -26,7 +26,7 @@ class FormulesWebhookTest extends TestCase
         Http::preventStrayRequests();
     }
 
-    public function test_signature_valide_vide_puis_rechauffe_le_cache(): void
+    public function test_signature_valide_vide_le_cache_sans_rappeler_l_application(): void
     {
         $ancienne = ['version' => 1, 'formules' => [['code' => 'ancienne']]];
         Cache::put(FocusRentApi::CLE, $ancienne, 600);
@@ -34,12 +34,17 @@ class FormulesWebhookTest extends TestCase
         Http::fake(['https://app.test/api/v1/formules' => Http::response(self::reponseFormules())]);
 
         // search:index écrit dans public/search : on ne l'exécute pas ici.
+        // Il part après la réponse (terminating), que le test HTTP exécute.
         Artisan::shouldReceive('call')->once()->with('search:index')->andReturn(0);
 
         $this->envoyer()->assertNoContent();
 
-        Http::assertSentCount(1);
-        $this->assertSame(self::reponseFormules(), Cache::get(FocusRentApi::CLE));
+        // L'application, qui attend notre réponse, n'est pas rappelée.
+        Http::assertNothingSent();
+        $this->assertNull(Cache::get(FocusRentApi::CLE));
+
+        // Le visiteur suivant relit l'API.
+        $this->assertSame(self::reponseFormules(), app(FocusRentApi::class)->formules());
     }
 
     public function test_reussit_meme_si_l_application_et_l_index_echouent(): void

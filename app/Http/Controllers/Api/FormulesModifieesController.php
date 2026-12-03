@@ -49,18 +49,26 @@ class FormulesModifieesController extends Controller
         $api->oublier();
         Formules::reinitialiser();
 
-        // Réchauffe le cache tout de suite : formules() ne lève jamais
-        // d'exception et retombe sur la dernière réponse connue si
-        // l'application ne répond pas.
-        $api->formules();
-
-        try {
-            Artisan::call('search:index');
-        } catch (Throwable $e) {
-            Log::warning('Webhook formules : échec de la reconstruction de l\'index de recherche', [
-                'erreur' => $e->getMessage(),
-            ]);
-        }
+        /*
+         * On répond 204 tout de suite, SANS rappeler l'application ici :
+         * elle envoie ce webhook pendant l'enregistrement de la formule et
+         * attend notre réponse. La rappeler maintenant, c'est risquer
+         * qu'elle soit encore occupée (un seul processus, transaction pas
+         * encore validée) : l'appel échouait au bout du délai et la
+         * vitrine gardait l'ancienne version 60 s (constaté le 03/12/2026).
+         *
+         * Le prochain visiteur relira l'API. L'index de recherche, qui cite
+         * les prix, est reconstruit après l'envoi de la réponse.
+         */
+        app()->terminating(function () {
+            try {
+                Artisan::call('search:index');
+            } catch (Throwable $e) {
+                Log::warning('Webhook formules : échec de la reconstruction de l\'index de recherche', [
+                    'erreur' => $e->getMessage(),
+                ]);
+            }
+        });
 
         return response('', 204);
     }
