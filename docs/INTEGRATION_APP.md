@@ -1,11 +1,25 @@
 # Intégration vitrine ↔ application Focus Rent
 
-Plan du 02/12/2026. Objectif : les formules affichées sur la vitrine sont
-**celles de l'application**, et « Choisir une formule » **déclenche la
-souscription et le paiement** au lieu d'ouvrir WhatsApp.
+Plan du 02/12/2026, mis à jour le 03/12/2026 avec les décisions du
+propriétaire. Objectif : les formules affichées sur la vitrine sont
+**celles de l'application, paramétrées depuis l'application**, et
+« Choisir une formule » **déclenche la souscription et le paiement** au
+lieu d'ouvrir WhatsApp.
 
-Dépôts : `honowatech/focusrent-vitrine` (ce dépôt, `focusrent.cm`) et
-`honowatech/focusrent` (l'application, `location.focusrent.cm`).
+Dépôts : `honowatech/focusrent-vitrine` (vitrine, `focusrent.cm`) et
+`honowatech/focusrent` (application, `location.focusrent.cm`). Ce fichier
+existe à l'identique dans les deux dépôts (`docs/INTEGRATION_APP.md` de la
+vitrine, `docs/INTEGRATION_VITRINE.md` de l'application) : toute
+modification se reporte dans les deux.
+
+## 0. Décisions prises (03/12/2026)
+
+| # | Sujet | Décision |
+|---|---|---|
+| D1 | Essai ou paiement | **1 mois d'essai gratuit pour tous** les nouveaux inscrits (30 jours au lieu de 14). Le bailleur **peut payer tout de suite** s'il le souhaite : la formule payée démarre à la fin de l'essai, aucun jour n'est perdu. |
+| D2 | Contenu des formules | **Tout ce que la carte de la vitrine affiche se règle depuis l'application** (nom, prix, période, mentions d'espaces et d'utilisateurs, avantages, icônes, ordre, mise en avant, visibilité, fr et en). Les limites (10 / 50 / 120 espaces, 1 utilisateur) restent **des mentions commerciales**, pas des contrôles techniques. Après la mise à jour, l'exploitant personnalise lui-même les formules. |
+| D3 | Création des formules | Les formules **Starter, Business et Premium sont créées par une migration** de l'application avec le contenu actuel de la vitrine, pour qu'elles existent partout (local, préproduction, production) sans saisie manuelle. |
+| D4 | Paiement | Uniquement dans l'application (tunnel MamoniPay existant). La vitrine ne détient aucun secret et ne crée aucun compte. |
 
 ## 1. État des lieux
 
@@ -13,285 +27,376 @@ Dépôts : `honowatech/focusrent-vitrine` (ce dépôt, `focusrent.cm`) et
 
 | Élément | Où | Constat |
 |---|---|---|
-| Formules | `lang/{fr,en}/home.php` → `pricing.plans` | Codées en dur : Starter 10 000, Business 28 000, Premium 59 000 FCFA/mois, avec espaces, utilisateurs, avantages. |
-| Bouton « Choisir X » | `resources/views/components/pricing-plans.blade.php:19` | Lien `wa.me` avec un message prérempli. |
-| Prix réutilisés | `app/Support/Seo.php:230` (JSON-LD `Offer`), `SeoController.php:165` (llms.txt), `SearchIndex.php:82` | Lisent `price_value` dans les fichiers de langue. |
+| Formules | `lang/{fr,en}/home.php` → `pricing.plans` | Codées en dur : Starter 10 000, Business 28 000, Premium 59 000 FCFA/mois, espaces, utilisateurs, cinq avantages. |
+| Carte | `resources/views/components/pricing-plans.blade.php` | Cinq avantages à icônes fixes par position ; icône d'espace `home`/`building` ; icône `user`/`users`. |
+| Bouton « Choisir X » | `pricing-plans.blade.php:19` | Lien `wa.me` avec un message prérempli. |
+| Prix réutilisés | `pricing.blade.php:33` (tableau comparatif), `app/Support/Seo.php:243` (JSON-LD `Offer`), `SeoController.php:165` (llms.txt), `SearchIndex.php:82` | Lisent les fichiers de langue. |
 | Liens vers l'app | `lang/*/site.php` : `register_url`, `demo_url` | URL absolues `https://location.focusrent.cm/...`. |
+| Essai | `lang/*/terms.php:63` | « Un essai gratuit peut être proposé » : sans durée. |
 
-### Application (déjà en place, voir `docs/ABONNEMENT.md` de l'app)
+### Application (voir `docs/ABONNEMENT.md`)
 
-- Formules en base : `super_admin_abonnement` (`titre`, `montant`,
-  `accumulateur` × `type_periode`, `periode_grace`, `statut`,
-  `est_interne`), scope `Abonnement::vendables()`, gérées par l'exploitant
-  sur `/superadmin/Sa-abonnement`.
-- Inscription `/register` → `CreationBailleur::creer()` pose un **essai
-  gratuit de 14 jours**.
-- Paiement **MamoniPay (PayMe)** : grille `Sc-transaction.create`, puis
-  `?formule={id}&duree={1|3|6|12}` = récapitulatif + numéro Mobile Money,
-  `store` → push sur le téléphone → page d'attente `Sc-transaction.attente`
-  → crédit idempotent (`ReglementAbonnement`). **Exige une session.**
-- `routes/api.php` : seulement les callbacks de paiement ; aucune API
-  publique de lecture. Sanctum est installé.
-- Les formules ne portent **aucune limite** (espaces, utilisateurs) : la
-  décision n° 5 d'`ABONNEMENT.md` les a laissées hors périmètre.
+- Formules : `super_admin_abonnement` (`titre`, `montant`, `accumulateur` ×
+  `type_periode`, `periode_grace`, `statut`, `est_interne`), scope
+  `Abonnement::vendables()`, CRUD exploitant `/superadmin/Sa-abonnement`
+  (vues `superadmin/pages/abonnement/{create,edit,index,info}`).
+- Essai : `config('abonnement.essai_jours')` = 14
+  (`ABONNEMENT_ESSAI_JOURS`), posé par `CreationBailleur::creer()`.
+- Paiement MamoniPay : `Sc-transaction.create?formule={id}&duree={1|3|6|12}`
+  → numéro Mobile Money → `store` → page d'attente → crédit idempotent
+  (`ReglementAbonnement`, qui ne raccourcit jamais `date_fin`). Exige une
+  session.
+- Aucune API publique de lecture ; aucune notion de contenu commercial sur
+  les formules.
 
-## 2. Principe retenu
+## 2. Principe
 
-> **La vitrine affiche, l'application encaisse.**
-
-La vitrine ne détient aucun secret de paiement, ne crée pas de compte et ne
-touche pas à l'argent. Elle :
-
-1. **lit** les formules vendables par une API publique en lecture seule de
-   l'application (prix, durées, identifiant stable) et les fusionne avec
-   son contenu marketing (avantages, icônes, traductions) ;
-2. **envoie** le visiteur qui choisit une formule vers une URL de
-   souscription de l'application, porteuse de la formule et de la durée ;
-3. l'application **mémorise l'intention**, fait s'inscrire (ou se
-   connecter) le visiteur, puis l'amène **directement** au récapitulatif
-   de paiement de la formule choisie, déjà existant.
-
-Pourquoi pas un paiement directement sur la vitrine (saisie du numéro
-MoMo sur `focusrent.cm`, appel serveur à serveur) : il faudrait créer le
-compte bailleur depuis la vitrine (courriel, mot de passe), dupliquer la
-validation, la page d'attente et le suivi des statuts, et partager un
-secret entre les deux serveurs. Le parcours « handoff » réutilise 100 % du
-tunnel MamoniPay testé (≈ 60 tests) et garde un seul endroit où l'argent
-est traité. Une version « paiement intégré » reste possible plus tard
-(§ 7).
+> **L'application décrit et encaisse, la vitrine affiche et oriente.**
 
 ```
-Vitrine (focusrent.cm)                       Application (location.focusrent.cm)
-───────────────────────                      ────────────────────────────────────
- GET /api/v1/formules  ───────────────────▶  FormulePubliqueController (cache 10 min)
-   ◀── JSON [code, titre, montant, durées]
-
- Carte « Business » ── clic ──▶  GET /souscrire/business?duree=1&lang=fr&src=vitrine
-                                   │ session['souscription'] = {formule, durée, src}
-                                   ├─ invité  → /register (bandeau « Formule Business »)
-                                   │             → après inscription ↓
-                                   └─ connecté ↓
-                                 Sc-transaction.create?formule=ID&duree=1
-                                   → numéro MoMo → push → attente → succès
+Application (location.focusrent.cm)            Vitrine (focusrent.cm)
+───────────────────────────────────            ──────────────────────
+ Exploitant : Sa-abonnement
+   prix, période, carte vitrine fr/en
+        │
+ GET /api/v1/formules  ◀──────────────────────  FocusRentApi (cache 10 min,
+   JSON : cartes complètes, essai_jours ───────▶  repli dernière valeur connue)
+        │                                          │
+ (option) webhook « formules modifiées » ─────▶   vide le cache
+                                                   │
+                                     Carte « Business » ── clic
+ GET /souscrire/business?duree=1&lang=fr&src=vitrine  ◀─┘
+   session['souscription'] = {formule, durée, origine}
+   ├─ invité   → /register (bandeau « Business, 1 mois d'essai offert »)
+   │              inscription → essai 30 j posé → ↓
+   └─ connecté ↓
+ Page « Votre formule » : [Payer maintenant] ou [Commencer mon mois d'essai]
+   Payer → Sc-transaction.create?formule=ID&duree=1 → MoMo → attente → succès
+           (la formule démarre à la fin de l'essai)
 ```
 
-## 3. Correspondance des formules
+## 3. Modèle de données de la formule (application)
 
-### 3.1 Identifiant stable : `code`
+### 3.1 Nouvelles colonnes de `super_admin_abonnement`
 
-Le `titre` est modifiable et traduisible, l'`id` diffère entre local,
-préproduction et production. On ajoute à `super_admin_abonnement` une
-colonne **`code`** (slug unique, nullable, ex. `starter`, `business`,
-`premium`), saisie par l'exploitant dans le formulaire de formule.
-
-La vitrine indexe son contenu marketing par ce même `code` :
-
-```php
-// lang/fr/home.php
-'plans' => [
-    'starter'  => ['name' => 'Starter',  'units' => '1 à 10 espaces à louer', 'features' => [...], ...],
-    'business' => [...],
-    'premium'  => [...],
-],
-```
-
-### 3.2 Qui fait foi
-
-| Donnée | Source | Repli si l'API ne répond pas |
+| Colonne | Type | Rôle |
 |---|---|---|
-| Liste des formules affichées, ordre | **Application** (`vendables()` + `code` renseigné) | Formules des fichiers de langue |
-| Prix, devise, périodicité, durées proposées | **Application** | `price_value` des fichiers de langue (dernière valeur connue en cache) |
-| Nom commercial, avantages, icônes, nb d'espaces, utilisateurs | **Vitrine** (traductions fr/en) | — |
-| Formule sans contenu vitrine | Affichée avec le titre de l'app et des avantages génériques (ou masquée : à trancher, décision D3) | — |
+| `code` | string(40), unique, nullable | Identifiant stable partagé avec la vitrine (`starter`, `business`, `premium`). Indépendant de l'`id` et du titre. |
+| `ordre` | unsigned int, défaut 0 | Ordre d'affichage (grille de l'app et vitrine). |
+| `mise_en_avant` | bool, défaut false | Carte mise en avant (classe `selected` de la vitrine, aujourd'hui la première). |
+| `afficher_vitrine` | bool, défaut false | La formule apparaît sur la vitrine (en plus d'être `vendables()`). |
+| `vitrine` | JSON, nullable | Contenu de la carte, par langue (ci-dessous). |
 
-### 3.3 À aligner dans l'application avant la mise en ligne
+Pas de colonne de limite contrôlée (décision D2) : `nb_espaces` et
+`multi_utilisateurs` ne sont que du texte et une icône dans `vitrine`.
 
-Créer (ou renommer) en production trois formules vendables mensuelles :
-`starter` 10 000, `business` 28 000, `premium` 59 000 XAF,
-`accumulateur = 1`, `type_periode = mois`. Désactiver les autres formules
-vendables, ou leur donner un `code` si la vitrine doit les montrer.
+### 3.2 Contenu `vitrine` (JSON)
+
+```json
+{
+  "icone_espaces": "home",
+  "icone_utilisateurs": "user",
+  "fr": {
+    "nom": "Starter",
+    "espaces": "1 à 10 espaces à louer",
+    "utilisateurs": "01 seul utilisateur",
+    "avantages": [
+      {"icone": "folder-open",  "texte": "Gestion des contrats de bail"},
+      {"icone": "bell",         "texte": "Tableaux de bord"},
+      {"icone": "file-invoice", "texte": "Suivi des loyers et relances automatiques"},
+      {"icone": "file-invoice", "texte": "Maintenance et interventions"},
+      {"icone": "message",      "texte": "Support e-mail et WhatsApp"}
+    ],
+    "bouton": "Choisir Starter",
+    "badge": null
+  },
+  "en": { "nom": "Starter", "espaces": "1 to 10 rental units", "...": "..." }
+}
+```
+
+- Icônes : **liste blanche** des icônes disponibles dans la vitrine
+  (`resources/svg/*.svg` de la vitrine), recopiée dans
+  `config/vitrine.php` de l'app (`icones`) ; toute autre valeur est
+  refusée à la validation.
+- Langues : celles de la vitrine (`fr`, `en`) ; `fr` obligatoire, `en`
+  facultatif (repli sur `fr` côté vitrine).
+- Bornes : `nom` 40 car., `espaces`/`utilisateurs` 80, 1 à 8 avantages de
+  120 car., `bouton` 40, `badge` 30 (ex. « Le plus choisi »). Texte brut
+  uniquement (échappé à l'affichage des deux côtés).
+- Cast `array` sur le modèle, ajout à `$fillable`/`$visible` avec `code`,
+  `ordre`, `mise_en_avant`, `afficher_vitrine`.
+
+### 3.3 Migration de création des formules (décision D3)
+
+Migration `…_creer_les_formules_de_la_vitrine.php`, **idempotente** :
+
+- pour chaque `code` (`starter` 10 000, `business` 28 000, `premium`
+  59 000 XAF ; `accumulateur = 1`, `type_periode = mois`,
+  `periode_grace` = valeur des formules existantes ou 3 jours, `statut = 1`,
+  `est_interne = false`, `afficher_vitrine = true`, `ordre` 1-2-3,
+  `mise_en_avant` sur Starter comme aujourd'hui) ;
+- si une formule de ce `code` existe déjà → ne rien toucher (l'exploitant
+  a pu la personnaliser) ;
+- sinon, si une formule vendable de même `titre` (insensible à la casse)
+  existe → lui poser le `code` et le contenu `vitrine`, **sans changer son
+  prix** (journaliser l'écart s'il diffère) ;
+- sinon → la créer avec le contenu fr/en recopié des fichiers
+  `lang/{fr,en}/home.php` de la vitrine au 03/12/2026.
+- `down()` : retire les colonnes ; ne supprime aucune formule (des
+  transactions peuvent les référencer).
+
+Les autres formules vendables existantes restent vendables dans l'app mais
+`afficher_vitrine = false` : l'exploitant décide de les montrer.
+
+### 3.4 Essai d'un mois (décision D1)
+
+- `config/abonnement.php` : `essai_jours` défaut **30**
+  (`ABONNEMENT_ESSAI_JOURS=30` dans `.env.example` et
+  `docs/DEPLOIEMENT.md`). « 1 mois » = 30 jours, pour un calcul identique
+  quel que soit le mois d'inscription.
+- Remplacer les `14` en dur de `CreationBailleur.php:34` et `:83` par la
+  seule config ; vérifier `InscriptionTest` et tout texte « 14 jours ».
+- Ne s'applique qu'aux **nouvelles** inscriptions ; les essais en cours ne
+  sont pas rallongés (à confirmer si l'exploitant veut l'inverse : une
+  commande `abonnements:prolonger-essais --jours=16` suffirait).
+- Le titre de la formule d'essai (`essai_titre`) devient « Essai gratuit
+  (1 mois) » dans les deux langues.
 
 ## 4. Travaux dans l'application (`honowatech/focusrent`)
 
-### Lot P1 : API publique des formules
+### Lot P1 : formules paramétrables pour la vitrine
 
-- Migration : `super_admin_abonnement.code` (string 40, unique, nullable)
-  + `ordre` (int, défaut 0) — `ordre` est déjà prévu au lot A3 ; ajouter
-  `code` à `$fillable`/`$visible`, au formulaire et à la validation
-  (`alpha_dash`, unique hors soft-deleted) d'`AbonnementController`.
-- Route `GET /api/v1/formules` (dans `routes/api.php`, `throttle:60,1`),
-  contrôleur `Api\FormulePubliqueController@index` :
+- Migrations du § 3.1 et § 3.3 ; essai d'un mois (§ 3.4).
+- `config/vitrine.php` : `url` (`VITRINE_URL`, défaut
+  `https://focusrent.cm`), `langues` (`fr`, `en`), `icones` (liste
+  blanche), `webhook_secret`.
+- `AbonnementController` (`store`, `update`, `recap_*`) et vues
+  `create`/`edit` : nouvel encadré **« Carte sur la vitrine »** :
+  - interrupteur « Afficher sur la vitrine », `code` (alpha_dash, unique
+    hors soft-deleted, non modifiable une fois la formule affichée, pour ne
+    pas casser les liens), `ordre`, « Mettre en avant » ;
+  - onglets **Français / English** : nom, mention d'espaces, mention
+    d'utilisateurs, avantages (liste réordonnable, icône choisie dans un
+    menu, ajout/suppression), texte du bouton, badge ;
+  - icônes d'espaces et d'utilisateurs ;
+  - **aperçu en direct** de la carte avec les couleurs de la vitrine
+    (dégradé violet/orange), prix et période compris ;
+  - bouton « Copier le français vers l'anglais » pour démarrer une
+    traduction.
+- Corrections déjà listées au lot A3 d'`ABONNEMENT.md` et indispensables
+  ici : `update` ne force plus `statut = 1`, `est_interne` et
+  `type_periode` contrôlés.
+- Liste `Sa-abonnement` : colonnes « Vitrine » (oui/non) et « Ordre ».
+- Grille de paiement de l'app (`Sc-transaction.create`) : triée par
+  `ordre` puis `montant`, et affiche les mêmes avantages (même source,
+  cohérence entre ce qui est vendu et ce qui est annoncé).
+- Tests : validation (icône hors liste, `fr` manquant, 9 avantages, code en
+  double), migration idempotente (relancée, formule renommée, prix
+  différent conservé), essai de 30 jours à l'inscription, aperçu.
+
+### Lot P2 : API publique des formules
+
+- `GET /api/v1/formules` dans `routes/api.php`, `throttle:60,1`,
+  contrôleur `Api\FormulePubliqueController@index`. Formules
+  `vendables()` **et** `afficher_vitrine` **et** `code` renseigné, triées
+  par `ordre` :
 
   ```json
   {
     "version": 1,
     "devise": "XAF",
-    "essai_jours": 14,
+    "essai_jours": 30,
     "durees": [1, 3, 6, 12],
     "formules": [
       {
-        "code": "business",
-        "titre": "Business",
-        "montant": 28000,
-        "periode": {"nombre": 1, "unite": "mois", "libelle": "1 mois"},
-        "ordre": 2,
-        "url_souscription": "https://location.focusrent.cm/souscrire/business"
+        "code": "starter",
+        "montant": 10000,
+        "periode": {"nombre": 1, "unite": "mois"},
+        "ordre": 1,
+        "mise_en_avant": true,
+        "url_souscription": "https://location.focusrent.cm/souscrire/starter",
+        "icone_espaces": "home",
+        "icone_utilisateurs": "user",
+        "contenu": {
+          "fr": {"nom": "Starter", "periode": "/mois", "espaces": "…", "utilisateurs": "…", "avantages": [{"icone": "bell", "texte": "…"}], "bouton": "Choisir Starter", "badge": null},
+          "en": {"nom": "Starter", "periode": "/month", "...": "..."}
+        }
       }
     ],
-    "maj": "2026-12-02T10:00:00+01:00"
+    "maj": "2026-12-03T10:00:00+01:00"
   }
   ```
 
-  Seules les formules `vendables()` avec un `code` ; aucun champ interne
-  (`id`, `periode_grace`, statistiques). Réponse en cache
-  (`Cache::remember`, 10 min), vidé par un observer sur `Abonnement`
-  (création, mise à jour, suppression). En-têtes `Cache-Control: public,
-  max-age=300` et `ETag`.
-- Pas d'authentification : ce sont des prix publics. Pas de CORS
-  nécessaire, la vitrine appelle côté serveur.
-- Tests : forme du JSON, essai et formules inactives exclus, formule sans
-  `code` exclue, cache vidé à la modification.
+  Aucun champ interne (`id`, `periode_grace`, `statut`, statistiques).
+  `periode` traduite via `Abonnement::libelleDuree()` dans chaque langue.
+- Cache applicatif (`Cache::remember`, 10 min) vidé par un
+  `AbonnementObserver` (saved, deleted, restored) ; en-têtes
+  `Cache-Control: public, max-age=300` et `ETag` (304 si inchangé).
+- Pas d'authentification (prix publics), pas de CORS (appel serveur à
+  serveur).
+- Tests : forme du JSON, essai/inactives/non affichées exclues, langue
+  `en` absente → repli `fr`, cache vidé à la modification, ETag.
 
-### Lot P2 : URL de souscription et reprise après inscription
+### Lot P3 : souscription depuis la vitrine
 
-- Route web publique `GET /souscrire/{code}` (hors `Check_Sa_Client_Error`,
-  `throttle`) : valide `code` (formule vendable), `duree`
-  (`Transaction::dureeValide`), `lang` (langues de `config/langues.php`),
-  `src` (liste blanche : `vitrine`) ; range
-  `session(['souscription' => [...]])` ; puis :
-  - **invité** → `/register` (ou `/login` si `?compte=1`) ;
-  - **connecté gestionnaire** → `Sc-transaction.create?formule={id}&duree=…` ;
-  - **connecté employé / locataire** → page « Demandez au propriétaire » ;
-  - **session démo** → sortie de la démo puis `/register` (le middleware
-    `hors_demo` bloque l'inscription en démo).
-- `/register` et `/login` : bandeau « Vous avez choisi la formule
-  Business — 28 000 FCFA/mois » lu dans la session, lien « changer ».
-- Après inscription (`RegisterController::registered()`) et après
-  connexion (`LoginController::authenticated()`) : si
-  `session('souscription')` existe, la consommer (`pull`) et rediriger vers
-  le récapitulatif de paiement ; sinon comportement actuel.
-- **Articulation avec l'essai gratuit** (décision D1) : l'essai reste posé
-  à l'inscription ; le paiement immédiat **prolonge** à partir de la fin
-  de l'essai (`ReglementAbonnement` ne raccourcit jamais `date_fin`). Le
-  récapitulatif doit l'afficher : « Votre formule démarre le 16/12/2026,
-  à la fin de vos 14 jours d'essai ». Le bouton « Plus tard, commencer
-  l'essai » mène à `/home`.
-- Origine : colonne `super_admin_transaction.origine` (nullable,
-  `vitrine`) et `super_admin_client.origine` posées depuis la session, pour
-  mesurer la conversion côté exploitant.
-- S'appuie sur le lot A2 prévu (`/abonnement/bienvenue`) : si A2 est fait
-  avant, la redirection après inscription saute l'étape de bienvenue
-  quand une formule est déjà choisie.
-- Tests : invité → inscription → récapitulatif de la bonne formule ;
-  connecté → récapitulatif direct ; code inconnu / formule retirée →
-  grille ; durée invalide → 1 ; employé ; démo ; la session n'est
-  consommée qu'une fois.
+- Route web publique `GET /souscrire/{code}` (hors
+  `Check_Sa_Client_Error`, `throttle:30,1`) : valide le `code` (formule
+  vendable), `duree` (`Transaction::dureeValide`), `lang` (langues de
+  `config/langues.php`), `src` (liste blanche : `vitrine`) ; range
+  `session(['souscription' => [...]])`, change la langue ; puis :
+  - **invité** → `/register` (ou `/login` via le lien « J'ai déjà un
+    compte ») ;
+  - **gestionnaire connecté** → page « Votre formule » ;
+  - **employé / locataire connecté** → « Demandez au propriétaire de
+    votre agence » ;
+  - **session de démonstration** → sortie de la démo puis `/register`
+    (`hors_demo` bloque l'inscription en démo).
+  - code inconnu ou formule retirée → `/register` sans formule, avec un
+    message neutre.
+- `/register` et `/login` : bandeau « Formule Business, 28 000 FCFA/mois.
+  Votre premier mois est offert. » lu dans la session (contenu `vitrine`
+  de la formule), lien « changer de formule » vers la page Tarifs de la
+  vitrine.
+- `RegisterController::registered()` et `LoginController::authenticated()`
+  : si `session('souscription')`, la consommer (`pull`) et rediriger vers
+  la page « Votre formule ».
+- **Page « Votre formule »** (`/abonnement/formule`, gestionnaires) — elle
+  préfigure l'étape `/abonnement/bienvenue` du lot A2 et la remplace quand
+  une formule est choisie :
+  - « Votre mois d'essai gratuit est actif jusqu'au 02/01/2027. »
+  - récapitulatif de la formule choisie (carte identique à la vitrine) ;
+  - **[Payer maintenant]** → `Sc-transaction.create?formule={id}&duree=…`,
+    avec la mention « Votre formule démarrera le 02/01/2027, à la fin de
+    votre essai » (calcul existant de `TransactionController::periode()`) ;
+  - **[Commencer mon mois d'essai]** → `/home` ; la formule choisie reste
+    proposée en premier dans « Mon abonnement » et dans le bandeau de
+    fin d'essai (lot A2).
+- Origine : `super_admin_client.origine` et
+  `super_admin_transaction.origine` (string nullable, `vitrine`), plus
+  `super_admin_client.formule_souhaitee_id` (nullable) pour que
+  l'exploitant voie la formule choisie et relance avant la fin de l'essai.
+- Tests : invité → inscription → essai 30 j → page « Votre formule » de
+  la bonne formule → paiement simulé (`MAMONIPAY_PILOTE=simulation`) →
+  `date_fin` = fin d'essai + 1 mois ; « commencer l'essai » ; connecté →
+  page directe ; employé ; démo ; code inconnu ; session consommée une
+  seule fois ; `duree` invalide → 1.
 
-### Lot P3 (optionnel) : prévenir la vitrine d'un changement de prix
+### Lot P4 (recommandé) : prévenir la vitrine d'un changement
 
-Webhook sortant `POST https://focusrent.cm/api/app/formules-modifiees`,
-signé HMAC-SHA256 (`X-FocusRent-Signature`, secret partagé
-`VITRINE_WEBHOOK_SECRET`), déclenché par l'observer de P1 (job en file,
-3 tentatives). Sans P3, la vitrine se met à jour au plus tard à
-l'expiration de son cache (10 min) : P3 n'est utile que si ce délai gêne.
+Webhook sortant `POST {VITRINE_URL}/api/app/formules-modifiees`, corps
+`{"maj": "…"}`, signé HMAC-SHA256 (`X-FocusRent-Signature: sha256=…`,
+horodatage `X-FocusRent-Timestamp`, refus au-delà de 5 min), secret
+partagé `VITRINE_WEBHOOK_SECRET`. Émis par l'`AbonnementObserver` via un
+job en file (3 tentatives, attente croissante), regroupé (un seul envoi
+par minute). Recommandé maintenant que l'exploitant personnalise les
+cartes : il voit le résultat sur la vitrine immédiatement au lieu
+d'attendre 10 min. Bouton « Rafraîchir la vitrine » dans `Sa-abonnement`
+qui émet le même webhook.
 
-## 5. Travaux dans la vitrine (ce dépôt)
+## 5. Travaux dans la vitrine (`honowatech/focusrent-vitrine`)
 
-### Lot V1 : client de l'API et fusion des formules
+### Lot V1 : formules lues depuis l'application
 
-- `config/focusrent.php` :
-  `app_url` (`FOCUSRENT_APP_URL`, défaut `https://location.focusrent.cm`),
-  `formules_ttl` (600 s), `timeout` (3 s), `webhook_secret`.
-  `register_url` et `demo_url` de `lang/*/site.php` en dérivent.
+- `config/focusrent.php` : `app_url` (`FOCUSRENT_APP_URL`, défaut
+  `https://location.focusrent.cm`), `formules_ttl` (600 s), `timeout`
+  (3 s), `webhook_secret`. `register_url` et `demo_url` en dérivent.
 - `App\Support\FocusRentApi` (façade `Http`) : `formules()` →
-  `Cache::remember('focusrent.formules', ttl)` ; en cas d'échec (timeout,
-  5xx, JSON invalide), renvoie la **dernière valeur connue** (clé
-  `focusrent.formules.last`, sans expiration) puis, à défaut, `null` ;
-  journalise l'échec sans bloquer la page.
-- `App\Support\Formules::pour(string $locale): array` : fusionne les
-  formules de l'API (prix, période, URL) avec le contenu marketing indexé
-  par `code` ; si l'API est muette, renvoie les formules des fichiers de
-  langue telles qu'aujourd'hui. **Seul point d'entrée** pour les vues, le
-  SEO et la recherche.
-- Remplacer les lectures directes de `__('home.pricing.plans')` :
-  `pricing-plans.blade.php`, `pricing.blade.php:33` (tableau comparatif),
-  `Seo.php:243`, `SeoController.php:165`, `SearchIndex.php:82`.
-- Restructurer `lang/{fr,en}/home.php` → `plans` indexé par `code`,
-  supprimer les clés `whatsapp` des formules.
-- Formatage du prix : `number_format($montant, 0, ',', ' ')` en fr,
-  `','` en en ; période depuis `periode.libelle` traduite.
-- Commande `php artisan focusrent:formules --refresh` (vide le cache et
-  affiche ce que l'API renvoie) ; à lancer au déploiement. Penser à
-  `search:index`, qui indexe les prix au build.
-- Tests (`Http::fake`) : fusion, repli sur la dernière valeur, repli sur
-  les fichiers de langue, formule sans contenu vitrine, formatage fr/en,
-  JSON-LD avec le prix de l'API.
+  `Cache::remember('focusrent.formules', ttl)` avec `If-None-Match` ; en
+  cas d'échec (timeout, 5xx, JSON invalide ou `version` inconnue), renvoie
+  la **dernière valeur valide** (`focusrent.formules.last`, sans
+  expiration) ; journalise sans bloquer la page.
+- `App\Support\Formules::pour(string $locale): array` — **seul point
+  d'entrée** des vues, du SEO et de la recherche :
+  1. réponse de l'API → cartes dans la langue demandée (repli `fr`) ;
+  2. sinon → contenu des fichiers de langue (gardé comme **secours**, plus
+     comme source).
+  Prix formaté selon la langue (`10 000` / `10,000`), icône inconnue →
+  icône par défaut, avantages en nombre variable.
+- `pricing-plans.blade.php` réécrit : boucle sur les avantages et leurs
+  icônes, badge, carte mise en avant selon `mise_en_avant`, grille à 1, 2,
+  3 ou 4 colonnes selon le nombre de formules.
+- Brancher `pricing.blade.php:33` (tableau comparatif), `Seo.php:243`
+  (JSON-LD, prix de l'API), `SeoController.php:165` (llms.txt) et
+  `SearchIndex.php:82` sur `Formules::pour()`.
+- `lang/{fr,en}/home.php` : `plans` indexé par `code`, clés `whatsapp`
+  des formules supprimées ; libellés génériques conservés (`currency`,
+  `title`, `note`…).
+- Essai : sous les cartes, « Premier mois offert, puis paiement par
+  Orange Money ou MTN MoMo. Sans engagement. » avec la valeur
+  `essai_jours` de l'API (30 → « 1 mois ») ; FAQ et `terms.php:63`
+  mis à jour (« 1 mois d'essai gratuit »).
+- Commande `php artisan focusrent:formules --refresh` (vide le cache,
+  affiche la réponse) ; au déploiement, avant `search:index`.
+- Tests (`Http::fake`) : rendu depuis l'API, repli dernière valeur, repli
+  fichiers de langue, langue `en` absente, icône inconnue, 2 et 4
+  formules, JSON-LD.
 
 ### Lot V2 : bouton « Choisir » vers la souscription
 
-- `pricing-plans.blade.php` : le bouton pointe vers
-  `url_souscription?duree=1&lang={locale}&src=vitrine` (+ `utm_*` si
-  présents dans la session de visite), `target` identique au bouton
-  « Créer un compte » du menu.
-- Sélecteur de durée (1, 3, 6, 12 mois) sur la page Tarifs si l'app
-  propose plusieurs durées (`durees` de l'API) ; prix total affiché,
-  calculé à partir du montant mensuel. Facultatif pour la première
-  livraison.
-- Mention sous les cartes : « 14 jours d'essai gratuit, puis paiement par
-  Orange Money ou MTN MoMo » (valeur `essai_jours` de l'API).
-- Le lien WhatsApp **« Plus de 120 espaces à louer ? »** reste : c'est un
-  devis sur mesure, pas une formule. Les CTA « Demander une démo »
-  (`pricing.blade.php:105`, `about.blade.php:92`) aussi.
-- Suivi : enregistrer le clic (« formule choisie : business ») dans le
-  suivi existant (`RecordPageView` / table `page_views` ou nouvelle table
-  `plan_clicks`) et l'afficher dans l'admin Visites.
-- Mode secours : si `formules()` renvoie `null` **et** que l'option
-  `FOCUSRENT_CTA_SECOURS=whatsapp` est active, le bouton revient au lien
-  WhatsApp actuel ; sinon il pointe vers `/souscrire/{code}` (l'app
-  saura répondre même si son API a été lente).
+- Bouton → `url_souscription?duree=1&lang={locale}&src=vitrine`, même
+  onglet ; texte = `bouton` de la carte.
+- Sélecteur de durée (1, 3, 6, 12 mois, `durees` de l'API) sur la page
+  Tarifs : facultatif pour la première livraison.
+- Le lien WhatsApp **« Plus de 120 espaces à louer ? »** reste (devis sur
+  mesure), comme les CTA « Demander une démo ».
+- Suivi du clic « formule choisie » dans le suivi des visites existant
+  (`page_views`, ou table `plan_clicks`), visible dans l'admin Visites.
+- Secours : si l'API n'a jamais répondu, le bouton pointe quand même vers
+  `{app_url}/souscrire/{code}` (l'app sait traiter un code inconnu).
 
-### Lot V3 (si P3) : réception du webhook
+### Lot V3 (avec P4) : réception du webhook
 
-- `POST /api/app/formules-modifiees` hors CSRF, `throttle:30,1`, vérifie
-  la signature (`hash_equals`), vide `focusrent.formules`, relance
-  `search:index` en file. Répond 204.
+`POST /api/app/formules-modifiees`, hors CSRF, `throttle:30,1`, vérifie
+horodatage et signature (`hash_equals`), vide `focusrent.formules`,
+relance `search:index` en file, répond 204. Tests : signature valide,
+invalide, périmée.
 
-## 6. Ordre, déploiement, vérifications
+## 6. Ordre et déploiement
 
-| Étape | Dépôt | Dépend de |
-|---|---|---|
-| P1 API formules + `code` | app | — |
-| Saisie des codes `starter`/`business`/`premium` en production | app (exploitant) | P1 |
-| V1 client + fusion (bouton encore WhatsApp) | vitrine | P1 déployé |
-| P2 `/souscrire/{code}` + reprise après inscription | app | P1 |
-| V2 bouton vers `/souscrire` | vitrine | P2 déployé |
-| P3 / V3 webhook | les deux | facultatif |
+| Étape | Dépôt | Dépend de | Effet visible |
+|---|---|---|---|
+| P1 formules paramétrables + création des 3 formules + essai 1 mois | app | — | Encadré « Carte sur la vitrine » dans Sa-abonnement ; nouveaux inscrits : 30 j |
+| P2 API `/api/v1/formules` | app | P1 | — |
+| **Personnalisation par l'exploitant** | app (interface) | P1 | — |
+| V1 vitrine lit l'API (bouton encore WhatsApp) | vitrine | P2 en production | Cartes pilotées par l'app ; mention « 1 mois offert » |
+| P3 `/souscrire/{code}` + page « Votre formule » | app | P1 | — |
+| V2 bouton vers la souscription | vitrine | P3 en production | Fin du WhatsApp sur les formules |
+| P4 / V3 webhook | les deux | P2 / V1 | Mise à jour immédiate |
 
-Chaque étape est déployable seule : V1 ne change rien de visible si les
-prix concordent ; V2 n'est activé qu'une fois P2 en ligne.
+Chaque étape se déploie seule. Variables à ajouter : app
+`ABONNEMENT_ESSAI_JOURS=30`, `VITRINE_URL`, `VITRINE_WEBHOOK_SECRET` ;
+vitrine `FOCUSRENT_APP_URL`, `FOCUSRENT_WEBHOOK_SECRET` (même valeur).
 
-Recette de bout en bout (préproduction avec `MAMONIPAY_PILOTE=simulation`
-dans l'app) :
+## 7. Recette de bout en bout
 
-1. Modifier le prix de Business dans l'app → visible sur la vitrine en
-   moins de 10 min (ou immédiatement avec P3), JSON-LD compris.
-2. Couper l'app → la vitrine affiche les derniers prix connus, sans
+Préproduction, app en `MAMONIPAY_PILOTE=simulation` :
+
+1. Après `migrate` : Starter, Business et Premium existent, affichées sur
+   la vitrine avec le contenu actuel ; relancer la migration ne change
+   rien.
+2. L'exploitant modifie le prix, un avantage et son icône, ajoute un badge
+   et un 6ᵉ avantage sur Business → vitrine à jour (immédiatement avec P4,
+   sinon ≤ 10 min), fr et en, JSON-LD compris.
+3. Il masque Premium de la vitrine → la vitrine montre 2 cartes ; Premium
+   reste payable dans l'app.
+4. App coupée → la vitrine affiche les dernières cartes connues, sans
    erreur.
-3. Visiteur anonyme → « Choisir Business » → inscription avec bandeau →
-   récapitulatif Business 1 mois → numéro de test → page d'attente →
-   succès → `date_fin` = fin d'essai + 1 mois, `origine = vitrine`.
-4. Bailleur déjà connecté → « Choisir Premium » → récapitulatif direct.
-5. Anglais : `/en/tarifs` → `lang=en` → app en anglais.
-6. Essai réel avec un petit montant sur le compte marchand MamoniPay
-   (encore à obtenir, décision n° 6 d'`ABONNEMENT.md` de l'app).
+5. Visiteur anonyme → « Choisir Business » → inscription avec bandeau
+   → page « Votre formule », essai jusqu'à J+30 → « Payer maintenant »
+   → numéro de test → attente → succès → `date_fin` = J+30 + 1 mois,
+   `origine = vitrine`.
+6. Même parcours avec « Commencer mon mois d'essai » → `/home`, essai de
+   30 j, Business proposée en premier dans « Mon abonnement ».
+7. Bailleur déjà connecté → « Choisir Premium » → page « Votre formule »
+   directe. Employé → message « Demandez au propriétaire ».
+8. `/en/tarifs` → cartes en anglais → app en anglais.
+9. Essai réel à petit montant avec le compte marchand MamoniPay (encore à
+   obtenir, décision n° 6 d'`ABONNEMENT.md`).
 
-## 7. Décisions à prendre
+## 8. Points encore ouverts
 
 | # | Question | Proposition |
 |---|---|---|
-| D1 | Formule choisie sur la vitrine : payer tout de suite ou essai d'abord ? | Essai posé à l'inscription **et** paiement proposé tout de suite (non bloquant), la formule démarrant à la fin de l'essai. Alternative : sans essai quand une formule est choisie. |
-| D2 | Limites des formules (10 / 50 / 120 espaces, 1 seul utilisateur pour Starter) | Aujourd'hui annoncées par la vitrine mais **non appliquées** par l'app. À ajouter dans l'app (`max_espaces`, `max_utilisateurs` sur la formule, contrôle à la création d'un local / d'un utilisateur) et à exposer dans l'API ; la vitrine les afficherait alors depuis l'API. Chantier séparé, mais à trancher avant de vendre en libre-service. |
-| D3 | Formule vendable dans l'app sans contenu vitrine | Ne l'afficher que si elle a un `code` **et** un contenu dans la vitrine. |
-| D4 | Ouvrir l'app dans un nouvel onglet ? | Même onglet pour la souscription (moins d'abandons), contrairement au bouton du menu. |
-| D5 | Paiement intégré à la vitrine plus tard ? | Pas avant d'avoir mesuré l'abandon sur le parcours actuel ; il exigerait une API authentifiée de création de compte et d'initiation de paiement côté app. |
-| D6 | Domaine de la session | Les deux sites sont sur des sous-domaines différents : aucun partage de cookie n'est nécessaire, l'intention passe dans l'URL. |
+| O1 | Rallonger à 30 j les essais de 14 j en cours ? | Non par défaut ; commande ponctuelle si souhaité. |
+| O2 | Le paiement immédiat pendant l'essai démarre-t-il à la fin de l'essai ou tout de suite (essai perdu) ? | À la fin de l'essai (comportement actuel de `ReglementAbonnement`, plus juste pour le client). |
+| O3 | Paiement intégré directement à la vitrine, plus tard ? | Pas avant d'avoir mesuré l'abandon du parcours actuel (origine `vitrine` + clics). |
