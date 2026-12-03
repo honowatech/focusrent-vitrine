@@ -92,7 +92,7 @@ class SearchIndex
                 'excerpt' => $plan['units'].'. '.$plan['users'].'.',
                 'body' => $plan['units'].'. '.$plan['users'].'. '.$features.' '.__('pricing.payment_value').'.',
                 'domain' => $domain,
-                'price' => $plan['price'].' '.$plan['currency'].' '.$plan['period'],
+                'price' => $plan['price'].' '.$plan['currency'].$plan['period'],
                 'units' => $plan['units'],
                 'users' => $plan['users'],
             ], stripPrices: false);

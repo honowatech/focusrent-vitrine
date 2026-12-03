@@ -20,7 +20,7 @@ return [
         'Le paiement se fait par Orange Money ou MTN Mobile Money. Ce site n’encaisse pas de carte bancaire.',
         'Choisissez une formule : vous créez votre compte et profitez de :essai d’essai gratuit. Vous pouvez payer tout de suite ou à la fin de l’essai, sans perdre de jours. La démo est gratuite.',
     ],
-    'faq_plan_line' => ':name : :price :currency :period (:details).',
+    'faq_plan_line' => ':name : :price :currency:period (:details).',
     'faq_title' => 'Questions sur les tarifs',
     'faq' => [
         [

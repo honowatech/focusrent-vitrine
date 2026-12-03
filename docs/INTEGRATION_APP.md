@@ -324,6 +324,15 @@ corps JSON `{"maj": "<ISO8601>"}`, en-têtes `X-FocusRent-Timestamp:
 Réponses : 204 accepté, 401 horodatage (> 300 s, passé ou futur) ou
 signature invalide, 503 si `FOCUSRENT_WEBHOOK_SECRET` n'est pas configuré.
 
+Recette de bout en bout faite le 03/12/2026 (app `claude/lucid-noether-y0yq5k`
+en local, sqlite, `MAMONIPAY_PILOTE=simulation` ; vitrine branchée dessus) :
+cartes servies par l'API ; clic « Choisir Business » → `/register` avec le
+bandeau de la formule → page « Votre formule » (essai jusqu'à J+30) →
+« Payer maintenant » → numéro MoMo → attente → succès ; `date_fin` = fin
+d'essai + 1 mois, `origine = vitrine` sur le bailleur et la transaction ;
+prix et badge modifiés dans l'app → vitrine à jour aussitôt par webhook
+(cartes, FAQ, JSON-LD).
+
 Déploiement de la vitrine : renseigner `FOCUSRENT_APP_URL` et
 `FOCUSRENT_WEBHOOK_SECRET`, puis `php artisan focusrent:formules --refresh`
 (code 1 si l'API ne répond pas) avant `npm run build` (qui relance

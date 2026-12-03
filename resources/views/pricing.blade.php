@@ -46,7 +46,7 @@
                             <tr class="border-b border-gray-800">
                                 <th scope="row" class="px-4 py-3 font-semibold text-white">{{ __('pricing.row_price') }}</th>
                                 @foreach ($plans as $plan)
-                                <td class="px-4 py-3">{{ $plan['price'] }} {{ $plan['currency'] }} {{ $plan['period'] }}</td>
+                                <td class="px-4 py-3">{{ $plan['price'] }} {{ $plan['currency'] }}{{ $plan['period'] }}</td>
                                 @endforeach
                             </tr>
                             <tr class="border-b border-gray-800">

@@ -189,7 +189,7 @@ class FormulesTest extends TestCase
     {
         Http::fake(['app.test/api/v1/formules' => Http::response($this->reponse())]);
 
-        $this->get('/tarifs')->assertSee('Business Plus : 31 500 FCFA /mois', false);
+        $this->get('/tarifs')->assertSee('Business Plus : 31 500 FCFA/mois', false);
         $this->get('/llms.txt')->assertOk()->assertSee('Business Plus 31 500 FCFA', false);
     }
 }

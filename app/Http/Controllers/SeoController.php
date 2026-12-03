@@ -164,7 +164,7 @@ class SeoController extends Controller
         $add('');
         foreach (\App\Support\Formules::pour() as $plan) {
             $details = array_filter([$plan['units'], $plan['users'], ...array_column($plan['features'], 'text')], fn ($part) => $part !== '');
-            $add('- **'.$plan['name'].'**: '.$plan['price'].' '.$plan['currency'].' '.$plan['period'].' — '.implode('; ', $details));
+            $add('- **'.$plan['name'].'**: '.$plan['price'].' '.$plan['currency'].$plan['period'].' — '.implode('; ', $details));
         }
         $add('');
         $add(__('home.pricing.trial', ['duree' => \App\Support\Formules::libelleEssai()]));

@@ -20,7 +20,7 @@ return [
         'Pay with Orange Money or MTN Mobile Money. This website does not take card payments.',
         'Choose a plan: you create your account and get a :essai free trial. Pay right away or at the end of the trial without losing any days. The demo is free.',
     ],
-    'faq_plan_line' => ':name: :price :currency :period (:details).',
+    'faq_plan_line' => ':name: :price :currency:period (:details).',
     'faq_title' => 'Pricing questions',
     'faq' => [
         [
