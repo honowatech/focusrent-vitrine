@@ -295,6 +295,40 @@ qui émet le même webhook.
 
 ## 5. Travaux dans la vitrine (`honowatech/focusrent-vitrine`)
 
+### État côté vitrine (03/12/2026)
+
+V1, V2 et V3 sont **livrés** sur la branche `claude/festive-noether-1plnqo`
+de la vitrine (76 tests, dont `FormulesTest`, `FormulesWebhookTest`,
+`SyncFormulesCommandTest`). Écarts par rapport à ce qui suit :
+
+- pas d'`If-None-Match`/ETag côté vitrine : le cache de 10 min et le
+  webhook suffisent ;
+- `search:index` est relancé de façon synchrone par le webhook (quelques
+  millisecondes), pas en file ;
+- les textes de langue n'écrivent plus aucun prix : marqueurs `:prix_min`,
+  `:prix_max`, `:prix_liste`, `:tarifs`, `:essai` (titre et description
+  SEO, chapeau de la page Tarifs, llms.txt) et `:formules` (FAQ),
+  remplis par `Formules::remplir()` / `Formules::faqTarifs()` ;
+- l'URL `url_souscription` de l'API n'est suivie que si elle pointe vers
+  l'hôte de `FOCUSRENT_APP_URL` ; sinon la vitrine reconstruit
+  `{app_url}/souscrire/{code}` ;
+- les paramètres `utm_source`, `utm_medium`, `utm_campaign` de la visite
+  sont ajoutés au lien de souscription ;
+- le sélecteur de durée et le suivi des clics ne sont pas faits (le lien
+  porte `data-plan="{code}"` pour un suivi ultérieur).
+
+Contrat exact du webhook (P4 ↔ V3) : `POST {VITRINE_URL}/api/app/formules-modifiees`,
+corps JSON `{"maj": "<ISO8601>"}`, en-têtes `X-FocusRent-Timestamp:
+<secondes unix>` et `X-FocusRent-Signature: sha256=<hex>` où
+`hex = hash_hmac('sha256', timestamp . '.' . corps_brut, secret)`.
+Réponses : 204 accepté, 401 horodatage (> 300 s, passé ou futur) ou
+signature invalide, 503 si `FOCUSRENT_WEBHOOK_SECRET` n'est pas configuré.
+
+Déploiement de la vitrine : renseigner `FOCUSRENT_APP_URL` et
+`FOCUSRENT_WEBHOOK_SECRET`, puis `php artisan focusrent:formules --refresh`
+(code 1 si l'API ne répond pas) avant `npm run build` (qui relance
+`search:index`).
+
 ### Lot V1 : formules lues depuis l'application
 
 - `config/focusrent.php` : `app_url` (`FOCUSRENT_APP_URL`, défaut

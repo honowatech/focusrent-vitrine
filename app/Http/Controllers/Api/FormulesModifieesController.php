@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Support\FocusRentApi;
+use App\Support\Formules;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Artisan;
@@ -46,6 +47,7 @@ class FormulesModifieesController extends Controller
         }
 
         $api->oublier();
+        Formules::reinitialiser();
 
         // Réchauffe le cache tout de suite : formules() ne lève jamais
         // d'exception et retombe sur la dernière réponse connue si
