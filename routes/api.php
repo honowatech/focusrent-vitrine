@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\FormulesModifieesController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -17,3 +18,9 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+// Webhook signé de l'application Focus Rent : les formules ont changé,
+// on vide le cache de la vitrine (voir docs/INTEGRATION_APP.md, lot V3).
+Route::post('/app/formules-modifiees', FormulesModifieesController::class)
+    ->middleware('throttle:30,1')
+    ->name('api.formules-modifiees');

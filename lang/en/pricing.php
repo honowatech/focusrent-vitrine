@@ -2,8 +2,8 @@
 
 return [
     'title' => 'Focus Rent pricing',
-    'lead' => 'Focus Rent costs 10,000, 28,000 or 59,000 XAF per month, before tax. The price depends on how many rental spaces you manage and how many users you need. All three plans include the same features.',
-    'plans_title' => 'The three plans',
+    'lead' => 'Focus Rent costs :prix_liste XAF per month, before tax. The price depends on how many rental spaces you manage and how many users you need. Each plan is detailed below.',
+    'plans_title' => 'Our plans',
     'compare_title' => 'Compare plans',
     'compare_caption' => 'Comparison of monthly Focus Rent subscriptions, before tax, in Central African CFA francs (XAF).',
     'compare_feature' => 'Feature',
@@ -18,21 +18,22 @@ return [
         'Prices are monthly and exclude tax. The currency is the Central African CFA franc (ISO code XAF).',
         'Annual billing is available on request.',
         'Pay with Orange Money or MTN Mobile Money. This website does not take card payments.',
-        'Subscribe by WhatsApp or the contact form. The demo is free.',
+        'Choose a plan: you create your account and get a :essai free trial. Pay right away or at the end of the trial without losing any days. The demo is free.',
     ],
+    'faq_plan_line' => ':name: :price :currency:period (:details).',
     'faq_title' => 'Pricing questions',
     'faq' => [
         [
             'q' => 'How much does Focus Rent cost?',
-            'a' => 'Starter is 10,000 XAF per month for 1 to 10 rental spaces and 1 user. Business is 28,000 XAF per month for up to 50 rental spaces, with multiple users. Premium is 59,000 XAF per month for up to 120 rental spaces, with multiple users. Prices exclude tax.',
+            'a' => ':formules Prices exclude tax. Every plan starts with a :essai free trial.',
         ],
         [
             'q' => 'Do features change by plan?',
-            'a' => 'No. Leases, dashboards, rent tracking and reminders, maintenance, and email or WhatsApp support are included in Starter, Business and Premium. Only the rental space limit and the number of users change.',
+            'a' => 'The comparison table on this page shows, for each plan, the features included, the number of rental spaces and the number of users.',
         ],
         [
             'q' => 'How do I pay and subscribe?',
-            'a' => 'With Orange Money or MTN Mobile Money. Message us on WhatsApp or use the contact form: this marketing site does not check out by card. Annual billing is available.',
+            'a' => 'Click “Choose” under a plan: you create your Focus Rent account and your :essai free trial starts. You then pay with Orange Money or MTN Mobile Money, right away or at the end of the trial: the paid plan starts when the trial ends. Annual billing is available.',
         ],
         [
             'q' => 'Is the demo free?',
@@ -40,7 +41,7 @@ return [
         ],
     ],
     'cta_title' => 'Choose a plan',
-    'cta_text' => 'The demo shows the product before you pay. To subscribe, tell us which plan you want.',
+    'cta_text' => 'The demo shows the product before you sign up. To subscribe, choose a plan above.',
     'cta_demo' => 'Request a free demo',
     'cta_contact' => 'Contact support',
     'cta_whatsapp' => 'Hello! I am on the Focus Rent pricing page and I would like a demo.',

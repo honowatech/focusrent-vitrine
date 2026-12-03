@@ -109,7 +109,7 @@ class SeoController extends Controller
 
         foreach (array_keys(Locales::pages()) as $page) {
             $label = __('seo.'.$page.'.nav');
-            $desc = __('seo.'.$page.'.description');
+            $desc = \App\Support\Formules::remplir((string) __('seo.'.$page.'.description'));
             $add('- ['.$label.']('.locale_route($page).'): '.$desc);
         }
 
@@ -134,7 +134,7 @@ class SeoController extends Controller
             $add('## '.__('ai.llms.facts_heading'));
             $add('');
             foreach (__('ai.llms.facts') as $fact) {
-                $add('- '.$fact);
+                $add('- '.\App\Support\Formules::remplir((string) $fact));
             }
 
             return implode("\n", $lines)."\n";
@@ -157,24 +157,27 @@ class SeoController extends Controller
         $add('');
         $add('## '.__('pricing.title'));
         $add('');
-        $add(__('pricing.lead'));
+        $add(\App\Support\Formules::remplir((string) __('pricing.lead')));
         $add('');
         $add(__('pricing.compare_caption'));
         $add('URL: '.locale_route('pricing'));
         $add('');
-        foreach (__('home.pricing.plans') as $plan) {
-            $add('- **'.$plan['name'].'**: '.$plan['price'].' '.__('home.pricing.currency').' '.__('home.pricing.period').' — '.$plan['units'].'; '.$plan['users'].'; '.implode('; ', $plan['features']));
+        foreach (\App\Support\Formules::pour() as $plan) {
+            $details = array_filter([$plan['units'], $plan['users'], ...array_column($plan['features'], 'text')], fn ($part) => $part !== '');
+            $add('- **'.$plan['name'].'**: '.$plan['price'].' '.$plan['currency'].$plan['period'].' — '.implode('; ', $details));
         }
+        $add('');
+        $add(__('home.pricing.trial', ['duree' => \App\Support\Formules::libelleEssai()]));
         $add('');
         $add(__('home.pricing.note'));
         $add('');
-        foreach (__('pricing.billing') as $line) {
+        foreach (\App\Support\Formules::facturation() as $line) {
             $add('- '.$line);
         }
         $add('');
         $add('## '.__('pricing.faq_title'));
         $add('');
-        foreach (__('pricing.faq') as $item) {
+        foreach (\App\Support\Formules::faqTarifs() as $item) {
             $add('### '.$item['q']);
             $add($item['a']);
             $add('');

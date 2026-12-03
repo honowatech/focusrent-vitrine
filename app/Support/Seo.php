@@ -17,12 +17,12 @@ class Seo
 
     public static function title(?string $override = null): string
     {
-        return $override ?: (string) __('seo.'.self::page().'.title');
+        return $override ?: Formules::remplir((string) __('seo.'.self::page().'.title'));
     }
 
     public static function description(?string $override = null): string
     {
-        return $override ?: (string) __('seo.'.self::page().'.description');
+        return $override ?: Formules::remplir((string) __('seo.'.self::page().'.description'));
     }
 
     public static function canonical(): string
@@ -173,7 +173,7 @@ class Seo
                             'text' => $item['a'],
                         ],
                     ];
-                }, __('pricing.faq')),
+                }, Formules::faqTarifs()),
             ];
         }
 
@@ -221,25 +221,37 @@ class Seo
         $seller = rtrim(config('app.url'), '/').'/#organization';
 
         return array_map(function (array $plan) use ($seller) {
-            $anchor = locale_route('pricing').'#'.strtolower($plan['name']);
+            $anchor = locale_route('pricing').'#'.$plan['code'];
 
             return [
                 '@type' => 'Offer',
                 'name' => 'Focus Rent '.$plan['name'],
                 'url' => $anchor,
-                'price' => $plan['price_value'],
+                'price' => (string) $plan['price_value'],
                 'priceCurrency' => 'XAF',
                 'availability' => 'https://schema.org/InStock',
-                'description' => $plan['units'].'. '.$plan['users'].'. '.implode('; ', $plan['features']),
+                'description' => self::planDescription($plan),
                 'seller' => ['@id' => $seller],
                 'priceSpecification' => [
                     '@type' => 'UnitPriceSpecification',
-                    'price' => $plan['price_value'],
+                    'price' => (string) $plan['price_value'],
                     'priceCurrency' => 'XAF',
                     'unitText' => 'MONTH',
                     'valueAddedTaxIncluded' => false,
                 ],
             ];
-        }, __('home.pricing.plans'));
+        }, Formules::pour());
+    }
+
+    /**
+     * « 1 à 10 espaces. 01 seul utilisateur. Avantage; avantage ».
+     */
+    protected static function planDescription(array $plan): string
+    {
+        return implode('. ', array_filter([
+            $plan['units'],
+            $plan['users'],
+            implode('; ', array_column($plan['features'], 'text')),
+        ], fn ($part) => $part !== ''));
     }
 }

@@ -2,8 +2,8 @@
 
 return [
     'title' => 'Tarifs Focus Rent',
-    'lead' => 'Focus Rent coûte 10 000, 28 000 ou 59 000 FCFA par mois, hors taxes. Le prix dépend du nombre d’espaces à louer gérés et du nombre d’utilisateurs. Les fonctions sont les mêmes sur les trois formules.',
-    'plans_title' => 'Les trois formules',
+    'lead' => 'Focus Rent coûte :prix_liste FCFA par mois, hors taxes. Le prix dépend du nombre d’espaces à louer gérés et du nombre d’utilisateurs. Le détail de chaque formule figure ci-dessous.',
+    'plans_title' => 'Nos formules',
     'compare_title' => 'Comparer les formules',
     'compare_caption' => 'Comparaison des abonnements mensuels Focus Rent, hors taxes, en francs CFA (XAF).',
     'compare_feature' => 'Critère',
@@ -18,21 +18,22 @@ return [
         'Les prix sont mensuels et hors taxes, en francs CFA (code ISO XAF).',
         'Une facturation annuelle est possible sur demande.',
         'Le paiement se fait par Orange Money ou MTN Mobile Money. Ce site n’encaisse pas de carte bancaire.',
-        'La souscription passe par WhatsApp ou le formulaire de contact. La démo est gratuite.',
+        'Choisissez une formule : vous créez votre compte et profitez de :essai d’essai gratuit. Vous pouvez payer tout de suite ou à la fin de l’essai, sans perdre de jours. La démo est gratuite.',
     ],
+    'faq_plan_line' => ':name : :price :currency:period (:details).',
     'faq_title' => 'Questions sur les tarifs',
     'faq' => [
         [
             'q' => 'Quel est le prix de Focus Rent ?',
-            'a' => 'Starter coûte 10 000 FCFA par mois pour 1 à 10 espaces à louer et 1 utilisateur. Business coûte 28 000 FCFA par mois jusqu’à 50 espaces à louer, avec plusieurs utilisateurs. Premium coûte 59 000 FCFA par mois jusqu’à 120 espaces à louer, avec plusieurs utilisateurs. Ces montants sont hors taxes.',
+            'a' => ':formules Les prix sont hors taxes. Chaque formule commence par :essai d’essai gratuit.',
         ],
         [
             'q' => 'Les fonctions changent-elles selon la formule ?',
-            'a' => 'Non. Contrats de bail, tableaux de bord, suivi des loyers et relances, maintenance et support e-mail ou WhatsApp sont inclus dans Starter, Business et Premium. Seuls le nombre d’espaces à louer et le nombre d’utilisateurs changent.',
+            'a' => 'Le tableau comparatif de cette page indique, pour chaque formule, les fonctions incluses, le nombre d’espaces à louer et le nombre d’utilisateurs.',
         ],
         [
             'q' => 'Comment payer et souscrire ?',
-            'a' => 'Par Orange Money ou MTN Mobile Money. Écrivez sur WhatsApp ou utilisez le formulaire de contact : le site vitrine ne prend pas le paiement en ligne. Une facturation annuelle est possible.',
+            'a' => 'Cliquez sur « Choisir » sous la formule : vous créez votre compte Focus Rent et votre essai gratuit de :essai démarre. Vous payez ensuite par Orange Money ou MTN Mobile Money, tout de suite ou à la fin de l’essai : la formule payée démarre à la fin de l’essai. Une facturation annuelle est possible.',
         ],
         [
             'q' => 'La démo est-elle payante ?',
@@ -40,7 +41,7 @@ return [
         ],
     ],
     'cta_title' => 'Choisir une formule',
-    'cta_text' => 'La démo permet de voir le logiciel avant de payer. Pour souscrire, indiquez la formule souhaitée.',
+    'cta_text' => 'La démo permet de voir le logiciel avant de vous inscrire. Pour souscrire, choisissez une formule ci-dessus.',
     'cta_demo' => 'Demander une démo gratuite',
     'cta_contact' => 'Écrire au support',
     'cta_whatsapp' => 'Bonjour ! Je viens de la page tarifs de Focus Rent et je souhaite une démo.',

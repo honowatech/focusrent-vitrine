@@ -8,8 +8,8 @@ return [
     ],
     'pricing' => [
         'nav' => 'Tarifs',
-        'title' => 'Tarifs Focus Rent | 10 000 à 59 000 FCFA par mois',
-        'description' => 'Abonnements Focus Rent au Cameroun : Starter 10 000, Business 28 000 et Premium 59 000 FCFA par mois hors taxes. Paiement Orange Money ou MTN Mobile Money.',
+        'title' => 'Tarifs Focus Rent | :prix_min à :prix_max FCFA par mois',
+        'description' => 'Abonnements Focus Rent au Cameroun de :prix_min à :prix_max FCFA par mois hors taxes, :essai d’essai gratuit. Paiement Orange Money ou MTN Mobile Money.',
     ],
     'about' => [
         'nav' => 'À propos',

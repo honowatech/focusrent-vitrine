@@ -18,7 +18,7 @@ class SeoAndLocaleTest extends TestCase
         $response->assertSee('hreflang="en"', false);
         $response->assertSee('hreflang="x-default"', false);
         $response->assertSee('application/ld+json', false);
-        $response->assertSee('La gestion locative', false);
+        $response->assertSee('Qui a payé', false);
         $response->assertHeader('Content-Language', 'fr');
     }
 
