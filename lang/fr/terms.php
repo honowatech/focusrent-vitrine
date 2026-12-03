@@ -60,7 +60,7 @@ return [
                 ['type' => 'h3', 'text' => '5.3. Modification des tarifs'],
                 ['type' => 'p', 'text' => 'Les tarifs peuvent changer après notification, à la période de facturation suivante.'],
                 ['type' => 'h3', 'text' => '5.4. Essai'],
-                ['type' => 'p', 'text' => 'Un essai gratuit peut être proposé, parfois limité. Un abonnement payant est ensuite requis.'],
+                ['type' => 'p', 'text' => 'Toute nouvelle inscription bénéficie d’un essai gratuit d’un mois. Vous pouvez souscrire une formule payante à tout moment pendant l’essai : elle prend effet à la fin de celui-ci. Un abonnement payant est ensuite requis pour continuer.'],
             ],
         ],
         [

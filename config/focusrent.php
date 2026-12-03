@@ -23,6 +23,10 @@ return [
     // s'affiche avec la dernière réponse connue.
     'timeout' => (float) env('FOCUSRENT_TIMEOUT', 3),
 
+    // Essai gratuit annoncé si l'application n'a jamais répondu (décision
+    // du 03/12/2026 : un mois pour tous).
+    'essai_jours' => (int) env('FOCUSRENT_ESSAI_JOURS', 30),
+
     // Secret partagé avec l'application pour signer le webhook
     // « formules modifiées » (VITRINE_WEBHOOK_SECRET côté application).
     'webhook_secret' => env('FOCUSRENT_WEBHOOK_SECRET'),

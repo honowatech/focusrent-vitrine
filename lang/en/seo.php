@@ -8,8 +8,8 @@ return [
     ],
     'pricing' => [
         'nav' => 'Pricing',
-        'title' => 'Focus Rent pricing | 10,000 to 59,000 XAF per month',
-        'description' => 'Focus Rent plans in Cameroon: Starter 10,000, Business 28,000 and Premium 59,000 XAF per month, before tax. Pay with Orange Money or MTN Mobile Money.',
+        'title' => 'Focus Rent pricing | :prix_min to :prix_max XAF per month',
+        'description' => 'Focus Rent plans in Cameroon from :prix_min to :prix_max XAF per month, before tax, with a :essai free trial. Pay with Orange Money or MTN Mobile Money.',
     ],
     'about' => [
         'nav' => 'About',

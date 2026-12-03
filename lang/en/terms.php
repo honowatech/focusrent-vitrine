@@ -60,7 +60,7 @@ return [
                 ['type' => 'h3', 'text' => '5.3. Price changes'],
                 ['type' => 'p', 'text' => 'Prices may change after notice, from the next billing period.'],
                 ['type' => 'h3', 'text' => '5.4. Trial'],
-                ['type' => 'p', 'text' => 'A free trial may be offered, sometimes limited. A paid plan is then required to continue.'],
+                ['type' => 'p', 'text' => 'Every new account gets a one-month free trial. You can subscribe to a paid plan at any time during the trial: it takes effect when the trial ends. A paid plan is then required to continue.'],
             ],
         ],
         [

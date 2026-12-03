@@ -12,7 +12,7 @@
 
         <section id="intro" class="mx-auto max-w-6xl px-4 py-10 md:px-24">
             <h1 class="mb-6 text-center text-3xl font-bold gradient-text md:text-5xl">{{ __('pricing.title') }}</h1>
-            <p class="mx-auto max-w-3xl text-center text-lg text-gray-200">{{ __('pricing.lead') }}</p>
+            <p class="mx-auto max-w-3xl text-center text-lg text-gray-200">{{ \App\Support\Formules::remplir(__('pricing.lead')) }}</p>
         </section>
 
         <section aria-labelledby="plans-title" class="bg-gradient-to-br from-[#21153D] to-black px-4 py-14 md:px-24">
@@ -24,15 +24,20 @@
         <section aria-labelledby="compare-title" class="bg-focus-light px-4 py-14 md:px-24">
             <div class="mx-auto max-w-6xl">
                 <h2 id="compare-title" class="mb-8 text-center text-3xl font-bold gradient-text">{{ __('pricing.compare_title') }}</h2>
+                @php
+                    $plans = \App\Support\Formules::pour();
+                    // Union des avantages de toutes les formules, dans l'ordre d'apparition.
+                    $features = collect($plans)->flatMap(fn ($plan) => array_column($plan['features'], 'text'))->unique()->values();
+                @endphp
                 <div class="overflow-x-auto">
                     <table class="w-full min-w-[40rem] border-collapse text-left text-sm text-gray-200">
                         <caption class="sr-only">{{ __('pricing.compare_caption') }}</caption>
                         <thead>
                             <tr class="border-b border-gray-800">
                                 <th scope="col" class="px-4 py-3 font-semibold text-white">{{ __('pricing.compare_feature') }}</th>
-                                @foreach (__('home.pricing.plans') as $plan)
+                                @foreach ($plans as $plan)
                                 <th scope="col" class="px-4 py-3 font-semibold text-white">
-                                    <a href="#{{ strtolower($plan['name']) }}" class="hover:text-[#FC912C]">{{ $plan['name'] }}</a>
+                                    <a href="#{{ $plan['code'] }}" class="hover:text-[#FC912C]">{{ $plan['name'] }}</a>
                                 </th>
                                 @endforeach
                             </tr>
@@ -40,33 +45,33 @@
                         <tbody>
                             <tr class="border-b border-gray-800">
                                 <th scope="row" class="px-4 py-3 font-semibold text-white">{{ __('pricing.row_price') }}</th>
-                                @foreach (__('home.pricing.plans') as $plan)
-                                <td class="px-4 py-3">{{ $plan['price'] }} {{ __('home.pricing.currency') }} {{ __('home.pricing.period') }}</td>
+                                @foreach ($plans as $plan)
+                                <td class="px-4 py-3">{{ $plan['price'] }} {{ $plan['currency'] }} {{ $plan['period'] }}</td>
                                 @endforeach
                             </tr>
                             <tr class="border-b border-gray-800">
                                 <th scope="row" class="px-4 py-3 font-semibold text-white">{{ __('pricing.row_units') }}</th>
-                                @foreach (__('home.pricing.plans') as $plan)
-                                <td class="px-4 py-3">{{ $plan['units'] }}</td>
+                                @foreach ($plans as $plan)
+                                <td class="px-4 py-3">{{ $plan['units'] ?: '—' }}</td>
                                 @endforeach
                             </tr>
                             <tr class="border-b border-gray-800">
                                 <th scope="row" class="px-4 py-3 font-semibold text-white">{{ __('pricing.row_users') }}</th>
-                                @foreach (__('home.pricing.plans') as $plan)
-                                <td class="px-4 py-3">{{ $plan['users'] }}</td>
+                                @foreach ($plans as $plan)
+                                <td class="px-4 py-3">{{ $plan['users'] ?: '—' }}</td>
                                 @endforeach
                             </tr>
-                            @foreach (__('home.pricing.plans')[0]['features'] as $feature)
+                            @foreach ($features as $feature)
                             <tr class="border-b border-gray-800">
                                 <th scope="row" class="px-4 py-3 font-semibold text-white">{{ $feature }}</th>
-                                @foreach (__('home.pricing.plans') as $plan)
-                                <td class="px-4 py-3">{{ __('pricing.included') }}</td>
+                                @foreach ($plans as $plan)
+                                <td class="px-4 py-3">{{ in_array($feature, array_column($plan['features'], 'text'), true) ? __('pricing.included') : '—' }}</td>
                                 @endforeach
                             </tr>
                             @endforeach
                             <tr>
                                 <th scope="row" class="px-4 py-3 font-semibold text-white">{{ __('pricing.row_payment') }}</th>
-                                @foreach (__('home.pricing.plans') as $plan)
+                                @foreach ($plans as $plan)
                                 <td class="px-4 py-3">{{ __('pricing.payment_value') }}</td>
                                 @endforeach
                             </tr>
@@ -79,7 +84,7 @@
         <section aria-labelledby="billing-title" class="mx-auto max-w-3xl px-4 py-14 md:px-24">
             <h2 id="billing-title" class="mb-6 text-center text-3xl font-bold gradient-text">{{ __('pricing.billing_title') }}</h2>
             <ul class="list-disc space-y-2 pl-6 text-gray-200">
-                @foreach (__('pricing.billing') as $line)
+                @foreach (\App\Support\Formules::facturation() as $line)
                 <li>{{ $line }}</li>
                 @endforeach
             </ul>
@@ -88,7 +93,7 @@
         <section id="faq" aria-labelledby="pricing-faq-title" class="bg-[#130822] px-4 py-14 md:px-24">
             <h2 id="pricing-faq-title" class="mb-10 text-center text-3xl font-bold gradient-text">{{ __('pricing.faq_title') }}</h2>
             <div class="mx-auto max-w-3xl space-y-6">
-                @foreach (__('pricing.faq') as $item)
+                @foreach (\App\Support\Formules::faqTarifs() as $item)
                 <article id="faq-{{ $loop->iteration }}" class="scroll-mt-24">
                     <h3 class="flex items-center text-lg font-semibold"><x-icon name="question-circle" class="mr-2 text-orange-400" />{{ $item['q'] }}</h3>
                     <div class="faq-answer">{{ $item['a'] }}</div>

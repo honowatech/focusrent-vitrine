@@ -76,12 +76,10 @@ class SearchIndex
         $documents = [];
         $url = Locales::pathFor('pricing', $locale);
         $domain = (string) __('pricing.plans_title');
-        $period = (string) __('home.pricing.period');
-        $currency = (string) __('home.pricing.currency');
 
-        foreach ((array) __('home.pricing.plans') as $plan) {
-            $key = strtolower($plan['name']);
-            $features = implode('. ', $plan['features']).'.';
+        foreach (Formules::pour($locale) as $plan) {
+            $key = $plan['code'];
+            $features = implode('. ', array_column($plan['features'], 'text')).'.';
 
             $documents[] = self::document([
                 'id' => 'plan:'.$key,
@@ -94,7 +92,7 @@ class SearchIndex
                 'excerpt' => $plan['units'].'. '.$plan['users'].'.',
                 'body' => $plan['units'].'. '.$plan['users'].'. '.$features.' '.__('pricing.payment_value').'.',
                 'domain' => $domain,
-                'price' => $plan['price'].' '.$currency.' '.$period,
+                'price' => $plan['price'].' '.$plan['currency'].' '.$plan['period'],
                 'units' => $plan['units'],
                 'users' => $plan['users'],
             ], stripPrices: false);
@@ -112,7 +110,7 @@ class SearchIndex
 
         $sources = [
             ['page' => 'faq', 'key' => 'general', 'items' => (array) __('faq.items'), 'domain' => (string) __('faq.title')],
-            ['page' => 'pricing', 'key' => 'pricing', 'items' => (array) __('pricing.faq'), 'domain' => (string) __('pricing.faq_title')],
+            ['page' => 'pricing', 'key' => 'pricing', 'items' => Formules::faqTarifs($locale), 'domain' => (string) __('pricing.faq_title')],
         ];
 
         foreach ($sources as $source) {
@@ -151,7 +149,7 @@ class SearchIndex
             $url = Locales::pathFor($page, $locale);
             $title = (string) __('seo.'.$page.'.nav');
             $breadcrumb = $page === 'index' ? [] : [(string) __('seo.index.nav')];
-            $description = (string) __('seo.'.$page.'.description');
+            $description = Formules::remplir((string) __('seo.'.$page.'.description'));
 
             $documents[] = self::document([
                 'id' => 'page:'.$page,
@@ -246,7 +244,7 @@ class SearchIndex
             'pricing' => [
                 'intro' => [
                     'title' => __('pricing.title'),
-                    'body' => __('pricing.lead'),
+                    'body' => Formules::remplir((string) __('pricing.lead')),
                 ],
                 'compare-title' => [
                     'title' => __('pricing.compare_title'),
@@ -254,7 +252,7 @@ class SearchIndex
                 ],
                 'billing-title' => [
                     'title' => __('pricing.billing_title'),
-                    'body' => implode(' ', (array) __('pricing.billing')),
+                    'body' => implode(' ', Formules::facturation()),
                 ],
                 'pricing-cta-title' => [
                     'title' => __('pricing.cta_title'),
