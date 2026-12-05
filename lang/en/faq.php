@@ -8,6 +8,10 @@ return [
             'a' => 'Yes. You can pay with Orange Money or MTN Mobile Money.',
         ],
         [
+            'q' => 'Can tenants pay rent straight into my account?',
+            'a' => 'Yes. Landlords can set up their Orange Money and MTN Mobile Money merchant accounts to receive tenant payments directly.',
+        ],
+        [
             'q' => 'Does it fit Cameroon real-estate law?',
             'a' => 'Yes. Contract templates and procedures follow local rules (advances, deposits, and so on).',
         ],

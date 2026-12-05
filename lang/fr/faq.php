@@ -8,6 +8,10 @@ return [
             'a' => 'Oui, vous pouvez payer via Orange Money ou MTN Mobile Money.',
         ],
         [
+            'q' => 'Les loyers des locataires peuvent-ils arriver directement sur mon compte ?',
+            'a' => 'Oui. Le bailleur peut configurer son compte marchand Orange Money et MTN Mobile Money pour percevoir directement les paiements de ses locataires.',
+        ],
+        [
             'q' => 'Est-ce adapté au droit immobilier camerounais ?',
             'a' => 'Oui, les modèles de contrats et les procédures sont adaptés à la législation locale (avances, cautions, etc.).',
         ],
