@@ -3,6 +3,7 @@
 return [
     'brand' => 'FocusRent',
     'skip' => 'Skip to content',
+    'breadcrumb' => 'Breadcrumb',
     'nav' => [
         'home' => 'Home',
         'pricing' => 'Pricing',

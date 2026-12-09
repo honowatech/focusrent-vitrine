@@ -215,6 +215,24 @@ class SearchIndex
                     'body' => implode(' ', array_map(fn (array $item) => $item['quote'].' '.$item['author'], (array) __('home.testimonials.items'))),
                 ],
             ],
+            'landlords' => [
+                'intro' => [
+                    'title' => __('landlords.hero.title'),
+                    'body' => __('landlords.hero.lead').' '.__('landlords.hero.audience'),
+                ],
+                'point-du-5' => [
+                    'title' => __('landlords.example.title'),
+                    'body' => implode(' ', array_map(fn (array $row) => $row['space'].' : '.$row['status'].'.', (array) __('landlords.example.rows'))).' '.__('landlords.example.summary'),
+                ],
+                'bail-loyer' => [
+                    'title' => __('landlords.steps.title'),
+                    'body' => $items((array) __('landlords.steps.items')),
+                ],
+                'questions' => [
+                    'title' => __('landlords.faq.title'),
+                    'body' => implode(' ', array_map(fn (array $item) => $item['q'].' '.$item['a'], Seo::landlordsFaq())),
+                ],
+            ],
             'about' => [
                 'hero' => [
                     'title' => __('about.hero.title'),

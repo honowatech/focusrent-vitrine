@@ -58,7 +58,7 @@ class Sitemap
     {
         return match ($page) {
             'index' => 'weekly',
-            'pricing', 'about', 'faq', 'contact' => 'monthly',
+            'pricing', 'landlords', 'about', 'faq', 'contact' => 'monthly',
             default => 'yearly',
         };
     }
@@ -67,7 +67,7 @@ class Sitemap
     {
         return match ($page) {
             'index' => '1.0',
-            'pricing' => '0.9',
+            'pricing', 'landlords' => '0.9',
             'about', 'contact' => '0.8',
             'faq' => '0.7',
             default => '0.4',

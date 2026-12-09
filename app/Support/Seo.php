@@ -49,6 +49,7 @@ class Seo
             '@type' => 'Organization',
             '@id' => $orgId,
             'name' => 'Focus Rent',
+            'alternateName' => 'FocusRent',
             'legalName' => 'Honowa Technologies',
             'url' => $home,
             'logo' => asset('images/logo.svg'),
@@ -86,6 +87,7 @@ class Seo
             '@type' => 'SoftwareApplication',
             '@id' => $appId,
             'name' => 'Focus Rent',
+            'alternateName' => 'FocusRent',
             'applicationCategory' => 'BusinessApplication',
             'operatingSystem' => 'Web, Android, iOS',
             'url' => $home,
@@ -123,6 +125,26 @@ class Seo
             ],
         ];
 
+        if ($page === 'landlords') {
+            $webPage['mainEntity'] = ['@id' => self::canonical().'#faq'];
+            $webPage['audience'] = [
+                '@type' => 'BusinessAudience',
+                'audienceType' => __('landlords.hero.audience'),
+                'geographicArea' => self::douala(),
+            ];
+            $webPage['spatialCoverage'] = self::douala();
+            $webPage['primaryImageOfPage'] = self::ogImage();
+            $webPage['speakable'] = [
+                '@type' => 'SpeakableSpecification',
+                'cssSelector' => ['h1', '#intro p', '#point-du-5 p', '#questions'],
+            ];
+            $webPage['potentialAction'] = [
+                '@type' => 'ViewAction',
+                'name' => __('landlords.hero.cta_demo'),
+                'target' => __('site.demo_url'),
+            ];
+        }
+
         if ($page === 'pricing') {
             $webPage['mainEntity'] = ['@id' => self::canonical().'#offers'];
         }
@@ -144,6 +166,25 @@ class Seo
                         ],
                     ];
                 }, __('faq.items')),
+            ];
+        }
+
+        if ($page === 'landlords') {
+            $graph[] = [
+                '@type' => 'FAQPage',
+                '@id' => self::canonical().'#faq',
+                'url' => self::canonical().'#questions',
+                'inLanguage' => $meta['hreflang'],
+                'isPartOf' => ['@id' => self::canonical().'#webpage'],
+                'about' => ['@id' => $appId],
+                'mainEntity' => array_map(fn (array $item) => [
+                    '@type' => 'Question',
+                    'name' => $item['q'],
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text' => $item['a'],
+                    ],
+                ], self::landlordsFaq()),
             ];
         }
 
@@ -180,6 +221,30 @@ class Seo
         return [
             '@context' => 'https://schema.org',
             '@graph' => $graph,
+        ];
+    }
+
+    /**
+     * FAQ de la page bailleurs, tarifs remplis depuis les formules.
+     */
+    public static function landlordsFaq(): array
+    {
+        return array_map(function (array $item) {
+            $item['a'] = Formules::remplir((string) $item['a']);
+
+            return $item;
+        }, (array) __('landlords.faq.items'));
+    }
+
+    protected static function douala(): array
+    {
+        return [
+            '@type' => 'City',
+            'name' => 'Douala',
+            'containedInPlace' => [
+                '@type' => 'Country',
+                'name' => 'Cameroon',
+            ],
         ];
     }
 

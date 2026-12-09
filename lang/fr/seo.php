@@ -11,6 +11,11 @@ return [
         'title' => 'Tarifs Focus Rent | :prix_min à :prix_max FCFA par mois',
         'description' => 'Abonnements Focus Rent au Cameroun de :prix_min à :prix_max FCFA par mois hors taxes, :essai d’essai gratuit. Paiement Orange Money ou MTN Mobile Money.',
     ],
+    'landlords' => [
+        'nav' => 'Gestion locative à Douala',
+        'title' => 'Logiciel de gestion locative à Douala | FocusRent',
+        'description' => 'Suivez vos locataires, vos loyers et vos espaces libres à Douala avec FocusRent. Gérez chambres, studios, appartements et boutiques. Démo sans compte.',
+    ],
     'about' => [
         'nav' => 'À propos',
         'title' => 'À propos de Focus Rent | Histoire, mission et vision',

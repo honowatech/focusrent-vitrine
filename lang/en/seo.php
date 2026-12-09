@@ -11,6 +11,11 @@ return [
         'title' => 'Focus Rent pricing | :prix_min to :prix_max XAF per month',
         'description' => 'Focus Rent plans in Cameroon from :prix_min to :prix_max XAF per month, before tax, with a :essai free trial. Pay with Orange Money or MTN Mobile Money.',
     ],
+    'landlords' => [
+        'nav' => 'Rental management in Douala',
+        'title' => 'Rental management software in Douala | FocusRent',
+        'description' => 'Track your tenants, rent payments and vacant spaces in Douala with FocusRent. Manage rooms, studios, apartments and shops. Demo, no account needed.',
+    ],
     'about' => [
         'nav' => 'About',
         'title' => 'About Focus Rent | Story, mission and vision',

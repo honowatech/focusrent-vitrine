@@ -53,6 +53,7 @@ return [
     'pages' => [
         'index' => '/',
         'pricing' => '/tarifs',
+        'landlords' => '/gestion-locative-douala',
         'about' => '/about',
         'faq' => '/faq',
         'contact' => '/contact',

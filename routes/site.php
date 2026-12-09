@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('site.mode')->group(function () {
     Route::get('/', [PageController::class, 'home'])->name('index');
     Route::get('/tarifs', [PageController::class, 'pricing'])->name('pricing');
+    Route::get('/gestion-locative-douala', [PageController::class, 'landlords'])->name('landlords');
     Route::get('/about', [PageController::class, 'about'])->name('about');
     Route::get('/faq', [PageController::class, 'faq'])->name('faq');
     Route::get('/contact', [PageController::class, 'contact'])->name('contact');

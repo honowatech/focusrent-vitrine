@@ -29,8 +29,11 @@ class SearchPageTest extends TestCase
         $this->assertSame($this->ids('fr', 'démo'), $this->ids('fr', 'demo'));
         $this->assertSame('feature:calendar-check', $this->ids('fr', 'relanse')[0]);
         $this->assertSame('faq:general-1', $this->ids('fr', 'momo')[0]);
-        $this->assertContains('plan:business', $this->ids('fr', 'logement', 4));
-        $this->assertSame('feature:university', $this->ids('en', 'lease')[0]);
+        // La page bailleurs (/gestion-locative-douala) remonte aussi sur « logement ».
+        $this->assertContains('page:landlords', $this->ids('fr', 'logement', 4));
+        $this->assertContains('plan:business', $this->ids('fr', 'logement', 6));
+        // « lease » : la fonctionnalité et la section bail de la page bailleurs.
+        $this->assertContains('feature:university', $this->ids('en', 'lease', 2));
         $this->assertStringStartsWith('page:pricing', $this->ids('en', 'pricing')[0]);
         $this->assertSame('feature:chart-line', $this->ids('fr', 'tableau de bord')[0]);
     }

@@ -14,6 +14,11 @@ class PageController extends Controller
         return view('pricing');
     }
 
+    public function landlords()
+    {
+        return view('landlords');
+    }
+
     public function about()
     {
         return view('about');

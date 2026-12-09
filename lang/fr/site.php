@@ -3,6 +3,7 @@
 return [
     'brand' => 'FocusRent',
     'skip' => 'Aller au contenu',
+    'breadcrumb' => 'Fil d’Ariane',
     'nav' => [
         'home' => 'Accueil',
         'pricing' => 'Tarifs',

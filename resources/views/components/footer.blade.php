@@ -38,6 +38,7 @@
                 <div>
                     <h2 class="text-white text-lg font-semibold mb-4">{{ __('site.footer.resources') }}</h2>
                     <ul class="space-y-2">
+                        <li><a href="{{ locale_route('landlords') }}" class="hover:text-white">{{ __('seo.landlords.nav') }}</a></li>
                         <li><a href="{{ locale_route('index') }}#temoignages" class="hover:text-white">{{ __('site.footer.testimonials') }}</a></li>
                         <li><a href="{{ locale_route('faq') }}" class="hover:text-white">{{ __('site.nav.faq') }}</a></li>
                         <li><a href="{{ locale_route('llms') }}" class="hover:text-white">llms.txt</a></li>

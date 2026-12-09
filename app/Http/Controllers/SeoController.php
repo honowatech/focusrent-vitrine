@@ -149,6 +149,22 @@ class SeoController extends Controller
         $add('');
         $add(__('ai.full.audience'));
         $add('');
+        $add('## '.__('landlords.ai.heading'));
+        $add('');
+        $add(__('landlords.ai.summary'));
+        $add('URL: '.locale_route('landlords'));
+        $add('');
+        $add(__('landlords.example.caption').' '.__('landlords.example.summary'));
+        $add('');
+        foreach (__('landlords.example.rows') as $row) {
+            $add('- '.$row['space'].' : '.$row['status']);
+        }
+        $add('');
+        foreach (\App\Support\Seo::landlordsFaq() as $item) {
+            $add('### '.$item['q']);
+            $add($item['a']);
+            $add('');
+        }
         $add('## '.__('home.features.title'));
         $add('');
         foreach (__('home.features.items') as $item) {

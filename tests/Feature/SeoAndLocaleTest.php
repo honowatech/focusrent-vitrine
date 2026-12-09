@@ -127,4 +127,38 @@ class SeoAndLocaleTest extends TestCase
         $this->get('/en/llms-full.txt')->assertOk()->assertSee('10,000 XAF', false);
         $this->get('/llms-full.txt')->assertOk()->assertSee('10 000 FCFA', false);
     }
+
+    public function test_landlords_page_is_optimised_for_search_and_ai(): void
+    {
+        $french = $this->get('/gestion-locative-douala');
+        $french->assertOk();
+        $french->assertSee('<title>Logiciel de gestion locative à Douala | FocusRent</title>', false);
+        $french->assertSee('Suivez vos locataires, vos loyers et vos espaces libres à Douala', false);
+        $french->assertSee('Le 5 du mois, savez-vous ce qu’il reste à encaisser ?', false);
+        $french->assertSee('rel="canonical" href="'.url('/gestion-locative-douala').'"', false);
+        $french->assertSee('hreflang="en" href="'.url('/en/gestion-locative-douala').'"', false);
+        $french->assertSee('FAQPage', false);
+        $french->assertSee('"@type":"City","name":"Douala"', false);
+        $french->assertSee('SpeakableSpecification', false);
+        $french->assertSee('10 000 FCFA HT par mois', false);
+        $french->assertSee('<table', false);
+
+        $english = $this->get('/en/gestion-locative-douala');
+        $english->assertOk();
+        $english->assertSee('<html lang="en"', false);
+        $english->assertSee('Rental management software in Douala | FocusRent', false);
+        $english->assertSee('10,000 FCFA per month', false);
+
+        $this->get('/fr/gestion-locative-douala')->assertRedirect('/gestion-locative-douala');
+        $this->get('/')->assertSee('/gestion-locative-douala', false);
+
+        $sitemap = $this->get('/sitemap.xml');
+        $sitemap->assertSee(url('/gestion-locative-douala'), false);
+        $sitemap->assertSee(url('/en/gestion-locative-douala'), false);
+
+        $this->get('/llms.txt')->assertOk()->assertSee('/gestion-locative-douala', false);
+        $this->get('/llms-full.txt')->assertOk()
+            ->assertSee('Gestion locative à Douala (page bailleurs)', false)
+            ->assertSee('Puis-je gérer des chambres et des boutiques dans le même compte ?', false);
+    }
 }
