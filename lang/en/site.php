@@ -43,5 +43,16 @@ return [
     'phone' => '+237 674 97 08 06',
     'phone_raw' => '+237674970806',
     'email' => 'contact@focusrent.cm',
+    'chat' => [
+        'open' => 'Chat with us on WhatsApp',
+        'close' => 'Close chat',
+        'title' => 'Focus Rent',
+        'status' => 'Typically replies within minutes',
+        'greeting' => 'Hello 👋',
+        'question' => 'How can we help you?',
+        'placeholder' => 'Type your message…',
+        'default_message' => 'Hello! I have a question about Focus Rent.',
+        'send' => 'Send on WhatsApp',
+    ],
     'whatsapp_base' => 'https://wa.me/237674970806',
 ];

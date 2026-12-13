@@ -43,5 +43,16 @@ return [
     'phone' => '+237 674 97 08 06',
     'phone_raw' => '+237674970806',
     'email' => 'contact@focusrent.cm',
+    'chat' => [
+        'open' => 'Discuter avec nous sur WhatsApp',
+        'close' => 'Fermer la discussion',
+        'title' => 'Focus Rent',
+        'status' => 'Répond généralement en quelques minutes',
+        'greeting' => 'Bonjour 👋',
+        'question' => 'Comment pouvons-nous vous aider ?',
+        'placeholder' => 'Écrivez votre message…',
+        'default_message' => 'Bonjour ! J’ai une question sur Focus Rent.',
+        'send' => 'Envoyer sur WhatsApp',
+    ],
     'whatsapp_base' => 'https://wa.me/237674970806',
 ];

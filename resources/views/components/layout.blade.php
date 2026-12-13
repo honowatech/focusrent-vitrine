@@ -68,6 +68,7 @@
 <body class="min-h-screen antialiased">
     <a href="#main-content" class="skip-link">{{ __('site.skip') }}</a>
     {{ $slot }}
+    <x-whatsapp-chat />
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
