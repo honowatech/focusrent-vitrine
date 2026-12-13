@@ -105,6 +105,10 @@ class Seo
                 __('home.features.items')
             ),
             'provider' => ['@id' => $orgId],
+            // Pas de note ni d'avis tant qu'aucun avis tiers réel n'existe (fiche Google Business,
+            // annuaire) : Google écarte les avis publiés par l'éditeur sur son propre produit,
+            // témoignages du site compris. Le moment venu, ajouter ici :
+            // 'aggregateRating' => ['@type' => 'AggregateRating', 'ratingValue' => '…', 'ratingCount' => '…'],
         ];
 
         $webPage = [
@@ -116,12 +120,16 @@ class Seo
             'inLanguage' => $meta['hreflang'],
             'isPartOf' => ['@id' => $websiteId],
             'about' => ['@id' => $appId],
-            'breadcrumb' => [
+        ];
+
+        // Sur l'accueil, le fil n'aurait qu'un élément (« Accueil ») : on ne l'émet pas.
+        if ($page !== 'index') {
+            $webPage['breadcrumb'] = [
                 '@type' => 'BreadcrumbList',
                 '@id' => self::canonical().'#breadcrumb',
                 'itemListElement' => self::breadcrumbs($page),
-            ],
-        ];
+            ];
+        }
 
         if ($page === 'pricing') {
             $webPage['mainEntity'] = ['@id' => self::canonical().'#offers'];
