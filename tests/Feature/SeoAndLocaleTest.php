@@ -36,7 +36,7 @@ class SeoAndLocaleTest extends TestCase
     public function test_english_inner_pages(): void
     {
         $this->get('/en/about')->assertOk()->assertSee('Our story', false);
-        $this->get('/en/tarifs')->assertOk()->assertSee('How much does Focus Rent cost?', false);
+        $this->get('/en/pricing')->assertOk()->assertSee('How much does Focus Rent cost?', false);
         $this->get('/en/faq')->assertOk()->assertSee('Mobile Money', false);
         $this->get('/en/contact')->assertOk()->assertSee('free demo', false);
         $this->get('/en/privacy')->assertOk()->assertSee('Privacy policy', false);
@@ -68,7 +68,7 @@ class SeoAndLocaleTest extends TestCase
         $french->assertSee('aria-current="page"', false);
         $french->assertHeader('Content-Language', 'fr');
 
-        $english = $this->get('/en/tarifs');
+        $english = $this->get('/en/pricing');
         $english->assertOk();
         $english->assertSee('Focus Rent pricing', false);
         $english->assertSee('10,000', false);
@@ -77,7 +77,7 @@ class SeoAndLocaleTest extends TestCase
         $english->assertHeader('Content-Language', 'en');
 
         $this->get('/pricing')->assertStatus(301)->assertRedirect('/tarifs');
-        $this->get('/en/pricing')->assertStatus(301)->assertRedirect('/en/tarifs');
+        $this->get('/en/tarifs')->assertStatus(301)->assertRedirect('/en/pricing');
 
         $this->get('/')->assertOk()->assertSee('/tarifs', false);
         $this->get('/llms.txt')->assertOk()->assertSee('/tarifs', false);
@@ -87,7 +87,8 @@ class SeoAndLocaleTest extends TestCase
         $sitemap = $this->get('/sitemap.xml');
         $sitemap->assertOk();
         $sitemap->assertSee('/tarifs', false);
-        $sitemap->assertSee('/en/tarifs', false);
+        $sitemap->assertSee('/en/pricing', false);
+        $sitemap->assertDontSee('/en/tarifs', false);
         $sitemap->assertSee('<priority>0.9</priority>', false);
     }
 
