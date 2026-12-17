@@ -43,7 +43,7 @@
         </label>
         <label class="grid gap-1 text-sm">
             Mot de passe
-            <input type="password" name="password" autocomplete="new-password" class="min-h-12 rounded border border-gray-800 bg-black px-3 py-3 text-base text-white" placeholder="{{ $hasPassword ? 'Laisser vide pour conserver le mot de passe actuel' : '' }}">
+            <x-admin.password-input name="password" autocomplete="new-password" placeholder="{{ $hasPassword ? 'Laisser vide pour conserver le mot de passe actuel' : '' }}" />
         </label>
         @if ($errors->any())
             <ul class="text-sm text-red-500">

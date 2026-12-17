@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Mail\ContactMail;
+use App\Mail\PasswordResetMail;
 use App\Mail\TestMail;
 use App\Models\MailSetting;
 use App\Models\SiteSetting;
@@ -348,6 +349,124 @@ class AdminBackofficeTest extends TestCase
         $this->assertSame('inbox@example.com', $stored->reception_email);
         $this->assertSame('secret', $stored->password);
         $this->assertNotSame('secret', $stored->getRawOriginal('password'));
+    }
+
+    public function test_login_page_links_to_password_reset_and_has_eye_toggle(): void
+    {
+        User::factory()->create();
+
+        $this->get('/admin/login')->assertOk()
+            ->assertSee(route('password.request'), false)
+            ->assertSee('Mot de passe oublié', false)
+            ->assertSee('data-password-toggle', false)
+            ->assertSee('Afficher le mot de passe', false);
+
+        $this->get('/admin/mot-de-passe-oublie')->assertOk()->assertSee('Envoyer le lien', false);
+    }
+
+    public function test_admin_can_reset_password_with_emailed_link(): void
+    {
+        Mail::fake();
+        $user = User::factory()->create(['email' => 'ada@example.com', 'password' => 'ancien-pass']);
+
+        $this->from('/admin/mot-de-passe-oublie')
+            ->post('/admin/mot-de-passe-oublie', ['email' => 'ada@example.com'])
+            ->assertRedirect('/admin/mot-de-passe-oublie')
+            ->assertSessionHas('status');
+
+        $url = null;
+        Mail::assertSent(PasswordResetMail::class, function (PasswordResetMail $mail) use (&$url) {
+            $url = $mail->url;
+
+            return $mail->hasTo('ada@example.com');
+        });
+
+        $path = parse_url($url, PHP_URL_PATH);
+        parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
+        $token = basename($path);
+        $this->assertSame('ada@example.com', $query['email']);
+
+        $this->get($path.'?email=ada%40example.com')->assertOk()
+            ->assertSee('Nouveau mot de passe', false)
+            ->assertSee('data-password-toggle', false);
+
+        $this->post('/admin/reinitialiser', [
+            'token' => $token,
+            'email' => 'ada@example.com',
+            'password' => 'nouveau-pass',
+            'password_confirmation' => 'nouveau-pass',
+        ])->assertRedirect('/admin/login')->assertSessionHas('status');
+
+        $this->post('/admin/login', ['email' => 'ada@example.com', 'password' => 'ancien-pass'])
+            ->assertSessionHasErrors('email');
+        $this->post('/admin/login', ['email' => 'ada@example.com', 'password' => 'nouveau-pass'])
+            ->assertRedirect('/admin');
+
+        // Le lien ne sert qu'une fois.
+        $this->post('/admin/logout');
+        $this->post('/admin/reinitialiser', [
+            'token' => $token,
+            'email' => 'ada@example.com',
+            'password' => 'troisieme-pass',
+            'password_confirmation' => 'troisieme-pass',
+        ])->assertSessionHasErrors('email');
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('nouveau-pass', $user->fresh()->password));
+    }
+
+    public function test_password_reset_does_not_reveal_unknown_emails(): void
+    {
+        Mail::fake();
+
+        $this->from('/admin/mot-de-passe-oublie')
+            ->post('/admin/mot-de-passe-oublie', ['email' => 'inconnu@example.com'])
+            ->assertRedirect('/admin/mot-de-passe-oublie')
+            ->assertSessionHas('status');
+
+        Mail::assertNothingSent();
+    }
+
+    public function test_password_reset_rejects_an_invalid_token(): void
+    {
+        $user = User::factory()->create(['email' => 'ada@example.com', 'password' => 'ancien-pass']);
+
+        $this->post('/admin/reinitialiser', [
+            'token' => 'faux-jeton',
+            'email' => 'ada@example.com',
+            'password' => 'nouveau-pass',
+            'password_confirmation' => 'nouveau-pass',
+        ])->assertSessionHasErrors('email');
+
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('ancien-pass', $user->fresh()->password));
+    }
+
+    public function test_password_reset_reports_a_mail_failure(): void
+    {
+        User::factory()->create(['email' => 'ada@example.com']);
+        $this->mock(MailConfigurator::class, function (MockInterface $mock) {
+            $mock->shouldReceive('sendPasswordReset')->andThrow(new \RuntimeException('SMTP down'));
+        });
+
+        $this->from('/admin/mot-de-passe-oublie')
+            ->post('/admin/mot-de-passe-oublie', ['email' => 'ada@example.com'])
+            ->assertRedirect('/admin/mot-de-passe-oublie')
+            ->assertSessionHas('error');
+    }
+
+    public function test_pwa_files_do_not_become_the_previous_page(): void
+    {
+        User::factory()->create(['email' => 'ada@example.com', 'password' => 'bon-pass']);
+
+        $this->get('/admin/login');
+        $this->get('/admin/sw.js')->assertOk();
+        $this->get('/admin/manifest.webmanifest')->assertOk();
+
+        $this->post('/admin/login', ['email' => 'ada@example.com', 'password' => 'mauvais'])
+            ->assertRedirect('/admin/login');
+
+        $this->get('/admin/mot-de-passe-oublie');
+        $this->get('/admin/sw.js');
+        $this->post('/admin/mot-de-passe-oublie', ['email' => 'pas-un-email'])
+            ->assertRedirect('/admin/mot-de-passe-oublie');
     }
 
     public function test_robots_hides_the_backoffice(): void

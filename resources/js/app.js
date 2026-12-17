@@ -1,4 +1,5 @@
 import './search';
+import './password-toggle';
 
 document.getElementById('menu-toggler')?.addEventListener('click', () => {
     const spans = document.querySelectorAll('#menu-toggler span');
