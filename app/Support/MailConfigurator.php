@@ -3,8 +3,10 @@
 namespace App\Support;
 
 use App\Mail\ContactMail;
+use App\Mail\PasswordResetMail;
 use App\Mail\TestMail;
 use App\Models\MailSetting;
+use App\Models\User;
 use Illuminate\Support\Facades\Mail;
 
 class MailConfigurator
@@ -32,6 +34,13 @@ class MailConfigurator
         $this->apply($setting);
 
         Mail::mailer('smtp')->to($setting->reception_email)->send(new TestMail());
+    }
+
+    public function sendPasswordReset(User $user, string $url): void
+    {
+        $this->apply(MailSetting::current());
+
+        Mail::mailer('smtp')->to($user->email)->send(new PasswordResetMail($url, (string) $user->name));
     }
 
     public function sendContact(MailSetting $setting, array $data): void

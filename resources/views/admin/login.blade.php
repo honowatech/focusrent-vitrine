@@ -16,6 +16,9 @@
         <p class="mb-6 text-center text-sm text-gray-400">
             {{ $needsSetup ? 'Aucun compte n’existe encore. Ce formulaire ne s’affiche qu’une fois.' : 'Back-office Focus Rent' }}
         </p>
+        @if (session('status'))
+            <p class="mb-4 rounded-lg border border-green-500/40 bg-green-500/10 px-4 py-3 text-sm text-green-400" role="status">{{ session('status') }}</p>
+        @endif
         @if (session('error'))
             <p class="mb-4 rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-500" role="alert">{{ session('error') }}</p>
         @endif
@@ -33,12 +36,12 @@
             </label>
             <label class="grid gap-1 text-sm">
                 Mot de passe
-                <input type="password" name="password" required autocomplete="{{ $needsSetup ? 'new-password' : 'current-password' }}" class="min-h-12 rounded border border-gray-800 bg-black px-3 py-3 text-base text-white">
+                <x-admin.password-input name="password" required autocomplete="{{ $needsSetup ? 'new-password' : 'current-password' }}" />
             </label>
             @if ($needsSetup)
                 <label class="grid gap-1 text-sm">
                     Confirmer le mot de passe
-                    <input type="password" name="password_confirmation" required autocomplete="new-password" class="min-h-12 rounded border border-gray-800 bg-black px-3 py-3 text-base text-white">
+                    <x-admin.password-input name="password_confirmation" required autocomplete="new-password" />
                 </label>
             @else
                 <label class="flex min-h-12 items-center gap-3 text-base">
@@ -56,6 +59,9 @@
             <button type="submit" class="btn-gradient min-h-12 rounded-full py-3 text-base font-bold">
                 {{ $needsSetup ? 'Créer et entrer' : 'Entrer' }}
             </button>
+            @unless ($needsSetup)
+                <a href="{{ route('password.request') }}" class="text-center text-sm text-gray-400 underline hover:text-white">Mot de passe oublié ?</a>
+            @endunless
             <button type="button" data-pwa-install hidden class="min-h-12 rounded-full border border-[#FC912C] py-3 text-base font-semibold text-[#FC912C]">Installer sur le téléphone</button>
         </form>
     </main>
