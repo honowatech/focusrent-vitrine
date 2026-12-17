@@ -33,7 +33,7 @@ return [
             'Téléphone / WhatsApp : +237 674 97 08 06',
             'Adresse : Douala, Cameroun',
             'Démo : https://location.focusrent.cm/demo',
-            'Éditeur : Honowa Technologies (https://honowa.com/home)',
+            'Éditeur : Honowa Technologies, Douala (https://honowa.com/fr/logiciels-de-gestion#focus-rent)',
         ],
         'company_heading' => 'Entreprise',
         'company' => 'Création 2023 à Douala, lancement 2024. Ambition : référence de la gestion locative digitale en Afrique francophone d’ici 2027. Valeurs : proximité, innovation adaptée (Mobile Money), fiabilité.',
