@@ -21,6 +21,59 @@ class Sitemap
             }
         }
 
+        return array_merge($entries, self::blog());
+    }
+
+    /**
+     * Blog : liste, catégories et articles, en français seulement
+     * (la liste anglaise n'est pas indexée).
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function blog(): array
+    {
+        $posts = Blog::all();
+        if ($posts === []) {
+            return [];
+        }
+
+        $entries = [[
+            'loc' => BlogSeo::indexUrl(),
+            'lastmod' => Blog::lastModified(),
+            'changefreq' => 'weekly',
+            'priority' => '0.8',
+            'alternates' => BlogSeo::alternates(BlogSeo::indexUrl()),
+            'images' => [],
+        ]];
+
+        foreach (Blog::categories((string) config('blog.locale', 'fr')) as $category) {
+            $url = BlogSeo::categoryUrl($category['slug']);
+            $dates = array_column(Blog::inCategory($category['slug']), 'updated');
+
+            $entries[] = [
+                'loc' => $url,
+                'lastmod' => max($dates),
+                'changefreq' => 'weekly',
+                'priority' => '0.5',
+                'alternates' => BlogSeo::alternates($url),
+                'images' => [],
+            ];
+        }
+
+        foreach ($posts as $post) {
+            $url = Blog::url($post);
+            $image = Blog::image($post);
+
+            $entries[] = [
+                'loc' => $url,
+                'lastmod' => $post['updated'],
+                'changefreq' => 'monthly',
+                'priority' => '0.7',
+                'alternates' => BlogSeo::alternates($url),
+                'images' => $image ? [['loc' => $image['src'], 'title' => $post['image_alt']]] : [],
+            ];
+        }
+
         return $entries;
     }
 

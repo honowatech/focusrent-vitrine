@@ -8,6 +8,7 @@ return [
         'pricing' => 'Tarifs',
         'about' => 'À propos',
         'faq' => 'FAQ',
+        'blog' => 'Blog',
         'register' => 'Créer un compte',
         'contact' => 'Contact',
         'search' => 'Rechercher',

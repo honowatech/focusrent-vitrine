@@ -2,6 +2,7 @@
     $links = [
         ['label' => __('site.nav.home'), 'href' => locale_route('index'), 'active' => locale_route_is('index')],
         ['label' => __('site.nav.pricing'), 'href' => locale_route('pricing'), 'active' => locale_route_is('pricing')],
+        ['label' => __('site.nav.blog'), 'href' => locale_route('blog'), 'active' => locale_route_is('blog', 'blog.show', 'blog.category')],
         ['label' => __('site.nav.about'), 'href' => locale_route('about'), 'active' => locale_route_is('about')],
         ['label' => __('site.nav.faq'), 'href' => locale_route('faq'), 'active' => locale_route_is('faq')],
         ['label' => __('site.nav.contact'), 'href' => locale_route('contact'), 'active' => locale_route_is('contact')],
@@ -10,17 +11,17 @@
 @endphp
 
 <header
-    class="relative py-[0.5rem] px-4 md:py-[0.79rem] md:px-8 lg:px-24 flex items-center justify-between gap-3 border-b border-gray-800 bg-black/90 sticky top-0 z-20">
+    class="relative py-[0.5rem] px-4 md:py-[0.79rem] md:px-8 lg:px-12 2xl:px-24 flex items-center justify-between gap-3 border-b border-gray-800 bg-black/90 sticky top-0 z-20">
     <a href="{{ locale_route('index') }}" rel="home" class="min-w-0">
         <div class="flex items-center gap-2 md:gap-3">
             <div
                 class="w-10 h-10 md:w-14 md:h-14 shrink-0 flex justify-center items-center">
                 <img src="{{ asset('images/logo.svg') }}" alt="{{ __('site.brand') }}" width="40" height="40" class="h-7 w-7 md:h-10 md:w-10 object-contain" decoding="async">
             </div>
-            <span class="truncate text-xl sm:text-2xl md:text-3xl font-bold gradient-text tracking-wide">{{ config('app.name') }}</span>
+            <span class="truncate text-xl sm:text-2xl md:hidden lg:inline 2xl:text-3xl font-bold gradient-text tracking-wide">{{ config('app.name') }}</span>
         </div>
     </a>
-    <nav class="hidden md:flex items-center gap-4 lg:gap-8 text-base lg:text-lg" aria-label="{{ __('site.nav.home') }}">
+    <nav class="hidden md:flex items-center gap-3 lg:gap-5 xl:gap-8 text-base xl:text-lg whitespace-nowrap" aria-label="{{ __('site.nav.home') }}">
         @foreach ($links as $link)
             @php $isButton = !empty($link['button']); @endphp
             <a href="{{ $link['href'] }}"

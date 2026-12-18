@@ -23,7 +23,7 @@ return [
 
     // Ordre des groupes : ce que les visiteurs cherchent le plus en premier,
     // les pages en dernier.
-    'groups' => ['feature', 'plan', 'faq', 'page'],
+    'groups' => ['feature', 'plan', 'faq', 'article', 'page'],
 
     // Pondération des champs.
     'boost' => [
@@ -61,6 +61,10 @@ return [
         ['maintenance', 'intervention', 'interventions', 'reparation', 'repair'],
         ['securite', 'donnees', 'confidentialite', 'rgpd', 'privacy', 'data'],
         ['cgu', 'conditions', 'terms'],
+        ['blog', 'article', 'articles', 'guide', 'guides', 'conseil', 'conseils', 'advice'],
+        ['impot', 'impots', 'fiscalite', 'fiscal', 'taxe', 'taxes', 'precompte', 'tax'],
+        ['caution', 'depot de garantie', 'garantie', 'deposit'],
+        ['impaye', 'impayes', 'retard', 'unpaid'],
     ],
 
     // Mots vides retirés de la requête et de l'index.

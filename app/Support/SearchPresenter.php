@@ -16,6 +16,7 @@ class SearchPresenter
             'feature' => 'bolt',
             'plan' => 'file-invoice',
             'faq' => 'question-circle',
+            'article' => 'article',
             'page' => 'folder-open',
         ];
     }
@@ -80,6 +81,7 @@ class SearchPresenter
             ['label' => (string) __('search.groups.feature'), 'url' => locale_route('index').'#fonctionnalites', 'icon' => 'bolt'],
             ['label' => (string) __('search.groups.plan'), 'url' => locale_route('pricing'), 'icon' => 'file-invoice'],
             ['label' => (string) __('search.groups.faq'), 'url' => locale_route('faq'), 'icon' => 'question-circle'],
+            ['label' => (string) __('blog.nav'), 'url' => locale_route('blog'), 'icon' => 'article'],
             ['label' => (string) __('site.nav.contact'), 'url' => locale_route('contact'), 'icon' => 'envelope'],
         ];
     }
