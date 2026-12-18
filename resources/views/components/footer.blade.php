@@ -60,7 +60,7 @@
             </div>
 
             <div class="border-t border-gray-800 mt-12 pt-8 text-sm text-center">
-                <p>© {{ date('Y') }} Focus Rent. {{ __('site.footer.rights') }} <a href="https://honowa.com/home" class="text-[#FC912C]">Honowa Technologies</a></p>
+                <p>© {{ date('Y') }} Focus Rent. {{ __('site.footer.rights') }} <a href="{{ __('site.footer.publisher_url') }}" class="text-[#FC912C]">{{ __('site.footer.publisher') }}</a></p>
                 <p class="mt-2">
                     <a href="{{ locale_route('terms') }}" class="hover:text-white mr-4">{{ __('site.footer.terms') }}</a>
                     <a href="{{ locale_route('privacy') }}" class="hover:text-white">{{ __('site.footer.privacy') }}</a>

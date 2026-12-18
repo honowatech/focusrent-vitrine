@@ -44,6 +44,27 @@ class Seo
         $orgId = rtrim(config('app.url'), '/').'/#organization';
         $appId = rtrim(config('app.url'), '/').'/#software';
         $websiteId = rtrim(config('app.url'), '/').'/#website';
+        $publisherId = 'https://honowa.com/#organization';
+
+        // Éditeur du logiciel : relie la marque Focus Rent à Honowa Technologies
+        // (page produit sur honowa.com), pour les moteurs comme pour les assistants IA.
+        $publisher = [
+            '@type' => 'Organization',
+            '@id' => $publisherId,
+            'name' => 'Honowa Technologies',
+            'url' => 'https://honowa.com/',
+            'address' => [
+                '@type' => 'PostalAddress',
+                'addressLocality' => 'Douala',
+                'addressCountry' => 'CM',
+            ],
+            'subjectOf' => [
+                '@type' => 'WebPage',
+                'url' => $locale === 'fr'
+                    ? 'https://honowa.com/fr/logiciels-de-gestion#focus-rent'
+                    : 'https://honowa.com/en/logiciels-de-gestion#focus-rent',
+            ],
+        ];
 
         $organization = self::organization();
         $website = self::website();
@@ -71,6 +92,8 @@ class Seo
                 __('home.features.items')
             ),
             'provider' => ['@id' => $orgId],
+            'publisher' => ['@id' => $publisherId],
+            'author' => ['@id' => $publisherId],
             // Pas de note ni d'avis tant qu'aucun avis tiers réel n'existe (fiche Google Business,
             // annuaire) : Google écarte les avis publiés par l'éditeur sur son propre produit,
             // témoignages du site compris. Le moment venu, ajouter ici :
@@ -101,7 +124,7 @@ class Seo
             $webPage['mainEntity'] = ['@id' => self::canonical().'#offers'];
         }
 
-        $graph = [$organization, $website, $software, $webPage];
+        $graph = [$organization, $publisher, $website, $software, $webPage];
 
         if ($page === 'faq') {
             $graph[] = [
@@ -181,6 +204,8 @@ class Seo
                 'addressLocality' => 'Douala',
                 'addressCountry' => 'CM',
             ],
+            // Focus Rent est un produit de Honowa Technologies (nœud éditeur de l'accueil).
+            'parentOrganization' => ['@id' => 'https://honowa.com/#organization'],
             'areaServed' => [
                 '@type' => 'Country',
                 'name' => 'Cameroon',

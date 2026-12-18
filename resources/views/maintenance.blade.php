@@ -127,7 +127,7 @@
     </main>
 
     <footer>
-        <p>© {{ date('Y') }} Focus Rent. {{ __('site.footer.rights') }} <a href="https://honowa.com/home" rel="noopener noreferrer">Honowa Technologies</a></p>
+        <p>© {{ date('Y') }} Focus Rent. {{ __('site.footer.rights') }} <a href="{{ __('site.footer.publisher_url') }}">{{ __('site.footer.publisher') }}</a></p>
     </footer>
 </body>
 </html>
