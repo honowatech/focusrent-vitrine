@@ -27,7 +27,7 @@
                 </div>
 
                 <div>
-                    <h2 class="text-white text-lg font-semibold mb-4">{{ __('site.footer.quick_links') }}</h2>
+                    <p class="text-white text-lg font-semibold mb-4">{{ __('site.footer.quick_links') }}</p>
                     <ul class="space-y-2">
                         @foreach ($links as $link)
                             <li><a href="{{ $link['href'] }}" class="hover:text-white">{{ $link['label'] }}</a></li>
@@ -36,7 +36,7 @@
                 </div>
 
                 <div>
-                    <h2 class="text-white text-lg font-semibold mb-4">{{ __('site.footer.resources') }}</h2>
+                    <p class="text-white text-lg font-semibold mb-4">{{ __('site.footer.resources') }}</p>
                     <ul class="space-y-2">
                         <li><a href="{{ locale_route('blog') }}" class="hover:text-white">{{ __('site.footer.blog') }}</a></li>
                         @foreach (array_slice(\App\Support\Blog::all(), 0, 3) as $footerPost)
@@ -49,7 +49,7 @@
                 </div>
 
                 <div>
-                    <h2 class="text-white text-lg font-semibold mb-4">{{ __('site.footer.contact') }}</h2>
+                    <p class="text-white text-lg font-semibold mb-4">{{ __('site.footer.contact') }}</p>
                     <ul class="space-y-2">
                         <li><x-icon name="map-marker-alt" class="mr-2" />{{ __('site.footer.city') }}</li>
                         <li><x-icon name="phone" class="mr-2" />{{ __('site.phone') }}</li>
