@@ -1,4 +1,14 @@
-@props(['title' => null, 'description' => null, 'robots' => 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'])
+@props([
+    'title' => null,
+    'description' => null,
+    'robots' => 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+    'canonical' => null,
+    'alternates' => null,
+    'jsonLd' => null,
+    'ogType' => 'website',
+    'ogImage' => null,
+    'ogImageAlt' => null,
+])
 @php
     use App\Support\Locales;
     use App\Support\Seo;
@@ -6,10 +16,11 @@
     $page = Seo::page();
     $title = Seo::title($title ?? null);
     $description = Seo::description($description ?? null);
-    $canonical = Seo::canonical();
-    $ogImage = Seo::ogImage();
+    $canonical = $canonical ?: Seo::canonical();
+    $ogImage = $ogImage ?: Seo::ogImage();
     $localeMeta = Locales::meta();
-    $jsonLd = Seo::jsonLd();
+    $jsonLd = $jsonLd ?: Seo::jsonLd();
+    $alternates = $alternates ?? Locales::hreflang($page);
 @endphp
 <!DOCTYPE html>
 <html lang="{{ $localeMeta['hreflang'] }}" dir="{{ $localeMeta['dir'] }}">
@@ -23,11 +34,12 @@
   <meta name="geo.region" content="CM">
   <meta name="geo.placename" content="Douala">
   <link rel="canonical" href="{{ $canonical }}">
-  @foreach (Locales::hreflang($page) as $tag)
+  @foreach ($alternates as $tag)
   <link rel="alternate" hreflang="{{ $tag['hreflang'] }}" href="{{ $tag['href'] }}">
   @endforeach
   <link rel="alternate" type="text/plain" title="llms.txt" href="{{ locale_route('llms') }}">
-  <meta property="og:type" content="website">
+  <link rel="alternate" type="application/rss+xml" title="{{ __('blog.feed_title') }}" href="{{ route('blog.feed') }}">
+  <meta property="og:type" content="{{ $ogType }}">
   <meta property="og:site_name" content="Focus Rent">
   <meta property="og:title" content="{{ $title }}">
   <meta property="og:description" content="{{ $description }}">
@@ -35,6 +47,9 @@
   <meta property="og:image" content="{{ $ogImage }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  @if ($ogImageAlt)
+  <meta property="og:image:alt" content="{{ $ogImageAlt }}">
+  @endif
   <meta property="og:locale" content="{{ $localeMeta['regional'] }}">
   @foreach (Locales::codes() as $code)
     @if ($code !== app()->getLocale())

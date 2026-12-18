@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SearchTrackController;
 use App\Http\Controllers\SeoController;
@@ -37,6 +38,7 @@ require __DIR__.'/admin.php';
 
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
+Route::get('/blog/feed.xml', [BlogController::class, 'feed'])->middleware('site.mode')->name('blog.feed');
 
 $default = Locales::default();
 Route::get($default, [SeoController::class, 'redirectDefaultPrefix']);

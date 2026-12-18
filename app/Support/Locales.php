@@ -110,6 +110,11 @@ class Locales
             return self::route('search', $query, $locale);
         }
 
+        // Les articles n'existent qu'en français : changer de langue mène à la liste du blog.
+        if (str_starts_with($page, 'blog')) {
+            return self::route('blog', [], $locale);
+        }
+
         if (! array_key_exists($page, self::pages()) && ! in_array($page, ['llms', 'llms-full'], true)) {
             $page = 'index';
         }

@@ -3,7 +3,7 @@
 return [
     'title' => 'Recherche',
     'label' => 'Rechercher sur le site',
-    'placeholder' => 'Rechercher une fonctionnalité, une formule, une question…',
+    'placeholder' => 'Rechercher une fonctionnalité, une formule, un article…',
     'open' => 'Rechercher',
     'open_hint' => 'Ouvrir la recherche (Ctrl K)',
     'field' => 'Votre recherche',
@@ -16,6 +16,7 @@ return [
         'feature' => 'Fonctionnalités',
         'plan' => 'Formules',
         'faq' => 'Questions fréquentes',
+        'article' => 'Articles du blog',
         'page' => 'Pages',
     ],
     'status' => [
@@ -31,7 +32,7 @@ return [
         'recent' => 'Vos dernières recherches',
         'clear_recent' => 'Effacer l’historique',
     ],
-    'popular_terms' => ['Mobile Money', 'Tarifs', 'Relances', 'Démo', 'Contrats de bail'],
+    'popular_terms' => ['Mobile Money', 'Tarifs', 'Relances', 'Démo', 'Contrats de bail', 'Loyers impayés'],
     'empty' => [
         'title' => 'Rien ne correspond à « :query »',
         'text' => 'Essayez un autre mot, ou posez-nous directement la question.',
@@ -56,7 +57,7 @@ return [
     'page' => [
         'title' => 'Recherche',
         'heading' => 'Rechercher sur le site',
-        'intro' => 'Fonctionnalités, formules, questions fréquentes et pages du site Focus Rent.',
+        'intro' => 'Fonctionnalités, formules, questions fréquentes, articles du blog et pages du site Focus Rent.',
         'all' => 'Tout',
         'filter' => 'Filtrer par type',
         'breadcrumb_home' => 'Accueil',

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SeoController;
@@ -14,6 +15,13 @@ Route::middleware('site.mode')->group(function () {
     Route::post('/contact', [ContactController::class, 'sendMail'])->name('contact.send');
     Route::get('/privacy', [PageController::class, 'privacy'])->name('privacy');
     Route::get('/terms', [PageController::class, 'terms'])->name('terms');
+    Route::get('/blog', [BlogController::class, 'index'])->name('blog');
+    Route::get('/blog/categorie/{category}', [BlogController::class, 'category'])
+        ->where('category', '[a-z0-9-]+')
+        ->name('blog.category');
+    Route::get('/blog/{slug}', [BlogController::class, 'show'])
+        ->where('slug', '[a-z0-9-]+')
+        ->name('blog.show');
     Route::get('/llms.txt', [SeoController::class, 'llms'])->name('llms');
     Route::get('/llms-full.txt', [SeoController::class, 'llmsFull'])->name('llms-full');
 });

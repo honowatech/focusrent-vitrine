@@ -38,6 +38,10 @@
                 <div>
                     <h2 class="text-white text-lg font-semibold mb-4">{{ __('site.footer.resources') }}</h2>
                     <ul class="space-y-2">
+                        <li><a href="{{ locale_route('blog') }}" class="hover:text-white">{{ __('site.footer.blog') }}</a></li>
+                        @foreach (array_slice(\App\Support\Blog::all(), 0, 3) as $footerPost)
+                            <li><a href="{{ \App\Support\Blog::url($footerPost) }}" lang="{{ config('blog.locale') }}" class="hover:text-white text-sm text-gray-400 line-clamp-1">{{ $footerPost['title'] }}</a></li>
+                        @endforeach
                         <li><a href="{{ locale_route('index') }}#temoignages" class="hover:text-white">{{ __('site.footer.testimonials') }}</a></li>
                         <li><a href="{{ locale_route('faq') }}" class="hover:text-white">{{ __('site.nav.faq') }}</a></li>
                         <li><a href="{{ locale_route('llms') }}" class="hover:text-white">llms.txt</a></li>
