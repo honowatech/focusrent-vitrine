@@ -31,8 +31,12 @@ Route::post('/search/track', [SearchTrackController::class, 'store'])
 Route::get('/search/go', [SearchTrackController::class, 'go'])->name('search.go');
 
 Route::redirect('/pricing', '/tarifs', 301);
-Route::redirect('/en/pricing', '/en/tarifs', 301);
 Route::redirect('/fr/pricing', '/tarifs', 301);
+
+// Anciens chemins d'une langue dont le chemin est traduit (ex. /en/tarifs → /en/pricing).
+foreach (Locales::localizedRedirects() as $from => $to) {
+    Route::redirect($from, $to, 301);
+}
 
 require __DIR__.'/admin.php';
 

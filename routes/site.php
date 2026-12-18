@@ -4,11 +4,14 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SeoController;
+use App\Support\Locales;
 use Illuminate\Support\Facades\Route;
+
+$locale = Locales::groupLocale();
 
 Route::middleware('site.mode')->group(function () {
     Route::get('/', [PageController::class, 'home'])->name('index');
-    Route::get('/tarifs', [PageController::class, 'pricing'])->name('pricing');
+    Route::get(Locales::pagePath('pricing', $locale), [PageController::class, 'pricing'])->name('pricing');
     Route::get('/about', [PageController::class, 'about'])->name('about');
     Route::get('/faq', [PageController::class, 'faq'])->name('faq');
     Route::get('/contact', [PageController::class, 'contact'])->name('contact');

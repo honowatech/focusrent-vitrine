@@ -19,7 +19,7 @@ return [
             'Tarifs mensuels HT : :tarifs. Essai gratuit de :essai à l’inscription.',
             'Paiement : Orange Money, MTN Mobile Money ; facturation annuelle possible.',
             'Souscription : bouton « Choisir » d’une formule sur /tarifs, qui ouvre l’inscription sur l’application ; paiement Mobile Money dans l’application, tout de suite ou à la fin de l’essai.',
-            'Page canonique des tarifs : /tarifs (anglais : /en/tarifs). Les alias /pricing et /en/pricing redirigent en 301.',
+            'Page canonique des tarifs : /tarifs (anglais : /en/pricing). Les alias /pricing et /en/tarifs redirigent en 301.',
         ],
     ],
     'full' => [
