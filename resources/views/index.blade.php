@@ -99,6 +99,27 @@
             @endforeach
         </div>
     </section>
+
+    @php $homePosts = array_slice(\App\Support\Blog::all(), 0, 3); @endphp
+    @if ($homePosts !== [])
+    <section id="conseils" class="home-blog" aria-labelledby="conseils-title">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+                <div>
+                    <p class="blog-eyebrow">{{ __('blog.eyebrow') }}</p>
+                    <h2 id="conseils-title" class="text-3xl md:text-4xl font-bold gradient-text">{{ __('blog.home_title') }}</h2>
+                    <p class="mt-3 text-white/60 max-w-2xl">{{ __('blog.home_lead') }}</p>
+                </div>
+                <a href="{{ locale_route('blog') }}" class="blog-cta-secondary self-start md:self-auto whitespace-nowrap">{{ __('blog.home_all') }} <x-icon name="arrow-right" class="ml-2" /></a>
+            </div>
+            <div class="blog-grid">
+                @foreach ($homePosts as $post)
+                    <x-blog-card :post="$post" />
+                @endforeach
+            </div>
+        </div>
+    </section>
+    @endif
     </main>
 
     <x-footer />

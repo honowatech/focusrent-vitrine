@@ -113,6 +113,18 @@ class SeoController extends Controller
             $add('- ['.$label.']('.locale_route($page).'): '.$desc);
         }
 
+        $posts = \App\Support\Blog::all();
+        if ($posts !== []) {
+            $add('');
+            $add('## '.__('blog.title'));
+            $add('');
+            $add('- ['.__('blog.nav').']('.\App\Support\BlogSeo::indexUrl().'): '.__('blog.description'));
+            $add('- [RSS]('.route('blog.feed').')');
+            foreach ($posts as $post) {
+                $add('- ['.$post['title'].']('.\App\Support\Blog::url($post).') ('.config('blog.locale').'): '.$post['description']);
+            }
+        }
+
         $add('');
         $add('## '.__('ai.llms.languages_heading'));
         $add('');
@@ -187,6 +199,18 @@ class SeoController extends Controller
         foreach (__('faq.items') as $item) {
             $add('### '.$item['q']);
             $add($item['a']);
+            $add('');
+        }
+        foreach (\App\Support\Blog::all() as $post) {
+            $add('## '.$post['title']);
+            $add('');
+            $add('URL: '.\App\Support\Blog::url($post).' ('.config('blog.locale').')');
+            $add('');
+            $add($post['excerpt']);
+            $add('');
+            foreach ($post['takeaways'] as $takeaway) {
+                $add('- '.$takeaway);
+            }
             $add('');
         }
         $add('## '.__('ai.full.contact_heading'));

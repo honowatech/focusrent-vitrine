@@ -8,6 +8,7 @@ return [
         'pricing' => 'Pricing',
         'about' => 'About',
         'faq' => 'FAQ',
+        'blog' => 'Blog',
         'register' => 'Create an account',
         'contact' => 'Contact',
         'search' => 'Search',

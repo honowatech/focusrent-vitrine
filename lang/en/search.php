@@ -16,6 +16,7 @@ return [
         'feature' => 'Features',
         'plan' => 'Plans',
         'faq' => 'FAQ',
+        'article' => 'Blog articles',
         'page' => 'Pages',
     ],
     'status' => [

@@ -33,6 +33,11 @@ class SearchIndexTest extends TestCase
             $types = array_count_values(array_column(SearchIndex::build($locale)['documents'], 'type'));
 
             foreach (config('search.groups') as $group) {
+                // Les articles du blog n'existent qu'en français.
+                if ($group === 'article' && $locale !== config('blog.locale')) {
+                    continue;
+                }
+
                 $this->assertGreaterThan(0, $types[$group] ?? 0, "Type {$group} absent de l'index {$locale}");
             }
         }

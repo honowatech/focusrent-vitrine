@@ -45,42 +45,8 @@ class Seo
         $appId = rtrim(config('app.url'), '/').'/#software';
         $websiteId = rtrim(config('app.url'), '/').'/#website';
 
-        $organization = [
-            '@type' => 'Organization',
-            '@id' => $orgId,
-            'name' => 'Focus Rent',
-            'legalName' => 'Honowa Technologies',
-            'url' => $home,
-            'logo' => asset('images/logo.svg'),
-            'email' => 'contact@focusrent.cm',
-            'telephone' => '+237674970806',
-            'address' => [
-                '@type' => 'PostalAddress',
-                'addressLocality' => 'Douala',
-                'addressCountry' => 'CM',
-            ],
-            'areaServed' => [
-                '@type' => 'Country',
-                'name' => 'Cameroon',
-            ],
-            'sameAs' => [
-                'https://facebook.com/Tech.Honowa',
-                'https://twitter.com/honowa6',
-                'https://cm.linkedin.com/company/honowa-technologies',
-            ],
-        ];
-
-        $website = [
-            '@type' => 'WebSite',
-            '@id' => $websiteId,
-            'url' => $home,
-            'name' => 'Focus Rent',
-            'inLanguage' => array_values(array_map(
-                fn (array $item) => $item['hreflang'],
-                Locales::available()
-            )),
-            'publisher' => ['@id' => $orgId],
-        ];
+        $organization = self::organization();
+        $website = self::website();
 
         $software = [
             '@type' => 'SoftwareApplication',
@@ -188,6 +154,64 @@ class Seo
         return [
             '@context' => 'https://schema.org',
             '@graph' => $graph,
+        ];
+    }
+
+    /**
+     * Éditeur du site, partagé par toutes les pages (blog compris).
+     *
+     * @return array<string, mixed>
+     */
+    public static function organization(): array
+    {
+        $orgId = rtrim(config('app.url'), '/').'/#organization';
+        $home = locale_route('index');
+
+        return [
+            '@type' => 'Organization',
+            '@id' => $orgId,
+            'name' => 'Focus Rent',
+            'legalName' => 'Honowa Technologies',
+            'url' => $home,
+            'logo' => asset('images/logo.svg'),
+            'email' => 'contact@focusrent.cm',
+            'telephone' => '+237674970806',
+            'address' => [
+                '@type' => 'PostalAddress',
+                'addressLocality' => 'Douala',
+                'addressCountry' => 'CM',
+            ],
+            'areaServed' => [
+                '@type' => 'Country',
+                'name' => 'Cameroon',
+            ],
+            'sameAs' => [
+                'https://facebook.com/Tech.Honowa',
+                'https://twitter.com/honowa6',
+                'https://cm.linkedin.com/company/honowa-technologies',
+            ],
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function website(): array
+    {
+        $orgId = rtrim(config('app.url'), '/').'/#organization';
+        $websiteId = rtrim(config('app.url'), '/').'/#website';
+        $home = locale_route('index');
+
+        return [
+            '@type' => 'WebSite',
+            '@id' => $websiteId,
+            'url' => $home,
+            'name' => 'Focus Rent',
+            'inLanguage' => array_values(array_map(
+                fn (array $item) => $item['hreflang'],
+                Locales::available()
+            )),
+            'publisher' => ['@id' => $orgId],
         ];
     }
 

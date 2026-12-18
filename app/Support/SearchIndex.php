@@ -28,6 +28,7 @@ class SearchIndex
                 self::features($locale),
                 self::plans($locale),
                 self::faqs($locale),
+                self::articles($locale),
                 self::pages($locale),
             );
         } finally {
@@ -131,6 +132,63 @@ class SearchIndex
                     'excerpt' => $item['a'],
                     'body' => $item['a'],
                     'domain' => $source['domain'],
+                ]);
+            }
+        }
+
+        return $documents;
+    }
+
+    /**
+     * Articles du blog : une fiche par article, puis une par section (h2).
+     * Les articles n'existent qu'en français : ils ne figurent que dans
+     * l'index de cette langue, pour ne pas passer devant les résultats
+     * traduits des autres (« lease » → « bail » en anglais).
+     *
+     * @return list<array<string, mixed>>
+     */
+    protected static function articles(string $locale): array
+    {
+        if ($locale !== config('blog.locale', 'fr')) {
+            return [];
+        }
+
+        $documents = [];
+        $blog = (string) __('blog.nav');
+
+        foreach (Blog::all() as $post) {
+            $url = Blog::path($post);
+            $category = Blog::categoryName($post['category'], $locale);
+
+            $documents[] = self::document([
+                'id' => 'article:'.$post['slug'],
+                'type' => 'article',
+                'title' => $post['title'],
+                'section' => '',
+                'label' => $post['title'],
+                'url' => $url,
+                'breadcrumb' => [$blog, $category],
+                'excerpt' => $post['excerpt'],
+                'body' => $post['description'].' '.implode(' ', $post['tags']).' '.implode(' ', $post['takeaways']).' '.implode(' ', array_column($post['toc'], 'title')),
+                'domain' => $blog,
+            ]);
+
+            foreach ($post['sections'] as $section) {
+                if ($section['body'] === '') {
+                    continue;
+                }
+
+                $documents[] = self::document([
+                    'id' => 'article:'.$post['slug'].'#'.$section['id'],
+                    'type' => 'article',
+                    'title' => $post['title'],
+                    'section' => $section['title'],
+                    'label' => $section['title'],
+                    'url' => $url.'#'.$section['id'],
+                    'breadcrumb' => [$blog, $post['title']],
+                    'excerpt' => $section['body'],
+                    'body' => $section['body'],
+                    'domain' => $blog,
                 ]);
             }
         }
