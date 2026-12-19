@@ -14,7 +14,7 @@ audience: Propriétaires, gestionnaires
 published: 2026-12-18
 updated: 2026-12-18
 image: loyers-impayes-cameroun
-image_alt: Un propriétaire à Douala consulte sur son téléphone une alerte de loyer en retard, dans la cour de son immeuble.
+image_alt: Dans la cour de son immeuble à Douala, un propriétaire regarde son téléphone, l’air préoccupé.
 featured: true
 takeaways:
   - Un bail écrit et enregistré vous protège.

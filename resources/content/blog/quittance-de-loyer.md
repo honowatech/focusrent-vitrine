@@ -14,7 +14,7 @@ audience: Propriétaires, gestionnaires
 published: 2026-12-18
 updated: 2026-12-18
 image: quittance-de-loyer
-image_alt: Sur le pas de sa porte, une propriétaire remet une quittance à un locataire qui vient de payer par téléphone.
+image_alt: Sur le pas de sa porte, une propriétaire remet une quittance à un locataire qui tient son téléphone.
 takeaways:
   - Une quittance pour chaque loyer payé en entier, un reçu pour un paiement partiel.
   - "Sept mentions suffisent : bailleur, locataire, logement, période, montant, date et mode de paiement, signature."

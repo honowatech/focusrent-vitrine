@@ -14,7 +14,7 @@ audience: Propriétaires, investisseurs
 published: 2026-12-18
 updated: 2026-12-18
 image: impots-loyers-proprietaire-cameroun
-image_alt: Une propriétaire prépare sa déclaration de revenus fonciers avec une calculatrice, des documents et une maquette d’immeuble.
+image_alt: Une propriétaire prépare sa déclaration de revenus fonciers avec une calculatrice, des reçus et un ordinateur portable.
 notice: "À jour de la loi de finances 2026. Les taux cités viennent du Code général des impôts, de la fiche de la DGI et de l’exposé des motifs de la loi de finances 2026 ; la loi de finances 2027 peut les modifier au 1er janvier."
 takeaways:
   - Les loyers sont des revenus fonciers imposables.

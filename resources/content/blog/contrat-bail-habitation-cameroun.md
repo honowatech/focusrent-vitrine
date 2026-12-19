@@ -14,7 +14,7 @@ audience: Propriétaires
 published: 2026-12-18
 updated: 2026-12-18
 image: contrat-bail-habitation-cameroun
-image_alt: Une propriétaire et un jeune locataire signent un contrat de bail, devant une fenêtre donnant sur les toits de Douala.
+image_alt: Une propriétaire montre une clause à un jeune locataire qui signe le contrat de bail, devant une fenêtre donnant sur les toits de Douala.
 takeaways:
   - Le bail verbal est légal, mais le bail écrit vous protège.
   - "Dix clauses couvrent l’essentiel : parties, logement, usage, durée, loyer, avance et caution, charges, réparations, préavis, état des lieux."
