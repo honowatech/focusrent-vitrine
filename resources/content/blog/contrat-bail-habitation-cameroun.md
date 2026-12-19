@@ -12,7 +12,7 @@ tags:
   - Code civil
 audience: Propriétaires
 published: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-20
 image: contrat-bail-habitation-cameroun
 image_alt: Une propriétaire montre une clause à un jeune locataire qui signe le contrat de bail, devant une fenêtre donnant sur les toits de Douala.
 takeaways:
@@ -27,6 +27,7 @@ disclaimer: Cet article est informatif et ne remplace pas l’avis d’un avocat
 sources:
   - Geloka, contrat de bail au Cameroun (Code civil art. 1713 à 1762, OHADA art. 101 à 134) | https://www.geloka.com/fr/blogs/contrat-de-bail-au-cameroun-modele-mentions-obligatoires-et-enregistrement-20260822-132407
   - Code pénal, article 322-1 (Camerlex) | https://www.camerlex.com/cameroun-article-322-1-code-penal/
+  - Legecam, note d’analyse de la loi de finances 2025 | https://legecam.cm/wp-content/uploads/2025/01/Note-Analyse-LF-2025-et-Loi-fiscalite-locale.pdf
 ---
 Au Cameroun, beaucoup de locations commencent par une poignée de main. C’est légal : le Code civil reconnaît le bail verbal au même titre que le bail écrit. Mais le jour où survient un retard de loyer, un dégât ou un départ précipité, c’est la parole de l’un contre celle de l’autre. Un bail écrit et bien rédigé protège les deux parties.
 
@@ -58,9 +59,9 @@ L’enregistrement du bail au centre des impôts n’est pas une simple formalit
 
 - il donne au bail une **date certaine**, opposable en cas de litige ;
 - il est une **condition** pour poursuivre un locataire pour filouterie de loyers (article 322-1 du Code pénal) ;
-- un juge ne peut pas se fonder sur un acte soumis à l’enregistrement qui n’a pas été enregistré.
+- sans enregistrement, faire valoir le bail devant un juge devient plus difficile.
 
-L’enregistrement donne lieu à des droits calculés sur les loyers, plus les timbres. Les taux et les délais sont fixés par le Code général des impôts : renseignez-vous auprès de votre centre des impôts avant de signer, ils peuvent évoluer avec chaque loi de finances. Notre [guide des impôts du propriétaire bailleur](/blog/impots-loyers-proprietaire-cameroun) fait le point.
+L’enregistrement donne lieu à des droits calculés sur les loyers, plus les timbres. Pour un bail d’habitation, la loi de finances 2025 les a ramenés à 2 % en ville et 1 % en zone rurale. Renseignez-vous auprès de votre centre des impôts avant de signer : ces règles peuvent évoluer avec chaque loi de finances. Notre [guide des impôts du propriétaire bailleur](/blog/impots-loyers-proprietaire-cameroun) fait le point.
 
 ## Les erreurs fréquentes
 
