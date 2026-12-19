@@ -14,7 +14,7 @@ audience: Propriétaires
 published: 2026-12-18
 updated: 2026-12-18
 image: choisir-son-locataire-cameroun
-image_alt: Un propriétaire fait visiter un appartement lumineux à un jeune couple à Douala.
+image_alt: Un propriétaire fait visiter un appartement vide et lumineux à un jeune couple à Douala.
 takeaways:
   - Une annonce claire filtre les candidats dès le départ.
   - Pièce d’identité, justificatif de revenus et références d’un ancien bailleur suffisent le plus souvent.

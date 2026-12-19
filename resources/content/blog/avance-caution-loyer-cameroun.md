@@ -14,7 +14,7 @@ audience: Propriétaires, locataires
 published: 2026-12-18
 updated: 2026-12-18
 image: avance-caution-loyer-cameroun
-image_alt: Remise des clés entre un propriétaire et une locataire, avec une enveloppe et un bail posés sur la table.
+image_alt: Un propriétaire remet les clés à une jeune locataire, avec une enveloppe et un bail posés sur la table basse.
 takeaways:
   - L’avance paie des loyers ; la caution garantit et se rend.
   - "Aucun plafond légal n’a été trouvé à ce jour : tout se joue dans le bail."
