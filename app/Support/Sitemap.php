@@ -77,25 +77,26 @@ class Sitemap
         return $entries;
     }
 
+    /**
+     * Date de la dernière vraie modification de la page (config/sitemap.php).
+     *
+     * Plus de date tirée des fichiers : chaque déploiement réécrit les fichiers
+     * et changeait le <lastmod> des 14 adresses sans que le contenu change.
+     * Une page absente de la configuration prend la date de ses propres
+     * fichiers (vue et fichier de langue), jamais celle du gabarit commun.
+     */
     public static function lastmod(string $page, string $locale): string
     {
+        $date = config('sitemap.lastmod.'.$page);
+
+        if (is_string($date) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
+            return $date;
+        }
+
         $files = [
             resource_path('views/'.$page.'.blade.php'),
-            resource_path('views/components/layout.blade.php'),
-            resource_path('views/components/header.blade.php'),
-            resource_path('views/components/footer.blade.php'),
-            lang_path($locale.'/seo.php'),
-            lang_path($locale.'/site.php'),
             lang_path($locale.'/'.$page.'.php'),
         ];
-
-        if (in_array($page, ['index', 'pricing'], true)) {
-            $files[] = lang_path($locale.'/home.php');
-        }
-
-        if (in_array($page, ['privacy', 'terms'], true)) {
-            $files[] = resource_path('views/components/legal-page.blade.php');
-        }
 
         $mtime = 0;
         foreach ($files as $file) {
