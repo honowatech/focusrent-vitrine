@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ReleveExemple;
+
 class PageController extends Controller
 {
     public function home()
@@ -37,5 +39,11 @@ class PageController extends Controller
     public function terms()
     {
         return view('terms');
+    }
+
+    /** Exemple de relevé annuel des loyers, lu dans les fichiers publiés. */
+    public function releve()
+    {
+        return view('releve', ['releve' => ReleveExemple::lire()]);
     }
 }

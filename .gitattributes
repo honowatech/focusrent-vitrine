@@ -6,6 +6,11 @@
 *.md diff=markdown
 *.php diff=php
 
+# Exemples produits par l'application, publiés octet pour octet
+# (CSV : BOM UTF-8 et fins de ligne CRLF, pour Excel).
+*.pdf binary
+/public/exemples/*.csv binary
+
 /.github export-ignore
 CHANGELOG.md export-ignore
 .styleci.yml export-ignore

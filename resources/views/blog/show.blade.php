@@ -14,6 +14,9 @@
         ['network' => 'X', 'icon' => 'twitter', 'href' => 'https://twitter.com/intent/tweet?text='.rawurlencode($shareText).'&url='.rawurlencode($url).'&via=honowa6'],
     ];
     $ctaUrl = str_starts_with($post['cta']['url'], 'http') ? $post['cta']['url'] : url($post['cta']['url']);
+    $ctaSecondaryUrl = $post['cta']['secondary_url'] === '' || str_starts_with($post['cta']['secondary_url'], 'http')
+        ? $post['cta']['secondary_url']
+        : url($post['cta']['secondary_url']);
 @endphp
 <x-layout
     :title="$post['seo_title']"
@@ -133,6 +136,9 @@
                             <p>{{ $post['cta']['text'] }}</p>
                             <div class="blog-cta-actions">
                                 <a href="{{ $ctaUrl }}" class="btn-gradient blog-cta-button" data-blog-cta="{{ $post['slug'] }}">{{ $post['cta']['label'] }} <x-icon name="arrow-right" class="ml-2" /></a>
+                                @if ($post['cta']['secondary_label'] !== '' && $ctaSecondaryUrl !== '')
+                                    <a href="{{ $ctaSecondaryUrl }}" class="blog-cta-secondary" data-blog-cta-secondary="{{ $post['slug'] }}">{{ $post['cta']['secondary_label'] }}</a>
+                                @endif
                                 <a href="{{ __('site.demo_url') }}" target="_blank" rel="noopener" class="blog-cta-secondary">{{ __('home.hero.cta') }}</a>
                             </div>
                         </section>

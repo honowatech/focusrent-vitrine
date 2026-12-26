@@ -15,6 +15,7 @@ Route::middleware('site.mode')->group(function () {
     Route::post('/contact', [ContactController::class, 'sendMail'])->name('contact.send');
     Route::get('/privacy', [PageController::class, 'privacy'])->name('privacy');
     Route::get('/terms', [PageController::class, 'terms'])->name('terms');
+    Route::get('/exemple-releve-annuel', [PageController::class, 'releve'])->name('releve');
     Route::get('/blog', [BlogController::class, 'index'])->name('blog');
     Route::get('/blog/categorie/{category}', [BlogController::class, 'category'])
         ->where('category', '[a-z0-9-]+')

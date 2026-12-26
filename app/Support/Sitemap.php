@@ -93,6 +93,11 @@ class Sitemap
             $files[] = lang_path($locale.'/home.php');
         }
 
+        if ($page === 'releve') {
+            $files[] = public_path(ReleveExemple::fichier('csv', $locale));
+            $files[] = public_path(ReleveExemple::fichier('pdf', $locale));
+        }
+
         if (in_array($page, ['privacy', 'terms'], true)) {
             $files[] = resource_path('views/components/legal-page.blade.php');
         }

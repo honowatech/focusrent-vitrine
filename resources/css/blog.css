@@ -872,3 +872,201 @@
   .blog-shell,
   .blog-prose { background: #fff; color: #000; }
 }
+
+/* Exemple de relevé annuel (/exemple-releve-annuel) ------------------ */
+
+.releve-hero {
+  padding: 3rem 0 2.5rem;
+  background: radial-gradient(ellipse at top, rgba(125, 48, 250, 0.25), transparent 65%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.releve-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #FC912C;
+  background: rgba(252, 145, 44, 0.12);
+  border: 1px solid rgba(252, 145, 44, 0.45);
+}
+
+.releve-title {
+  max-width: 48rem;
+  margin-top: 1rem;
+  font-size: clamp(1.9rem, 4.5vw, 3rem);
+  line-height: 1.15;
+  font-weight: 800;
+  padding-bottom: 0.1em;
+}
+
+.releve-lead {
+  max-width: 48rem;
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.releve-facts {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+}
+
+.releve-facts dt { font-size: 0.8rem; color: rgba(255, 255, 255, 0.5); }
+.releve-facts dd { font-weight: 600; color: #fff; }
+
+.releve-downloads { margin-top: 2.5rem; }
+
+.releve-download-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .releve-download-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.releve-download {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.1rem 1.25rem;
+  border-radius: 1rem;
+  background: rgba(125, 48, 250, 0.12);
+  border: 1px solid rgba(125, 48, 250, 0.4);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.releve-download:hover,
+.releve-download:focus-visible { border-color: #FC912C; background: rgba(252, 145, 44, 0.1); }
+
+.releve-download-icon {
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.25rem;
+}
+
+.releve-download-label { display: block; font-weight: 700; color: #fff; }
+.releve-download-hint { display: block; font-size: 0.85rem; color: rgba(255, 255, 255, 0.6); }
+
+.releve-note {
+  margin-top: 0.85rem;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.releve-summary {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 1024px) {
+  .releve-summary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.releve-tile {
+  padding: 1rem 1.1rem;
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.releve-tile-alert { border-color: rgba(252, 145, 44, 0.5); }
+.releve-tile-label { display: block; font-size: 0.85rem; color: rgba(255, 255, 255, 0.6); }
+
+.releve-tile-value {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+  font-weight: 800;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.releve-tile-value small { font-size: 0.75em; font-weight: 600; color: rgba(255, 255, 255, 0.6); }
+
+.releve-section { margin-top: 3rem; }
+
+.releve-scroll-hint { display: none; margin: -0.75rem 0 0.75rem; font-size: 0.8rem; color: rgba(255, 255, 255, 0.5); }
+
+@media (max-width: 767px) {
+  .releve-scroll-hint { display: block; }
+}
+
+.releve-table table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.releve-table th,
+.releve-table td {
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.releve-table thead th {
+  background: rgba(125, 48, 250, 0.2);
+  color: #fff;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.releve-table tbody th { color: #fff; font-weight: 600; }
+
+.releve-table .releve-num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.releve-table .releve-due { color: #FC912C; font-weight: 700; }
+
+.releve-table .releve-sub {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.releve-table .releve-subtotal th,
+.releve-table .releve-subtotal td { font-weight: 700; color: rgba(255, 255, 255, 0.85); background: rgba(255, 255, 255, 0.03); }
+
+.releve-table tfoot th,
+.releve-table tfoot td {
+  border-top: 2px solid rgba(255, 255, 255, 0.5);
+  border-bottom: 0;
+  font-weight: 800;
+  color: #fff;
+}
+
+.releve-reading { max-width: 48rem; }
+
+.releve-definitions { display: grid; gap: 1rem; }
+.releve-definitions dt { font-weight: 700; color: #fff; }
+.releve-definitions dd { margin-top: 0.2rem; line-height: 1.65; color: rgba(255, 255, 255, 0.75); }
+
+.releve-limit { margin: 1.75rem 0 0; }
+
+.releve-app-title { margin-top: 2rem; font-size: 1.15rem; font-weight: 700; color: #fff; }
+.releve-app-text { margin-top: 0.4rem; line-height: 1.65; color: rgba(255, 255, 255, 0.75); }
+
+.releve-cta { max-width: 48rem; margin: 3rem 0 4rem; }
+
+@media print {
+  .releve-downloads,
+  .releve-cta { display: none !important; }
+}

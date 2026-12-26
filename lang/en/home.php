@@ -44,8 +44,10 @@ return [
             ],
             [
                 'icon' => 'chart-line',
-                'title' => 'Real-time dashboards',
-                'text' => 'Steer your portfolio with detailed dashboards and custom reports.',
+                'title' => 'Dashboards and annual statement',
+                'text' => 'Steer your portfolio with detailed dashboards and an annual statement of rent expected, received and owed, by month and by unit, exportable as PDF and CSV.',
+                'link' => 'releve',
+                'link_label' => 'See a sample annual statement',
             ],
             [
                 'icon' => 'sync-alt',

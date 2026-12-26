@@ -36,6 +36,9 @@
                 <span class="feature-icon"><x-icon :name="$item['icon']" /></span>
                 <h3 class="font-semibold text-lg">{{ $item['title'] }}</h3>
                 <p>{{ $item['text'] }}</p>
+                @if (! empty($item['link']))
+                <a href="{{ locale_route($item['link']) }}" class="font-semibold text-[#FC912C] underline underline-offset-4 hover:text-white">{{ $item['link_label'] }}</a>
+                @endif
             </div>
             @endforeach
         </div>

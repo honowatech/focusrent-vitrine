@@ -9,7 +9,8 @@
 | un fichier par article, nommé d'après son adresse (slug). L'en-tête
 | (front matter, entre deux lignes « --- ») porte le titre SEO, la
 | description, la catégorie, l'image, les points à retenir, l'appel à
-| l'action et les sources. Un article dont la date « published » est
+| l'action (cta_title, cta_text, cta_label, cta_url, et en option un
+| bouton secondaire cta_secondary_label, cta_secondary_url) et les sources. Un article dont la date « published » est
 | dans le futur n'apparaît nulle part avant ce jour-là.
 |
 | Images : public/images/blog/{image}.webp (1536x864),

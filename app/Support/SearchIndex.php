@@ -258,6 +258,11 @@ class SearchIndex
             $items
         ));
 
+        $definitions = fn (array $items) => implode(' ', array_map(
+            fn (array $item) => trim(($item['term'] ?? '').'. '.($item['text'] ?? '')),
+            $items
+        ));
+
         $pages = [
             'index' => [
                 'pourquoi' => [
@@ -315,6 +320,16 @@ class SearchIndex
                 'pricing-cta-title' => [
                     'title' => __('pricing.cta_title'),
                     'body' => __('pricing.cta_text'),
+                ],
+            ],
+            'releve' => [
+                'telecharger' => [
+                    'title' => __('releve.downloads.title'),
+                    'body' => __('releve.lead').' '.__('releve.downloads.pdf').'. '.__('releve.downloads.csv').'. '.__('releve.downloads.note'),
+                ],
+                'lire' => [
+                    'title' => __('releve.definitions.title'),
+                    'body' => $definitions((array) __('releve.definitions.items')).' '.__('releve.definitions.limit').' '.__('releve.app.title').'. '.__('releve.app.text'),
                 ],
             ],
             'contact' => [

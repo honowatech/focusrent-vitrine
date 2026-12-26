@@ -58,6 +58,7 @@ return [
         'contact' => '/contact',
         'privacy' => '/privacy',
         'terms' => '/terms',
+        'releve' => '/exemple-releve-annuel',
     ],
 
     /*
