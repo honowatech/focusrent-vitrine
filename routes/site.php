@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 
 $locale = Locales::groupLocale();
 
-Route::middleware('site.mode')->group(function () {
+Route::middleware('site.mode')->group(function () use ($locale) {
     Route::get('/', [PageController::class, 'home'])->name('index');
     Route::get(Locales::pagePath('pricing', $locale), [PageController::class, 'pricing'])->name('pricing');
     Route::get('/about', [PageController::class, 'about'])->name('about');
