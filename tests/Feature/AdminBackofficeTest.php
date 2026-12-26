@@ -270,10 +270,17 @@ class AdminBackofficeTest extends TestCase
         config(['services.recaptcha.skip' => false, 'services.recaptcha.key' => 'site-key']);
 
         SiteSetting::query()->create(['mode' => 'development']);
-        $this->get('/contact')->assertOk()->assertDontSee('g-recaptcha');
+        $this->get('/contact')->assertOk()
+            ->assertDontSee('data-sitekey', false)
+            ->assertDontSee('recaptcha/api.js', false);
 
+        // Production : le bouton porte la clé, et le script Google n'est
+        // chargé qu'au premier contact avec le formulaire (rendu explicite).
         SiteSetting::query()->update(['mode' => 'production']);
-        $this->get('/contact')->assertOk()->assertSee('g-recaptcha');
+        $this->get('/contact')->assertOk()
+            ->assertSee('data-sitekey="site-key"', false)
+            ->assertSee('recaptcha/api.js?onload=focusRentRecaptchaPret&render=explicit', false)
+            ->assertDontSee('<script src="https://www.google.com/recaptcha/api.js', false);
     }
 
     protected function storeMailSettings(): void
