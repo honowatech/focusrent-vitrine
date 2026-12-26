@@ -124,6 +124,14 @@ class Seo
             $webPage['mainEntity'] = ['@id' => self::canonical().'#offers'];
         }
 
+        // L'exemple de relevé annuel : les deux fichiers produits par l'application.
+        if ($page === 'releve') {
+            $webPage['associatedMedia'] = [
+                ['@type' => 'MediaObject', 'name' => __('releve.downloads.pdf'), 'contentUrl' => ReleveExemple::url('pdf'), 'encodingFormat' => 'application/pdf'],
+                ['@type' => 'MediaObject', 'name' => __('releve.downloads.csv'), 'contentUrl' => ReleveExemple::url('csv'), 'encodingFormat' => 'text/csv'],
+            ];
+        }
+
         $graph = [$organization, $publisher, $website, $software, $webPage];
 
         if ($page === 'faq') {

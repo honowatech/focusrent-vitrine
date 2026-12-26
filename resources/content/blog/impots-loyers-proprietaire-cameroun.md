@@ -13,7 +13,7 @@ tags:
   - déclaration
 audience: Propriétaires, investisseurs
 published: 2026-12-18
-updated: 2026-12-20
+updated: 2026-12-26
 image: impots-loyers-proprietaire-cameroun
 image_alt: Une propriétaire prépare sa déclaration de revenus fonciers avec une calculatrice, des reçus et un ordinateur portable.
 notice: "À jour de la loi de finances 2026. Les règles citées viennent du Code général des impôts et de documents de la DGI. Selon les premières analyses publiées, la loi de finances 2027, votée en décembre 2026, ne modifie pas ces règles ; vérifiez-le à sa promulgation."
@@ -23,9 +23,11 @@ takeaways:
   - "Une entreprise locataire retient un précompte (10 % depuis 2026) : c’est une avance sur votre impôt."
   - Déclarez au plus tard le 30 juin (particulier non professionnel) ou le 15 mars (professionnel), avec des chiffres précis.
 cta_title: Des chiffres prêts pour votre déclaration
-cta_text: Le plus dur, c’est souvent de retrouver ce qui a vraiment été encaissé. Focus Rent enregistre chaque paiement et vous donne des tableaux de bord et des rapports sur vos loyers : au moment de déclarer, vos chiffres sont déjà là.
+cta_text: Le plus dur, c’est souvent de retrouver ce qui a vraiment été encaissé. Focus Rent enregistre chaque paiement et en tire un relevé annuel des loyers : pour chaque mois, les loyers attendus, les sommes reçues (comptées au mois où l’argent est entré) et ce qui reste impayé, puis le détail par local et par bail, avec les totaux de l’année. Le précompte retenu par un locataire entreprise y figure aussi, quand il est enregistré avec le paiement. Le relevé s’exporte en PDF, à remettre à votre comptable, et en CSV, pour Excel. Ce n’est pas une déclaration (charges et impôts n’y figurent pas), mais au moment de déclarer, le total de vos loyers encaissés est déjà fait.
 cta_label: Essayer Focus Rent gratuitement pendant un mois
 cta_url: /tarifs
+cta_secondary_label: Voir un exemple de bilan annuel
+cta_secondary_url: /exemple-releve-annuel
 disclaimer: "Cet article est informatif. Les règles fiscales changent avec chaque loi de finances : pour votre situation, consultez votre centre des impôts ou un conseiller fiscal."
 sources:
   - Bitanga & Partners, l’imposition des revenus locatifs au Cameroun (janvier 2025) | https://bitanga-lawfirm.com/limposition-des-revenus-locatifs-au-cameroun/

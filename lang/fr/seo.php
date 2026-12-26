@@ -36,6 +36,11 @@ return [
         'title' => 'Recherche | Focus Rent',
         'description' => 'Recherchez une fonctionnalité, une formule, une réponse de la FAQ ou une page du site Focus Rent.',
     ],
+    'releve' => [
+        'nav' => 'Exemple de relevé annuel',
+        'title' => 'Exemple de relevé annuel des loyers (PDF, CSV) | Focus Rent',
+        'description' => 'Un relevé annuel des loyers produit par Focus Rent, à données fictives : loyers attendus, reçus et impayés par mois et par local, en PDF et CSV.',
+    ],
     'terms' => [
         'nav' => 'Conditions d’utilisation',
         'title' => 'Conditions générales d’utilisation | Focus Rent',

@@ -44,8 +44,10 @@ return [
             ],
             [
                 'icon' => 'chart-line',
-                'title' => 'Tableaux de bord en temps réel',
-                'text' => 'Pilotez votre patrimoine immobilier grâce à des dashboards détaillés et des rapports personnalisés.',
+                'title' => 'Tableaux de bord et relevé annuel',
+                'text' => 'Pilotez votre patrimoine avec des tableaux de bord détaillés et un relevé annuel des loyers attendus, reçus et impayés, par mois et par local, exportable en PDF et en CSV.',
+                'link' => 'releve',
+                'link_label' => 'Voir un exemple de relevé annuel',
             ],
             [
                 'icon' => 'sync-alt',

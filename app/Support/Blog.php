@@ -277,6 +277,9 @@ class Blog
                 'text' => (string) ($meta['cta_text'] ?? ''),
                 'label' => (string) ($meta['cta_label'] ?? ''),
                 'url' => (string) ($meta['cta_url'] ?? '/tarifs'),
+                // Bouton secondaire facultatif, placé avant le lien vers la démo.
+                'secondary_label' => (string) ($meta['cta_secondary_label'] ?? ''),
+                'secondary_url' => (string) ($meta['cta_secondary_url'] ?? ''),
             ],
             'disclaimer' => (string) ($meta['disclaimer'] ?? ''),
             'sources' => array_values(array_map(function (string $line) {

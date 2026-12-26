@@ -36,6 +36,11 @@ return [
         'title' => 'Search | Focus Rent',
         'description' => 'Search for a feature, a plan, an FAQ answer or a page of the Focus Rent website.',
     ],
+    'releve' => [
+        'nav' => 'Sample annual statement',
+        'title' => 'Sample annual rent statement (PDF, CSV) | Focus Rent',
+        'description' => 'An annual rent statement produced by Focus Rent with fictional data: rent expected, received and owed by month and by unit, as PDF and CSV.',
+    ],
     'terms' => [
         'nav' => 'Terms of use',
         'title' => 'Terms of use | Focus Rent',
