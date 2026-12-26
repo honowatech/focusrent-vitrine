@@ -1,8 +1,9 @@
 # Intégration vitrine ↔ application Focus Rent
 
 Plan du 02/12/2026, mis à jour le 03/12/2026 avec les décisions du
-propriétaire. Objectif : les formules affichées sur la vitrine sont
-**celles de l'application, paramétrées depuis l'application**, et
+propriétaire, puis le 26/12/2026 (section 10, relevé annuel). Objectif :
+les formules affichées sur la vitrine sont **celles de l'application,
+paramétrées depuis l'application**, et
 « Choisir une formule » **déclenche la souscription et le paiement** au
 lieu d'ouvrir WhatsApp.
 
@@ -293,6 +294,13 @@ cartes : il voit le résultat sur la vitrine immédiatement au lieu
 d'attendre 10 min. Bouton « Rafraîchir la vitrine » dans `Sa-abonnement`
 qui émet le même webhook.
 
+Format signé (implémenté dans `App\Jobs\NotifierVitrineFormules`) :
+`X-FocusRent-Signature: sha256=` + `hash_hmac('sha256', $timestamp . '.' . $corpsBrut, VITRINE_WEBHOOK_SECRET)`
+en hexadécimal minuscule, où `$timestamp` est la valeur exacte de
+`X-FocusRent-Timestamp` (secondes Unix) et `$corpsBrut` le corps JSON
+octet pour octet (`Content-Type: application/json`) ; la vitrine compare
+avec `hash_equals` et refuse au-delà de 300 s d'écart.
+
 ## 5. Travaux dans la vitrine (`honowatech/focusrent-vitrine`)
 
 ### État côté vitrine (03/12/2026)
@@ -443,6 +451,43 @@ Préproduction, app en `MAMONIPAY_PILOTE=simulation` :
 | O1 | Rallonger à 30 j les essais de 14 j en cours ? | Non par défaut ; commande ponctuelle si souhaité. |
 | O2 | Le paiement immédiat pendant l'essai démarre-t-il à la fin de l'essai ou tout de suite (essai perdu) ? | À la fin de l'essai (comportement actuel de `ReglementAbonnement`, plus juste pour le client). |
 | O3 | Paiement intégré directement à la vitrine, plus tard ? | Pas avant d'avoir mesuré l'abandon du parcours actuel (origine `vitrine` + clics). |
+
+## 9. État côté application (03/12/2026)
+
+P1, P2, P3 et P4 sont livrés (branche `claude/lucid-noether-y0yq5k`,
+fusionnée dans `main`). Suite complète : 1120 tests verts.
+
+| Lot | Livré | Fichiers principaux |
+|---|---|---|
+| P1 | Colonnes `code`, `ordre`, `mise_en_avant`, `afficher_vitrine`, `vitrine` ; Starter / Business / Premium créées par migration idempotente ; essai de 30 jours (« Essai gratuit (1 mois) », l'ancienne formule « Essai gratuit » est renommée, pas doublée) ; encadré « Carte sur la vitrine » avec aperçu en direct, onglets fr/en, copie fr → en, code verrouillé une fois affiché ; `update` ne force plus `statut` ; grille de paiement triée par `ordre` et affichant les mêmes cartes | `app/Support/FormulesVitrine.php` (seule source de la forme du JSON), `config/vitrine.php`, `AbonnementController`, vues `superadmin/pages/abonnement/_carte*.blade.php` |
+| P2 | `GET /api/v1/formules` (`api.formules`), cache 10 min vidé par `AbonnementObserver`, `ETag` / 304, `Cache-Control: public, max-age=300`, `throttle:60,1` | `Api\FormulePubliqueController`, `Services\Vitrine\CatalogueFormules` |
+| P3 | `GET /souscrire/{code}` ; bandeau sur `/register` et `/login` ; page « Votre formule » (`/abonnement/formule`) ; page « Demandez au propriétaire » ; `origine` et `formule_souhaitee_id` sur le client, `origine` sur la transaction ; la formule souhaitée passe en tête de la grille | `SouscriptionVitrineController`, `Services\SouscriptionVitrine`, `resources/views/abonnement/` |
+| P4 | Webhook signé (`timestamp.corps`, HMAC-SHA256) ; bouton « Rafraîchir la vitrine » (`Sa-abonnement.rafraichir_vitrine`) | `Jobs\NotifierVitrineFormules`, `SuperAdmin\VitrineController` |
+
+Écarts et précisions par rapport au plan :
+
+- Liste blanche des icônes = les 28 fichiers `resources/svg/*.svg` de la
+  vitrine (communiquée par la session vitrine), dans `config/vitrine.php`.
+- `contenu.en` est toujours présent, complété champ par champ par le
+  français quand l'exploitant n'a pas traduit.
+- En file `sync` (production actuelle), chaque modification de formule
+  envoie un webhook ; le regroupement « un par minute » ne joue qu'avec
+  une vraie file. Une vitrine injoignable ne bloque jamais
+  l'enregistrement (journalisé).
+- Les textes créés par la migration sont les chaînes exactes des
+  fichiers de langue de la vitrine (communiquées par la session vitrine).
+- Test de bout en bout réussi par la session vitrine (app locale,
+  `MAMONIPAY_PILOTE=simulation`) : clic « Choisir Business » →
+  inscription → « Votre formule » → paiement → `date_fin` = fin d'essai
+  + 1 mois, `origine = vitrine` ; modification en base → webhook reçu,
+  vitrine à jour aussitôt.
+- Restauration de l'instantané de données (`InstantaneDonnees`) : les
+  trois formules posées par migration cèdent la place à l'instantané puis
+  sont reposées.
+
+À faire au déploiement : `php artisan migrate`, puis
+`ABONNEMENT_ESSAI_JOURS=30`, `VITRINE_URL`, `VITRINE_WEBHOOK_SECRET`
+(même valeur que `FOCUSRENT_WEBHOOK_SECRET` de la vitrine) dans `.env`.
 
 ## 10. Relevé annuel des loyers : l'exemple de la vitrine (26/12/2026)
 
