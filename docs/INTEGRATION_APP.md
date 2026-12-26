@@ -443,3 +443,60 @@ Préproduction, app en `MAMONIPAY_PILOTE=simulation` :
 | O1 | Rallonger à 30 j les essais de 14 j en cours ? | Non par défaut ; commande ponctuelle si souhaité. |
 | O2 | Le paiement immédiat pendant l'essai démarre-t-il à la fin de l'essai ou tout de suite (essai perdu) ? | À la fin de l'essai (comportement actuel de `ReglementAbonnement`, plus juste pour le client). |
 | O3 | Paiement intégré directement à la vitrine, plus tard ? | Pas avant d'avoir mesuré l'abandon du parcours actuel (origine `vitrine` + clics). |
+
+## 10. Relevé annuel des loyers : l'exemple de la vitrine (26/12/2026)
+
+La vitrine montre un **exemple** du relevé annuel des loyers de
+l'application, à données fictives, pour rendre la fonction concrète
+(argument de janvier, au moment des déclarations).
+
+### Côté application
+
+Fonction « Relevé annuel » (menu Finances › Relevé annuel), fusionnée dans
+`main` le 26/12/2026 (commit `37a80fa`), **pas encore déployée** : routes
+`releve_annuel.index`, `.csv`, `.pdf` (`/releve-annuel?annee=AAAA`),
+`App\Services\ReleveAnnuel`, `ReleveAnnuelController`, définitions et
+limites dans `docs/RELEVE_ANNUEL.md`. Les exports sont fermés aux
+visiteurs de la démonstration publique.
+
+### Côté vitrine
+
+Branche `claude/exemple-bilan-annuel-c9f7a2` (commit `ea038f1`), non poussée :
+
+| Élément | Où |
+|---|---|
+| Fichiers d'exemple (fr, en) | `public/exemples/exemple-releve-annuel-2026{,-en}.{pdf,csv}`, publiés octet pour octet (`.gitattributes`) |
+| Page d'aperçu | `/exemple-releve-annuel` et `/en/exemple-releve-annuel` (`resources/views/releve.blade.php`) : tableaux lus dans le CSV publié par `App\Support\ReleveExemple`, liens de téléchargement, définitions |
+| Article | `impots-loyers-proprietaire-cameroun.md` : description du relevé dans le bloc « Des chiffres prêts pour votre déclaration » et bouton « Voir un exemple de bilan annuel » |
+| Accueil | fonctionnalité « Tableaux de bord et relevé annuel » (`lang/{fr,en}/home.php`) |
+| Tests | `tests/Feature/ReleveExempleTest.php` |
+
+Les fichiers sont **produits par l'application**, jamais redessinés : le
+générateur de la vitrine (`docs/exemple-releve-annuel/ExempleReleveAnnuelTest.php`,
+mode d'emploi dans le `README.md` voisin) s'exécute dans une copie de
+l'application, crée l'agence fictive « Les Manguiers Immobilier » dans la
+base SQLite en mémoire des tests, appelle `releve_annuel.csv` et
+`releve_annuel.pdf` et enregistre les réponses. Langue choisie par la clé
+de session `langue` (`config('langues.session')`).
+
+### Ce qui lie les deux dépôts
+
+- **Format du CSV** : la page de la vitrine lit le CSV par position (trois
+  blocs séparés d'une ligne vide, montants dans l'ordre de
+  `ReleveAnnuel::MONTANTS`, BOM, « ; », CRLF). Changer ce format dans
+  l'application impose de régénérer l'exemple et d'adapter
+  `ReleveExemple` ; `ReleveExempleTest` le signale.
+- **Calcul et mise en page** : si l'application change le calcul ou le
+  PDF, régénérer l'exemple (et mettre à jour les totaux attendus du
+  générateur).
+- **Définitions** : les textes de la vitrine (`lang/{fr,en}/releve.php`,
+  `cta_text` de l'article) reprennent `docs/RELEVE_ANNUEL.md`. Une
+  définition qui change (attendu, reçu, écart, impayé, net encaissé) se
+  reporte sur la vitrine.
+- **Ordre de déploiement** : l'application d'abord, la vitrine ensuite. La
+  vitrine ne contient aucun lien vers `location.focusrent.cm/releve-annuel`,
+  mais elle décrit le menu Finances › Relevé annuel, qui n'existe qu'après
+  le déploiement de `37a80fa`.
+- **Démonstration** : pas de lien vers le relevé de la démo publique (exports
+  fermés, et les données de l'agence de démonstration ne donnent pas un
+  relevé crédible) ; l'exemple statique en tient lieu.
