@@ -53,6 +53,67 @@ class Locales
         return (array) config('locales.pages', []);
     }
 
+    /**
+     * Chemin d'une page dans une langue, sans le préfixe de langue
+     * (ex. pricing : /tarifs en français, /pricing en anglais).
+     */
+    public static function pagePath(string $page, ?string $locale = null): string
+    {
+        $locale ??= self::default();
+        $localized = (array) config('locales.localized_paths.'.$page, []);
+
+        return (string) ($localized[$locale] ?? self::pages()[$page] ?? '/');
+    }
+
+    /**
+     * Anciens chemins à rediriger en 301 vers le chemin traduit :
+     * [ancien chemin complet => nouveau chemin complet].
+     */
+    public static function localizedRedirects(): array
+    {
+        $redirects = [];
+
+        foreach ((array) config('locales.localized_paths', []) as $page => $paths) {
+            foreach ((array) $paths as $locale => $path) {
+                if (! self::isSupported($locale) || ! array_key_exists($page, self::pages())) {
+                    continue;
+                }
+
+                $old = self::withPrefix(self::pages()[$page], $locale);
+                $new = self::withPrefix($path, $locale);
+
+                if ($old !== $new) {
+                    $redirects[$old] = $new;
+                }
+            }
+        }
+
+        return $redirects;
+    }
+
+    /**
+     * Langue du groupe de routes en cours de déclaration (routes/site.php est
+     * chargé une fois sans préfixe, puis une fois par langue préfixée).
+     */
+    public static function groupLocale(): string
+    {
+        $stack = Route::getGroupStack();
+        $prefix = trim((string) (end($stack)['prefix'] ?? ''), '/');
+
+        return in_array($prefix, self::prefixed(), true) ? $prefix : self::default();
+    }
+
+    protected static function withPrefix(string $path, string $locale): string
+    {
+        $path = '/'.ltrim($path, '/');
+
+        if ($locale === self::default()) {
+            return $path;
+        }
+
+        return $path === '/' ? '/'.$locale : '/'.$locale.$path;
+    }
+
     public static function searchSlug(?string $locale = null): string
     {
         $locale ??= app()->getLocale();
@@ -145,7 +206,7 @@ class Locales
     {
         $path = $page === 'search'
             ? '/'.self::searchSlug($locale)
-            : (self::pages()[$page] ?? '/');
+            : self::pagePath($page, $locale);
         $path = '/'.ltrim($path, '/');
 
         if ($path === '/') {

@@ -18,8 +18,8 @@ return [
             'Contact: contact@focusrent.cm · +237 674 97 08 06 · WhatsApp.',
             'Monthly prices ex-tax: :tarifs. :essai free trial on sign-up.',
             'Payment: Orange Money, MTN Mobile Money; annual billing available.',
-            'How to subscribe: the “Choose” button of a plan on /en/tarifs opens sign-up on the app; Mobile Money payment happens in the app, right away or at the end of the trial.',
-            'Canonical pricing page: /tarifs (English: /en/tarifs). Aliases /pricing and /en/pricing redirect with HTTP 301.',
+            'How to subscribe: the “Choose” button of a plan on /en/pricing opens sign-up on the app; Mobile Money payment happens in the app, right away or at the end of the trial.',
+            'Canonical pricing page: /tarifs (English: /en/pricing). Aliases /pricing and /en/tarifs redirect with HTTP 301.',
         ],
     ],
     'full' => [

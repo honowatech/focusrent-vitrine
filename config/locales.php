@@ -62,6 +62,23 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Localized paths (route name => [locale => path])
+    |--------------------------------------------------------------------------
+    |
+    | Overrides the path above for one language, e.g. /en/pricing instead of
+    | /en/tarifs. The old path of that language redirects with a 301
+    | (routes/web.php).
+    |
+    */
+
+    'localized_paths' => [
+        'pricing' => [
+            'en' => '/pricing',
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Search results page slug per locale
     |--------------------------------------------------------------------------
     |

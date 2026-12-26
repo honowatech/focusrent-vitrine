@@ -3,8 +3,8 @@
 return [
     'index' => [
         'nav' => 'Accueil',
-        'title' => 'Focus Rent | Gestion locative en Afrique | Logiciel pour propriétaires et agences',
-        'description' => 'Focus Rent est le logiciel de gestion locative conçu pour l’Afrique : contrats, loyers, Mobile Money, SMS locataires et tableaux de bord. Simplifiez votre patrimoine immobilier au Cameroun.',
+        'title' => 'Logiciel de gestion locative au Cameroun | Focus Rent',
+        'description' => 'Contrats, loyers, relances SMS et Mobile Money pour propriétaires et agences au Cameroun. Dès :prix_min FCFA HT/mois, démo gratuite sans compte.',
     ],
     'pricing' => [
         'nav' => 'Tarifs',

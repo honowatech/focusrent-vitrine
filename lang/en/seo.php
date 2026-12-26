@@ -3,8 +3,8 @@
 return [
     'index' => [
         'nav' => 'Home',
-        'title' => 'Focus Rent | Rental management software for Africa | Landlords & agencies',
-        'description' => 'Focus Rent is rental-management software built for Africa: leases, rent collection, Mobile Money, tenant SMS and live dashboards. Simplify your property portfolio in Cameroon.',
+        'title' => 'Rental management software in Cameroon | Focus Rent',
+        'description' => 'Leases, rent tracking, SMS reminders and Mobile Money for landlords and agencies in Cameroon. From :prix_min XAF/month before tax, free demo.',
     ],
     'pricing' => [
         'nav' => 'Pricing',
