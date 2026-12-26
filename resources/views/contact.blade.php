@@ -60,11 +60,10 @@
                     <p class="text-red-500">{{ $message }}</p>
                 @enderror
             </div>
-            <button type="submit"
+            <button type="submit" id="contact-submit"
                 @if(\App\Rules\Recaptcha::enabled())
-                    data-sitekey="{{ config('services.recaptcha.key') }}" data-action='submit' data-callback='onSubmit'
-                    data-error-callback='onRecaptchaError'
-                    class="g-recaptcha btn-gradient font-bold py-3 rounded-full text-xl mt-2 w-full cursor-pointer"
+                    data-sitekey="{{ config('services.recaptcha.key') }}"
+                    class="btn-gradient font-bold py-3 rounded-full text-xl mt-2 w-full cursor-pointer"
                 @else
                     class="btn-gradient font-bold py-3 rounded-full text-xl mt-2 w-full cursor-pointer"
                 @endif>{{ __('contact.submit') }}</button>
@@ -76,24 +75,68 @@
     </main>
 
     <x-footer />
-    @push('head')
-        <link rel="preconnect" href="https://www.google.com">
-        <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-    @endpush
     @push('scripts')
         @if(\App\Rules\Recaptcha::enabled())
-            <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+            {{-- reCAPTCHA (invisible) n'est chargé qu'au premier contact avec le formulaire :
+                 le script de Google (≈ 3 s de JavaScript sur mobile) ne pèse plus sur
+                 l'ouverture de la page. Si le visiteur envoie avant la fin du chargement,
+                 l'envoi attend le jeton ; si le script ne charge pas, le formulaire part
+                 quand même et la validation serveur affiche une erreur claire. --}}
             <script>
-                function onSubmit(token) {
-                    document.getElementById("form").submit();
-                }
+                (function () {
+                    var form = document.getElementById('form');
+                    var button = document.getElementById('contact-submit');
+                    if (!form || !button) return;
 
-                // Si le widget échoue (domaine non autorisé, réseau), on laisse le
-                // formulaire partir : la validation serveur affichera une erreur claire
-                // plutôt qu'un clic sans effet.
-                function onRecaptchaError() {
-                    document.getElementById("form").submit();
-                }
+                    var etat = 'attente'; // attente | chargement | pret | echec
+                    var widget = null;
+                    var envoiDemande = false;
+
+                    function envoyer() {
+                        form.submit();
+                    }
+
+                    window.focusRentRecaptchaPret = function () {
+                        widget = grecaptcha.render(button, {
+                            sitekey: button.getAttribute('data-sitekey'),
+                            size: 'invisible',
+                            callback: envoyer,
+                            'error-callback': envoyer
+                        });
+                        etat = 'pret';
+                        if (envoiDemande) {
+                            envoiDemande = false;
+                            grecaptcha.execute(widget);
+                        }
+                    };
+
+                    function charger() {
+                        if (etat !== 'attente') return;
+                        etat = 'chargement';
+                        var script = document.createElement('script');
+                        script.src = 'https://www.google.com/recaptcha/api.js?onload=focusRentRecaptchaPret&render=explicit';
+                        script.async = true;
+                        script.defer = true;
+                        script.onerror = function () {
+                            etat = 'echec';
+                            if (envoiDemande) envoyer();
+                        };
+                        document.head.appendChild(script);
+                    }
+
+                    ['focusin', 'pointerdown', 'touchstart'].forEach(function (evenement) {
+                        form.addEventListener(evenement, charger, { once: true, passive: true });
+                    });
+
+                    // Envoi avant que reCAPTCHA soit prêt : on retient l'envoi et on le
+                    // relance dès que le jeton est disponible.
+                    form.addEventListener('submit', function (e) {
+                        if (etat === 'pret' || etat === 'echec') return;
+                        e.preventDefault();
+                        envoiDemande = true;
+                        charger();
+                    });
+                })();
             </script>
         @endif
     @endpush

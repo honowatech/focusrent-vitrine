@@ -109,7 +109,7 @@ class SearchTrackingTest extends TestCase
         $this->assertNull($old->fresh()->clicked_id);
 
         // Jeton inconnu : redirection seule.
-        $this->get('/search/go?t='.str_repeat('c', 32).'&id=plan:premium&p=1&l=en')->assertRedirect('http://localhost/en/tarifs#premium');
+        $this->get('/search/go?t='.str_repeat('c', 32).'&id=plan:premium&p=1&l=en')->assertRedirect('http://localhost/en/pricing#premium');
     }
 
     public function test_bots_are_flagged_and_excluded_from_the_report(): void

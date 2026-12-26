@@ -19,7 +19,7 @@ return [
             'Tarifs mensuels HT : :tarifs. Essai gratuit de :essai à l’inscription.',
             'Paiement : Orange Money, MTN Mobile Money ; facturation annuelle possible.',
             'Souscription : bouton « Choisir » d’une formule sur /tarifs, qui ouvre l’inscription sur l’application ; paiement Mobile Money dans l’application, tout de suite ou à la fin de l’essai.',
-            'Page canonique des tarifs : /tarifs (anglais : /en/tarifs). Les alias /pricing et /en/pricing redirigent en 301.',
+            'Page canonique des tarifs : /tarifs (anglais : /en/pricing). Les alias /pricing et /en/tarifs redirigent en 301.',
         ],
     ],
     'full' => [
@@ -33,7 +33,7 @@ return [
             'Téléphone / WhatsApp : +237 674 97 08 06',
             'Adresse : Douala, Cameroun',
             'Démo : https://location.focusrent.cm/demo',
-            'Éditeur : Honowa Technologies (https://honowa.com/home)',
+            'Éditeur : Honowa Technologies, Douala (https://honowa.com/fr/logiciels-de-gestion#focus-rent)',
         ],
         'company_heading' => 'Entreprise',
         'company' => 'Création 2023 à Douala, lancement 2024. Ambition : référence de la gestion locative digitale en Afrique francophone d’ici 2027. Valeurs : proximité, innovation adaptée (Mobile Money), fiabilité.',

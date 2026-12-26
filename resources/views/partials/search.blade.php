@@ -14,7 +14,7 @@
     data-search-labels="{{ json_encode(SearchPresenter::labels(), JSON_UNESCAPED_UNICODE) }}"
     data-search-rules="{{ json_encode(SearchPresenter::rules(), JSON_UNESCAPED_UNICODE) }}">
     <div class="search-panel" role="document">
-        <h2 id="site-search-title" class="sr-only">{{ __('search.label') }}</h2>
+        <p id="site-search-title" class="sr-only">{{ __('search.label') }}</p>
         <form class="search-head" method="GET" action="{{ locale_route('search') }}" role="search" data-search-form>
             <x-icon name="search" class="search-head-icon" />
             <input type="search" name="q" id="site-search-input" class="search-input"
