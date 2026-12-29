@@ -215,6 +215,14 @@ class BlogTest extends TestCase
         $this->get('http://localhost'.$path)->assertNotFound();
     }
 
+    public function test_amounts_are_never_split_across_lines(): void
+    {
+        $this->assertSame("2\u{00A0}160\u{00A0}000\u{00A0}FCFA", Blog::typography('2 160 000 FCFA'));
+        $this->assertSame("690\u{00A0}000 reçus", Blog::typography('690 000 reçus'));
+        $this->assertSame('le 12 janvier 2027, article 74 bis', Blog::typography('le 12 janvier 2027, article 74 bis'));
+        $this->assertSame('en 2026 250 locataires', Blog::typography('en 2026 250 locataires'));
+    }
+
     public function test_front_matter_parser(): void
     {
         [$meta, $body] = Blog::splitFrontMatter("---\ntitle: Un titre : avec deux-points\nfeatured: true\ntags:\n  - un\n  - \"deux : trois\"\n---\nCorps");

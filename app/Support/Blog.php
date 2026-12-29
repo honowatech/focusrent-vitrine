@@ -419,13 +419,22 @@ class Blog
     /**
      * Typographie française : espace insécable avant « : ; ? ! » et à
      * l'intérieur des guillemets, pour qu'un titre ne commence jamais une
-     * ligne par « : ».
+     * ligne par « : ». De même dans les montants (« 690 000 FCFA »), pour
+     * qu'un nombre ne soit jamais coupé en fin de ligne.
      */
     public static function typography(string $text): string
     {
         $text = preg_replace('/ ([:;?!»])/u', "\u{00A0}$1", $text) ?? $text;
 
-        return preg_replace('/« /u', "«\u{00A0}", $text) ?? $text;
+        $text = preg_replace('/« /u', "«\u{00A0}", $text) ?? $text;
+
+        $text = preg_replace_callback(
+            '/(?<!\d)\d{1,3}(?: \d{3})+(?!\d)/u',
+            fn (array $match) => str_replace(' ', "\u{00A0}", $match[0]),
+            $text
+        ) ?? $text;
+
+        return preg_replace('/(?<=\d) (?=FCFA\b)/u', "\u{00A0}", $text) ?? $text;
     }
 
     /**
