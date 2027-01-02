@@ -29,6 +29,8 @@ return [
     'takeaways' => 'Ce qu’il faut retenir',
     'sources' => 'Sources',
     'notice' => 'À savoir',
+    'scheduled' => 'Article programmé',
+    'scheduled_note' => 'il paraîtra le :date. Vous le voyez déjà parce que le site tourne sur votre ordinateur.',
     'share' => 'Partager',
     'share_on' => 'Partager sur :network',
     'copy_link' => 'Copier le lien',

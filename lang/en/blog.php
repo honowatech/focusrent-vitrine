@@ -29,6 +29,8 @@ return [
     'takeaways' => 'Key takeaways',
     'sources' => 'Sources',
     'notice' => 'Good to know',
+    'scheduled' => 'Scheduled article',
+    'scheduled_note' => 'it will be published on :date. You can see it now because the site is running on your computer.',
     'share' => 'Share',
     'share_on' => 'Share on :network',
     'copy_link' => 'Copy link',

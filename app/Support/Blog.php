@@ -19,18 +19,42 @@ class Blog
     protected static ?array $posts = null;
 
     /**
-     * Articles publiés, du plus récent au plus ancien.
+     * Articles publiés, du plus récent au plus ancien. Sur l'ordinateur d'un
+     * relecteur (showsScheduled), les articles programmés y sont aussi.
      *
      * @return list<array<string, mixed>>
      */
     public static function all(): array
     {
-        $today = Carbon::today()->toDateString();
+        if (self::showsScheduled()) {
+            return self::load();
+        }
 
-        return array_values(array_filter(
-            self::load(),
-            fn (array $post) => $post['published'] <= $today
-        ));
+        return array_values(array_filter(self::load(), fn (array $post) => ! self::isScheduled($post)));
+    }
+
+    /** L'article a-t-il une date de publication à venir ? */
+    public static function isScheduled(array $post): bool
+    {
+        return $post['published'] > Carbon::today()->toDateString();
+    }
+
+    /**
+     * Relecture en local : les articles programmés s'affichent quand le site
+     * tourne en APP_ENV=local ET qu'une page est demandée à une adresse locale
+     * (localhost, 127.0.0.1, *.test). Les deux conditions sont voulues : un
+     * serveur public resté en APP_ENV=local ne montre rien avant la date. Hors
+     * d'une page (search:index au déploiement), jamais.
+     */
+    public static function showsScheduled(): bool
+    {
+        if (! app()->isLocal() || request()->route() === null) {
+            return false;
+        }
+
+        $host = request()->getHost();
+
+        return in_array($host, ['localhost', '127.0.0.1', '[::1]'], true) || str_ends_with($host, '.test');
     }
 
     /**
@@ -395,13 +419,22 @@ class Blog
     /**
      * Typographie française : espace insécable avant « : ; ? ! » et à
      * l'intérieur des guillemets, pour qu'un titre ne commence jamais une
-     * ligne par « : ».
+     * ligne par « : ». De même dans les montants (« 690 000 FCFA »), pour
+     * qu'un nombre ne soit jamais coupé en fin de ligne.
      */
     public static function typography(string $text): string
     {
         $text = preg_replace('/ ([:;?!»])/u', "\u{00A0}$1", $text) ?? $text;
 
-        return preg_replace('/« /u', "«\u{00A0}", $text) ?? $text;
+        $text = preg_replace('/« /u', "«\u{00A0}", $text) ?? $text;
+
+        $text = preg_replace_callback(
+            '/(?<!\d)\d{1,3}(?: \d{3})+(?!\d)/u',
+            fn (array $match) => str_replace(' ', "\u{00A0}", $match[0]),
+            $text
+        ) ?? $text;
+
+        return preg_replace('/(?<=\d) (?=FCFA\b)/u', "\u{00A0}", $text) ?? $text;
     }
 
     /**

@@ -107,6 +107,13 @@
                 </aside>
 
                 <div class="blog-main">
+                    @if (Blog::isScheduled($post))
+                        <aside class="blog-notice" role="note">
+                            <x-icon name="clock" class="blog-notice-icon" />
+                            <p><strong>{{ __('blog.scheduled') }} :</strong> {{ __('blog.scheduled_note', ['date' => Blog::formatDate($post['published'])]) }}</p>
+                        </aside>
+                    @endif
+
                     @if ($post['notice'] !== '')
                         <aside class="blog-notice" role="note">
                             <x-icon name="lightbulb" class="blog-notice-icon" />

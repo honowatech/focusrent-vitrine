@@ -11,7 +11,9 @@
 | description, la catégorie, l'image, les points à retenir, l'appel à
 | l'action (cta_title, cta_text, cta_label, cta_url, et en option un
 | bouton secondaire cta_secondary_label, cta_secondary_url) et les sources. Un article dont la date « published » est
-| dans le futur n'apparaît nulle part avant ce jour-là.
+| dans le futur n'apparaît nulle part avant ce jour-là, sauf en local
+| (APP_ENV=local, adresse localhost, 127.0.0.1 ou *.test) : il s'y lit avec
+| un bandeau « Article programmé ». Voir Blog::showsScheduled().
 |
 | Images : public/images/blog/{image}.webp (1536x864),
 | {image}-768.webp (cartes) et {image}-og.jpg (1200x630, partages).

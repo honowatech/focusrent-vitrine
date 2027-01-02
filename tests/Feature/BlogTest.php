@@ -6,16 +6,36 @@ use App\Support\Blog;
 use App\Support\SearchEngine;
 use App\Support\SearchIndex;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 class BlogTest extends TestCase
 {
     use RefreshDatabase;
 
+    /**
+     * Les tests se placent au jour du dernier article programmé (ou
+     * aujourd'hui) : un article à venir est contrôlé dès son ajout, et sa
+     * parution ne change pas le résultat des tests.
+     */
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $dates = array_map(fn (string $file) => Blog::parse($file)['published'], $this->files());
+        $this->travelTo(Carbon::parse(max([now()->toDateString(), ...$dates]))->setTime(12, 0));
+    }
+
+    /** @return list<string> */
+    private function files(): array
+    {
+        return glob(config('blog.path').'/*.md') ?: [];
+    }
+
     public function test_every_article_has_complete_metadata_and_images(): void
     {
         $posts = Blog::all();
-        $this->assertCount(6, $posts);
+        $this->assertCount(count($this->files()), $posts);
 
         foreach ($posts as $post) {
             $this->assertMatchesRegularExpression('/^[a-z0-9-]+$/', $post['slug']);
@@ -124,7 +144,7 @@ class BlogTest extends TestCase
         $feed->assertOk()->assertHeader('Content-Type', 'application/rss+xml; charset=UTF-8');
         $xml = simplexml_load_string($feed->getContent());
         $this->assertNotFalse($xml);
-        $this->assertCount(6, $xml->channel->item);
+        $this->assertCount(count($this->files()), $xml->channel->item);
         $this->assertStringNotContainsString('href="/blog', $feed->getContent());
 
         $sitemap = $this->get('/sitemap.xml')->assertOk();
@@ -153,6 +173,54 @@ class BlogTest extends TestCase
         $this->assertNotContains('article', $types);
 
         $this->get('/recherche?q=quittance')->assertOk()->assertSee('id="group-article"', false);
+    }
+
+    public function test_a_scheduled_article_is_hidden_until_its_date(): void
+    {
+        $slug = 'bilan-annuel-loyers-proprietaire';
+
+        $this->travelTo(Carbon::parse('2027-01-11 23:00'));
+        $this->get('/blog/'.$slug)->assertNotFound();
+        foreach (['/', '/blog', '/blog/categorie/fiscalite', '/blog/feed.xml', '/sitemap.xml', '/llms.txt', '/llms-full.txt'] as $page) {
+            $this->get($page)->assertOk()->assertDontSee($slug, false);
+        }
+        $this->assertStringNotContainsString($slug, json_encode(SearchIndex::build('fr')));
+
+        $this->travelTo(Carbon::parse('2027-01-12 08:00'));
+        $this->get('/blog/'.$slug)->assertOk()->assertDontSee('Article programmé', false);
+        $this->get('/blog')->assertOk()->assertSee('/blog/'.$slug, false);
+    }
+
+    public function test_a_scheduled_article_can_be_read_on_a_local_computer_only(): void
+    {
+        $path = '/blog/bilan-annuel-loyers-proprietaire';
+        $this->travelTo(Carbon::parse('2026-12-29 12:00'));
+
+        $this->app['env'] = 'local';
+        foreach (['http://localhost', 'http://127.0.0.1:8000', 'http://focusrent.test'] as $local) {
+            $this->get($local.$path)->assertOk()
+                ->assertSee('Article programmé', false)
+                ->assertSee('12 janvier 2027', false);
+        }
+        $this->get('http://localhost/blog')->assertOk()->assertSee($path, false);
+
+        // Un serveur public resté en APP_ENV=local ne montre rien avant la date.
+        $this->get('https://focusrent.cm'.$path)->assertNotFound();
+
+        // Hors d'une page (search:index au déploiement), rien non plus.
+        $this->app->instance('request', \Illuminate\Http\Request::create('http://localhost'));
+        $this->assertNotContains(basename($path), array_column(Blog::all(), 'slug'));
+
+        $this->app['env'] = 'production';
+        $this->get('http://localhost'.$path)->assertNotFound();
+    }
+
+    public function test_amounts_are_never_split_across_lines(): void
+    {
+        $this->assertSame("2\u{00A0}160\u{00A0}000\u{00A0}FCFA", Blog::typography('2 160 000 FCFA'));
+        $this->assertSame("690\u{00A0}000 reçus", Blog::typography('690 000 reçus'));
+        $this->assertSame('le 12 janvier 2027, article 74 bis', Blog::typography('le 12 janvier 2027, article 74 bis'));
+        $this->assertSame('en 2026 250 locataires', Blog::typography('en 2026 250 locataires'));
     }
 
     public function test_front_matter_parser(): void
