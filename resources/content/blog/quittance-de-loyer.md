@@ -12,7 +12,7 @@ tags:
   - preuve de paiement
 audience: Propriétaires, gestionnaires
 published: 2026-12-18
-updated: 2026-12-18
+updated: 2027-01-02
 image: quittance-de-loyer
 image_alt: Sur le pas de sa porte, une propriétaire remet une quittance à un locataire qui tient son téléphone.
 takeaways:
@@ -24,6 +24,9 @@ cta_text: Avec Focus Rent, chaque paiement est enregistré et vos quittances son
 cta_label: Tester Focus Rent gratuitement pendant un mois
 cta_url: /tarifs
 disclaimer: Cet article est informatif et ne remplace pas l’avis d’un professionnel du droit.
+sources:
+  - Présidence de la République, la loi de finances 2027 promulguée (24 décembre 2026) | https://prc.cm/fr/actualites/actes/lois/8527-la-loi-de-finances-2027-promulguee
+  - Projet de loi de finances 2027 | https://www.dgb.cm/wp-content/uploads/2026/12/Projet-de-Loi-de-Finances-2027-PRC-Final-version-francais_OK.pdf
 ---
 « Mais j’ai payé en mars, je vous ai remis l’argent en main propre ! » Sans papier, impossible de savoir qui a raison. Ce genre de dispute est l’une des plus fréquentes entre propriétaires et locataires. Elle s’évite avec un document simple : la quittance de loyer.
 
@@ -62,6 +65,8 @@ Numérotez vos quittances et gardez-en une copie : en cas de doute, vous retrouv
 En espèces, la quittance est la seule preuve du paiement. Ne remettez jamais l’argent ni ne l’acceptez sans document en échange.
 
 Par mobile money, le message de confirmation de l’opérateur montre qu’un transfert a eu lieu, mais pas à quoi il correspondait. La quittance fait le lien : tel montant, telle date, pour tel mois de loyer.
+
+Depuis la loi de finances 2027, un droit de timbre de 1 % s’applique aux paiements en espèces de 100 000 FCFA ou plus (article 470 ter du Code général des impôts). Il est payé par celui qui règle, collecté par celui qui encaisse, indiqué à part sur le document et reversé aux impôts au plus tard le 15 du mois suivant. Les virements, chèques, cartes bancaires et la monnaie électronique, comme le mobile money, n’y sont pas soumis. Le texte vise les reçus et quittances de livraisons de biens ou de prestations, sans citer les loyers : avant de l’appliquer à un loyer payé en espèces, demandez confirmation à votre centre des impôts.
 
 ## Les erreurs à éviter
 

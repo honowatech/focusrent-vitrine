@@ -13,13 +13,13 @@ tags:
   - déclaration
 audience: Propriétaires, investisseurs
 published: 2026-12-18
-updated: 2026-12-26
+updated: 2027-01-02
 image: impots-loyers-proprietaire-cameroun
 image_alt: Une propriétaire prépare sa déclaration de revenus fonciers avec une calculatrice, des reçus et un ordinateur portable.
-notice: "À jour de la loi de finances 2026. Les règles citées viennent du Code général des impôts et de documents de la DGI. Selon les premières analyses publiées, la loi de finances 2027, votée en décembre 2026, ne modifie pas ces règles ; vérifiez-le à sa promulgation."
+notice: "À jour de la loi de finances 2027, promulguée le 24 décembre 2026. Les règles citées viennent du Code général des impôts, de documents de la DGI et du projet de loi de finances 2027 : nous n’avons pas pu consulter le texte promulgué, faites confirmer les taux par votre centre des impôts."
 takeaways:
   - Les loyers sont des revenus fonciers imposables.
-  - Un particulier non professionnel paie en principe un impôt libératoire de 10 % des loyers, chaque trimestre ; un professionnel est imposé à 30 % après un abattement de 30 %.
+  - Un particulier non professionnel paie en principe un impôt libératoire de 10 % des loyers, chaque trimestre ; un professionnel est imposé à 25 % (30 % au-delà de 3 milliards FCFA de chiffre d’affaires) après un abattement de 30 %.
   - "Une entreprise locataire retient un précompte (10 % depuis 2026) : c’est une avance sur votre impôt."
   - Déclarez au plus tard le 30 juin (particulier non professionnel) ou le 15 mars (professionnel), avec des chiffres précis.
 cta_title: Des chiffres prêts pour votre déclaration
@@ -34,6 +34,9 @@ sources:
   - Direction générale des impôts, fiche sur le système fiscal camerounais | https://www.impots.cm/sites/default/files/documents/FT%20imp%C3%B4ts%20et%20taxes%20du%20syst%C3%A8me%20fiscal%20Camerounais%202.pdf
   - Exposé des motifs de la loi de finances 2026 | https://www.dgb.cm/wp-content/uploads/2025/12/Expose-des-Motifs_LF-2026_fr.pdf
   - Direction générale des impôts, mesures fiscales nouvelles de la loi de finances 2026 | https://bstp-cameroun.cm/assets/files/articlefile/125-0.pdf
+  - Présidence de la République, la loi de finances 2027 promulguée (24 décembre 2026) | https://prc.cm/fr/actualites/actes/lois/8527-la-loi-de-finances-2027-promulguee
+  - Projet de loi de finances 2027 | https://www.dgb.cm/wp-content/uploads/2026/12/Projet-de-Loi-de-Finances-2027-PRC-Final-version-francais_OK.pdf
+  - Exposé des motifs du projet de loi de finances 2027 | https://plateformeparlementaire.cm/assets/budgeteque/projetDeLoiDeFinance/2027/expMotif_fr.pdf
   - Direction générale des impôts, tout savoir sur l’IRPP | https://www.impots.cm/fr/document/tout-savoir-sur-lirpp
   - Legecam, note d’analyse de la loi de finances 2025 | https://legecam.cm/wp-content/uploads/2025/01/Note-Analyse-LF-2025-et-Loi-fiscalite-locale.pdf
 ---
@@ -48,7 +51,7 @@ Le Code général des impôts (article 46) classe dans les revenus fonciers les 
 Le calcul de l’impôt dépend de votre situation.
 
 - **Vous êtes un particulier non professionnel** (vos revenus se limitent à un salaire, une pension, des placements et vos loyers) : vous relevez en principe de l’impôt libératoire sur les revenus fonciers (article 89 du CGI). Son taux est de 10 % des loyers, majoré des centimes additionnels communaux, et il se paie chaque trimestre, au plus tard le 15 du mois qui suit la fin du trimestre.
-- **Vous êtes un professionnel** (régime simplifié ou réel) : vos charges sont fixées forfaitairement à 30 % des loyers encaissés, sauf frais réels plus élevés (article 48). Le reste est imposé au taux de 30 %, majoré des centimes additionnels communaux. Un déficit peut s’imputer sur les revenus fonciers des quatre années suivantes (article 49).
+- **Vous êtes un professionnel** (régime simplifié ou réel) : vos charges sont fixées forfaitairement à 30 % des loyers encaissés, sauf frais réels plus élevés (article 48). Le reste est imposé au taux de 25 % si votre chiffre d’affaires ne dépasse pas 3 milliards FCFA, et de 30 % au-delà, majoré des centimes additionnels communaux (article 69, qui renvoie aux articles 17 et 17 bis depuis la loi de finances 2027). Un déficit peut s’imputer sur les revenus fonciers des quatre années suivantes (article 49).
 
 > **Exemple simplifié** (montants inventés) : un particulier non professionnel encaisse 200 000 FCFA par mois, soit 600 000 FCFA par trimestre. Son impôt est d’environ 60 000 FCFA par trimestre, avant centimes additionnels.
 
